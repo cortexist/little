@@ -1,0 +1,581 @@
+domain	Afghanistan	.af
+domain	Albania	.al
+domain	Algeria	.dz
+domain	Andorra	.ad
+domain	Angola	.ao
+domain	Antigua and Barbuda	.ag
+domain	Argentina	.ar
+domain	Armenia	.am
+domain	Australia	.au
+domain	Austria	.at
+domain	Azerbaijan	.az
+domain	Bahamas	.bs
+domain	Bahrain	.bh
+domain	Bangladesh	.bd
+domain	Barbados	.bb
+domain	Belarus	.by
+domain	Belgium	.be
+domain	Belize	.bz
+domain	Benin	.bj
+domain	Bhutan	.bt
+domain	Bolivia	.bo
+domain	Bosnia and Herzegovina	.ba
+domain	Botswana	.bw
+domain	Brazil	.br
+domain	Brunei	.bn
+domain	Bulgaria	.bg
+domain	Burkina Faso	.bf
+domain	Burundi	.bi
+domain	Cambodia	.kh
+domain	Cameroon	.cm
+domain	Canada	.ca
+domain	Cape Verde	.cv
+domain	Central African Republic	.cf
+domain	Chad	.td
+domain	Chile	.cl
+domain	China	.cn
+domain	Colombia	.co
+domain	Comoros	.km
+domain	Congo	.cg
+domain	Costa Rica	.cr
+domain	Croatia	.hr
+domain	Cuba	.cu
+domain	Cyprus	.cy
+domain	Czechia	.cz
+domain	DR Congo	.cd
+domain	Denmark	.dk
+domain	Djibouti	.dj
+domain	Dominica	.dm
+domain	Dominican Republic	.do
+domain	Ecuador	.ec
+domain	Egypt	.eg
+domain	El Salvador	.sv
+domain	Equatorial Guinea	.gq
+domain	Eritrea	.er
+domain	Estonia	.ee
+domain	Eswatini	.sz
+domain	Ethiopia	.et
+domain	Fiji	.fj
+domain	Finland	.fi
+domain	France	.fr
+domain	Gabon	.ga
+domain	Gambia	.gm
+domain	Georgia	.ge
+domain	Germany	.de
+domain	Ghana	.gh
+domain	Grenada	.gd
+domain	Guatemala	.gt
+domain	Guinea	.gn
+domain	Guinea-Bissau	.gw
+domain	Guyana	.gy
+domain	Haiti	.ht
+domain	Honduras	.hn
+domain	Hungary	.hu
+domain	Iceland	.is
+domain	India	.in
+domain	Indonesia	.id
+domain	Iran	.ir
+domain	Iraq	.iq
+domain	Ireland	.ie
+domain	Israel	.il
+domain	Italy	.it
+domain	Ivory Coast	.ci
+domain	Jamaica	.jm
+domain	Japan	.jp
+domain	Jordan	.jo
+domain	Kazakhstan	.kz
+domain	Kenya	.ke
+domain	Kiribati	.ki
+domain	Kuwait	.kw
+domain	Kyrgyzstan	.kg
+domain	Laos	.la
+domain	Latvia	.lv
+domain	Lebanon	.lb
+domain	Lesotho	.ls
+domain	Liberia	.lr
+domain	Libya	.ly
+domain	Liechtenstein	.li
+domain	Lithuania	.lt
+domain	Luxembourg	.lu
+domain	Madagascar	.mg
+domain	Malawi	.mw
+domain	Malaysia	.my
+domain	Maldives	.mv
+domain	Mali	.ml
+domain	Malta	.mt
+domain	Marshall Islands	.mh
+domain	Mauritania	.mr
+domain	Mauritius	.mu
+domain	Mexico	.mx
+domain	Micronesia	.fm
+domain	Moldova	.md
+domain	Monaco	.mc
+domain	Mongolia	.mn
+domain	Montenegro	.me
+domain	Morocco	.ma
+domain	Mozambique	.mz
+domain	Myanmar	.mm
+domain	Namibia	.na
+domain	Nauru	.nr
+domain	Nepal	.np
+domain	Netherlands	.nl
+domain	New Zealand	.nz
+domain	Nicaragua	.ni
+domain	Niger	.ne
+domain	Nigeria	.ng
+domain	North Korea	.kp
+domain	North Macedonia	.mk
+domain	Norway	.no
+domain	Oman	.om
+domain	Pakistan	.pk
+domain	Palau	.pw
+domain	Panama	.pa
+domain	Papua New Guinea	.pg
+domain	Paraguay	.py
+domain	Peru	.pe
+domain	Philippines	.ph
+domain	Poland	.pl
+domain	Portugal	.pt
+domain	Qatar	.qa
+domain	Romania	.ro
+domain	Russia	.ru
+domain	Rwanda	.rw
+domain	Saint Kitts and Nevis	.kn
+domain	Saint Lucia	.lc
+domain	Saint Vincent and the Grenadines	.vc
+domain	Samoa	.ws
+domain	San Marino	.sm
+domain	Sao Tome and Principe	.st
+domain	Saudi Arabia	.sa
+domain	Senegal	.sn
+domain	Serbia	.rs
+domain	Seychelles	.sc
+domain	Sierra Leone	.sl
+domain	Singapore	.sg
+domain	Slovakia	.sk
+domain	Slovenia	.si
+domain	Solomon Islands	.sb
+domain	Somalia	.so
+domain	South Africa	.za
+domain	South Korea	.kr
+domain	South Sudan	.ss
+domain	Spain	.es
+domain	Sri Lanka	.lk
+domain	Sudan	.sd
+domain	Suriname	.sr
+domain	Sweden	.se
+domain	Switzerland	.ch
+domain	Syria	.sy
+domain	Tajikistan	.tj
+domain	Tanzania	.tz
+domain	Thailand	.th
+domain	Timor-Leste	.tl
+domain	Togo	.tg
+domain	Tonga	.to
+domain	Trinidad and Tobago	.tt
+domain	Tunisia	.tn
+domain	Turkey	.tr
+domain	Turkmenistan	.tm
+domain	Tuvalu	.tv
+domain	Uganda	.ug
+domain	Ukraine	.ua
+domain	United Arab Emirates	.ae
+domain	United Kingdom	.uk
+domain	United States	.us
+domain	Uruguay	.uy
+domain	Uzbekistan	.uz
+domain	Vanuatu	.vu
+domain	Vatican City	.va
+domain	Venezuela	.ve
+domain	Vietnam	.vn
+domain	Yemen	.ye
+domain	Zambia	.zm
+domain	Zimbabwe	.zw
+subregion	Afghanistan	Southern Asia
+borders	Afghanistan	China|Iran|Pakistan|Tajikistan|Turkmenistan|Uzbekistan
+subregion	Albania	Southern Europe
+borders	Albania	Greece|Montenegro|North Macedonia
+subregion	Algeria	Northern Africa
+borders	Algeria	Libya|Mali|Mauritania|Morocco|Niger|Tunisia
+subregion	Andorra	Southern Europe
+borders	Andorra	France|Spain
+subregion	Angola	Middle Africa
+borders	Angola	Congo|DR Congo|Namibia|Zambia
+subregion	Antigua and Barbuda	Caribbean
+borders	Antigua and Barbuda	-
+subregion	Argentina	South America
+borders	Argentina	Bolivia|Brazil|Chile|Paraguay|Uruguay
+subregion	Armenia	Western Asia
+borders	Armenia	Azerbaijan|Georgia|Iran|Turkey
+subregion	Australia	Australia and New Zealand
+borders	Australia	-
+subregion	Austria	Western Europe
+borders	Austria	Czechia|Germany|Hungary|Italy|Liechtenstein|Slovakia|Slovenia|Switzerland
+subregion	Azerbaijan	Western Asia
+borders	Azerbaijan	Armenia|Georgia|Iran|Russia|Turkey
+subregion	Bahamas	Caribbean
+borders	Bahamas	-
+subregion	Bahrain	Western Asia
+borders	Bahrain	-
+subregion	Bangladesh	Southern Asia
+borders	Bangladesh	India|Myanmar
+subregion	Barbados	Caribbean
+borders	Barbados	-
+subregion	Belarus	Eastern Europe
+borders	Belarus	Latvia|Lithuania|Poland|Russia|Ukraine
+subregion	Belgium	Western Europe
+borders	Belgium	France|Germany|Luxembourg|Netherlands
+subregion	Belize	Central America
+borders	Belize	Guatemala|Mexico
+subregion	Benin	Western Africa
+borders	Benin	Burkina Faso|Niger|Nigeria|Togo
+subregion	Bhutan	Southern Asia
+borders	Bhutan	China|India
+subregion	Bolivia	South America
+borders	Bolivia	Argentina|Brazil|Chile|Paraguay|Peru
+subregion	Bosnia and Herzegovina	Southern Europe
+borders	Bosnia and Herzegovina	Croatia|Montenegro|Serbia
+subregion	Botswana	Southern Africa
+borders	Botswana	Namibia|South Africa|Zimbabwe
+subregion	Brazil	South America
+borders	Brazil	Argentina|Bolivia|Colombia|France|Guyana|Paraguay|Peru|Suriname|Uruguay|Venezuela
+subregion	Brunei	South-Eastern Asia
+borders	Brunei	Malaysia
+subregion	Bulgaria	Eastern Europe
+borders	Bulgaria	Greece|North Macedonia|Romania|Serbia|Turkey
+subregion	Burkina Faso	Western Africa
+borders	Burkina Faso	Benin|Ghana|Ivory Coast|Mali|Niger|Togo
+subregion	Burundi	Eastern Africa
+borders	Burundi	DR Congo|Rwanda|Tanzania
+subregion	Cambodia	South-Eastern Asia
+borders	Cambodia	Laos|Thailand|Vietnam
+subregion	Cameroon	Middle Africa
+borders	Cameroon	Central African Republic|Chad|Congo|Equatorial Guinea|Gabon|Nigeria
+subregion	Canada	Northern America
+borders	Canada	United States
+subregion	Cape Verde	Western Africa
+borders	Cape Verde	-
+subregion	Central African Republic	Middle Africa
+borders	Central African Republic	Cameroon|Chad|Congo|DR Congo|South Sudan|Sudan
+subregion	Chad	Middle Africa
+borders	Chad	Cameroon|Central African Republic|Libya|Niger|Nigeria|Sudan
+subregion	Chile	South America
+borders	Chile	Argentina|Bolivia|Peru
+subregion	China	Eastern Asia
+borders	China	Afghanistan|Bhutan|India|Kazakhstan|Kyrgyzstan|Laos|Mongolia|Myanmar|Nepal|North Korea|Pakistan|Russia|Tajikistan|Vietnam
+subregion	Colombia	South America
+borders	Colombia	Brazil|Ecuador|Panama|Peru|Venezuela
+subregion	Comoros	Eastern Africa
+borders	Comoros	-
+subregion	Congo	Middle Africa
+borders	Congo	Angola|Cameroon|Central African Republic|DR Congo|Gabon
+subregion	Costa Rica	Central America
+borders	Costa Rica	Nicaragua|Panama
+subregion	Croatia	Southern Europe
+borders	Croatia	Bosnia and Herzegovina|Hungary|Montenegro|Serbia|Slovenia
+subregion	Cuba	Caribbean
+borders	Cuba	-
+subregion	Cyprus	Western Asia
+borders	Cyprus	-
+subregion	Czechia	Eastern Europe
+borders	Czechia	Austria|Germany|Poland|Slovakia
+subregion	DR Congo	Middle Africa
+borders	DR Congo	Angola|Burundi|Central African Republic|Congo|Rwanda|South Sudan|Tanzania|Uganda|Zambia
+subregion	Denmark	Northern Europe
+borders	Denmark	Germany
+subregion	Djibouti	Eastern Africa
+borders	Djibouti	Eritrea|Ethiopia
+subregion	Dominica	Caribbean
+borders	Dominica	-
+subregion	Dominican Republic	Caribbean
+borders	Dominican Republic	Haiti
+subregion	Ecuador	South America
+borders	Ecuador	Colombia|Peru
+subregion	Egypt	Northern Africa
+borders	Egypt	Israel|Libya|Sudan
+subregion	El Salvador	Central America
+borders	El Salvador	Guatemala|Honduras
+subregion	Equatorial Guinea	Middle Africa
+borders	Equatorial Guinea	Cameroon|Gabon
+subregion	Eritrea	Eastern Africa
+borders	Eritrea	Djibouti|Ethiopia|Sudan
+subregion	Estonia	Northern Europe
+borders	Estonia	Latvia|Russia
+subregion	Eswatini	Southern Africa
+borders	Eswatini	Mozambique|South Africa
+subregion	Ethiopia	Eastern Africa
+borders	Ethiopia	Djibouti|Eritrea|Kenya|Somalia|South Sudan|Sudan
+subregion	Fiji	Melanesia
+borders	Fiji	-
+subregion	Finland	Northern Europe
+borders	Finland	Norway|Russia|Sweden
+subregion	France	Western Europe
+borders	France	Andorra|Belgium|Brazil|Germany|Italy|Luxembourg|Monaco|Spain|Suriname|Switzerland
+subregion	Gabon	Middle Africa
+borders	Gabon	Cameroon|Congo|Equatorial Guinea
+subregion	Gambia	Western Africa
+borders	Gambia	Senegal
+subregion	Georgia	Western Asia
+borders	Georgia	Armenia|Azerbaijan|Russia|Turkey
+subregion	Germany	Western Europe
+borders	Germany	Austria|Belgium|Czechia|Denmark|France|Luxembourg|Netherlands|Poland|Switzerland
+subregion	Ghana	Western Africa
+borders	Ghana	Burkina Faso|Ivory Coast|Togo
+subregion	Greece	Southern Europe
+borders	Greece	Albania|Bulgaria|North Macedonia|Turkey
+subregion	Grenada	Caribbean
+borders	Grenada	-
+subregion	Guatemala	Central America
+borders	Guatemala	Belize|El Salvador|Honduras|Mexico
+subregion	Guinea	Western Africa
+borders	Guinea	Guinea-Bissau|Ivory Coast|Liberia|Mali|Senegal|Sierra Leone
+subregion	Guinea-Bissau	Western Africa
+borders	Guinea-Bissau	Guinea|Senegal
+subregion	Guyana	South America
+borders	Guyana	Brazil|Suriname|Venezuela
+subregion	Haiti	Caribbean
+borders	Haiti	Dominican Republic
+subregion	Honduras	Central America
+borders	Honduras	El Salvador|Guatemala|Nicaragua
+subregion	Hungary	Eastern Europe
+borders	Hungary	Austria|Croatia|Romania|Serbia|Slovakia|Slovenia|Ukraine
+subregion	Iceland	Northern Europe
+borders	Iceland	-
+subregion	India	Southern Asia
+borders	India	Bangladesh|Bhutan|China|Myanmar|Nepal|Pakistan
+subregion	Indonesia	South-Eastern Asia
+borders	Indonesia	Malaysia|Papua New Guinea|Timor-Leste
+subregion	Iran	Southern Asia
+borders	Iran	Afghanistan|Armenia|Azerbaijan|Iraq|Pakistan|Turkey|Turkmenistan
+subregion	Iraq	Western Asia
+borders	Iraq	Iran|Jordan|Kuwait|Saudi Arabia|Syria|Turkey
+subregion	Ireland	Northern Europe
+borders	Ireland	United Kingdom
+subregion	Israel	Western Asia
+borders	Israel	Egypt|Jordan|Lebanon|Syria
+subregion	Italy	Southern Europe
+borders	Italy	Austria|France|San Marino|Slovenia|Switzerland|Vatican City
+subregion	Ivory Coast	Western Africa
+borders	Ivory Coast	Burkina Faso|Ghana|Guinea|Liberia|Mali
+subregion	Jamaica	Caribbean
+borders	Jamaica	-
+subregion	Japan	Eastern Asia
+borders	Japan	-
+subregion	Jordan	Western Asia
+borders	Jordan	Iraq|Israel|Saudi Arabia|Syria
+subregion	Kazakhstan	Central Asia
+borders	Kazakhstan	China|Kyrgyzstan|Russia|Turkmenistan|Uzbekistan
+subregion	Kenya	Eastern Africa
+borders	Kenya	Ethiopia|Somalia|South Sudan|Tanzania|Uganda
+subregion	Kiribati	Micronesia
+borders	Kiribati	-
+subregion	Kuwait	Western Asia
+borders	Kuwait	Iraq|Saudi Arabia
+subregion	Kyrgyzstan	Central Asia
+borders	Kyrgyzstan	China|Kazakhstan|Tajikistan|Uzbekistan
+subregion	Laos	South-Eastern Asia
+borders	Laos	Cambodia|China|Myanmar|Thailand|Vietnam
+subregion	Latvia	Northern Europe
+borders	Latvia	Belarus|Estonia|Lithuania|Russia
+subregion	Lebanon	Western Asia
+borders	Lebanon	Israel|Syria
+subregion	Lesotho	Southern Africa
+borders	Lesotho	South Africa
+subregion	Liberia	Western Africa
+borders	Liberia	Guinea|Ivory Coast|Sierra Leone
+subregion	Libya	Northern Africa
+borders	Libya	Algeria|Chad|Egypt|Niger|Sudan|Tunisia
+subregion	Liechtenstein	Western Europe
+borders	Liechtenstein	Austria|Switzerland
+subregion	Lithuania	Northern Europe
+borders	Lithuania	Belarus|Latvia|Poland|Russia
+subregion	Luxembourg	Western Europe
+borders	Luxembourg	Belgium|France|Germany
+subregion	Madagascar	Eastern Africa
+borders	Madagascar	-
+subregion	Malawi	Eastern Africa
+borders	Malawi	Mozambique|Tanzania|Zambia
+subregion	Malaysia	South-Eastern Asia
+borders	Malaysia	Brunei|Indonesia|Singapore|Thailand
+subregion	Maldives	Southern Asia
+borders	Maldives	-
+subregion	Mali	Western Africa
+borders	Mali	Algeria|Burkina Faso|Guinea|Ivory Coast|Mauritania|Niger|Senegal
+subregion	Malta	Southern Europe
+borders	Malta	-
+subregion	Marshall Islands	Micronesia
+borders	Marshall Islands	-
+subregion	Mauritania	Western Africa
+borders	Mauritania	Algeria|Mali|Senegal
+subregion	Mauritius	Eastern Africa
+borders	Mauritius	-
+subregion	Mexico	Central America
+borders	Mexico	Belize|Guatemala|United States
+subregion	Micronesia	Micronesia
+borders	Micronesia	-
+subregion	Moldova	Eastern Europe
+borders	Moldova	Romania|Ukraine
+subregion	Monaco	Western Europe
+borders	Monaco	France
+subregion	Mongolia	Eastern Asia
+borders	Mongolia	China|Russia
+subregion	Montenegro	Southern Europe
+borders	Montenegro	Albania|Bosnia and Herzegovina|Croatia|Serbia
+subregion	Morocco	Northern Africa
+borders	Morocco	Algeria|Spain
+subregion	Mozambique	Eastern Africa
+borders	Mozambique	Eswatini|Malawi|South Africa|Tanzania|Zambia|Zimbabwe
+subregion	Myanmar	South-Eastern Asia
+borders	Myanmar	Bangladesh|China|India|Laos|Thailand
+subregion	Namibia	Southern Africa
+borders	Namibia	Angola|Botswana|South Africa|Zambia
+subregion	Nauru	Micronesia
+borders	Nauru	-
+subregion	Nepal	Southern Asia
+borders	Nepal	China|India
+subregion	Netherlands	Western Europe
+borders	Netherlands	Belgium|Germany
+subregion	New Zealand	Australia and New Zealand
+borders	New Zealand	-
+subregion	Nicaragua	Central America
+borders	Nicaragua	Costa Rica|Honduras
+subregion	Niger	Western Africa
+borders	Niger	Algeria|Benin|Burkina Faso|Chad|Libya|Mali|Nigeria
+subregion	Nigeria	Western Africa
+borders	Nigeria	Benin|Cameroon|Chad|Niger
+subregion	North Korea	Eastern Asia
+borders	North Korea	China|Russia|South Korea
+subregion	North Macedonia	Southern Europe
+borders	North Macedonia	Albania|Bulgaria|Greece|Serbia
+subregion	Norway	Northern Europe
+borders	Norway	Finland|Russia|Sweden
+subregion	Oman	Western Asia
+borders	Oman	Saudi Arabia|United Arab Emirates|Yemen
+subregion	Pakistan	Southern Asia
+borders	Pakistan	Afghanistan|China|India|Iran
+subregion	Palau	Micronesia
+borders	Palau	-
+subregion	Panama	Central America
+borders	Panama	Colombia|Costa Rica
+subregion	Papua New Guinea	Melanesia
+borders	Papua New Guinea	Indonesia
+subregion	Paraguay	South America
+borders	Paraguay	Argentina|Bolivia|Brazil
+subregion	Peru	South America
+borders	Peru	Bolivia|Brazil|Chile|Colombia|Ecuador
+subregion	Philippines	South-Eastern Asia
+borders	Philippines	-
+subregion	Poland	Eastern Europe
+borders	Poland	Belarus|Czechia|Germany|Lithuania|Russia|Slovakia|Ukraine
+subregion	Portugal	Southern Europe
+borders	Portugal	Spain
+subregion	Qatar	Western Asia
+borders	Qatar	Saudi Arabia
+subregion	Romania	Eastern Europe
+borders	Romania	Bulgaria|Hungary|Moldova|Serbia|Ukraine
+subregion	Russia	Eastern Europe
+borders	Russia	Azerbaijan|Belarus|China|Estonia|Finland|Georgia|Kazakhstan|Latvia|Lithuania|Mongolia|North Korea|Norway|Poland|Ukraine
+subregion	Rwanda	Eastern Africa
+borders	Rwanda	Burundi|DR Congo|Tanzania|Uganda
+subregion	Saint Kitts and Nevis	Caribbean
+borders	Saint Kitts and Nevis	-
+subregion	Saint Lucia	Caribbean
+borders	Saint Lucia	-
+subregion	Saint Vincent and the Grenadines	Caribbean
+borders	Saint Vincent and the Grenadines	-
+subregion	Samoa	Polynesia
+borders	Samoa	-
+subregion	San Marino	Southern Europe
+borders	San Marino	Italy
+subregion	Sao Tome and Principe	Middle Africa
+borders	Sao Tome and Principe	-
+subregion	Saudi Arabia	Western Asia
+borders	Saudi Arabia	Iraq|Jordan|Kuwait|Oman|Qatar|United Arab Emirates|Yemen
+subregion	Senegal	Western Africa
+borders	Senegal	Gambia|Guinea|Guinea-Bissau|Mali|Mauritania
+subregion	Serbia	Southern Europe
+borders	Serbia	Bosnia and Herzegovina|Bulgaria|Croatia|Hungary|Montenegro|North Macedonia|Romania
+subregion	Seychelles	Eastern Africa
+borders	Seychelles	-
+subregion	Sierra Leone	Western Africa
+borders	Sierra Leone	Guinea|Liberia
+subregion	Singapore	South-Eastern Asia
+borders	Singapore	Malaysia
+subregion	Slovakia	Eastern Europe
+borders	Slovakia	Austria|Czechia|Hungary|Poland|Ukraine
+subregion	Slovenia	Southern Europe
+borders	Slovenia	Austria|Croatia|Hungary|Italy
+subregion	Solomon Islands	Melanesia
+borders	Solomon Islands	-
+subregion	Somalia	Eastern Africa
+borders	Somalia	Ethiopia|Kenya
+subregion	South Africa	Southern Africa
+borders	South Africa	Botswana|Eswatini|Lesotho|Mozambique|Namibia|Zimbabwe
+subregion	South Korea	Eastern Asia
+borders	South Korea	North Korea
+subregion	South Sudan	Eastern Africa
+borders	South Sudan	Central African Republic|DR Congo|Ethiopia|Kenya|Sudan|Uganda
+subregion	Spain	Southern Europe
+borders	Spain	Andorra|France|Morocco|Portugal
+subregion	Sri Lanka	Southern Asia
+borders	Sri Lanka	-
+subregion	Sudan	Northern Africa
+borders	Sudan	Central African Republic|Chad|Egypt|Eritrea|Ethiopia|Libya|South Sudan
+subregion	Suriname	South America
+borders	Suriname	Brazil|France|Guyana
+subregion	Sweden	Northern Europe
+borders	Sweden	Finland|Norway
+subregion	Switzerland	Western Europe
+borders	Switzerland	Austria|France|Germany|Italy|Liechtenstein
+subregion	Syria	Western Asia
+borders	Syria	Iraq|Israel|Jordan|Lebanon|Turkey
+subregion	Tajikistan	Central Asia
+borders	Tajikistan	Afghanistan|China|Kyrgyzstan|Uzbekistan
+subregion	Tanzania	Eastern Africa
+borders	Tanzania	Burundi|DR Congo|Kenya|Malawi|Mozambique|Rwanda|Uganda|Zambia
+subregion	Thailand	South-Eastern Asia
+borders	Thailand	Cambodia|Laos|Malaysia|Myanmar
+subregion	Timor-Leste	South-Eastern Asia
+borders	Timor-Leste	Indonesia
+subregion	Togo	Western Africa
+borders	Togo	Benin|Burkina Faso|Ghana
+subregion	Tonga	Polynesia
+borders	Tonga	-
+subregion	Trinidad and Tobago	Caribbean
+borders	Trinidad and Tobago	-
+subregion	Tunisia	Northern Africa
+borders	Tunisia	Algeria|Libya
+subregion	Turkey	Western Asia
+borders	Turkey	Armenia|Azerbaijan|Bulgaria|Georgia|Greece|Iran|Iraq|Syria
+subregion	Turkmenistan	Central Asia
+borders	Turkmenistan	Afghanistan|Iran|Kazakhstan|Uzbekistan
+subregion	Tuvalu	Polynesia
+borders	Tuvalu	-
+subregion	Uganda	Eastern Africa
+borders	Uganda	DR Congo|Kenya|Rwanda|South Sudan|Tanzania
+subregion	Ukraine	Eastern Europe
+borders	Ukraine	Belarus|Hungary|Moldova|Poland|Romania|Russia|Slovakia
+subregion	United Arab Emirates	Western Asia
+borders	United Arab Emirates	Oman|Saudi Arabia
+subregion	United Kingdom	Northern Europe
+borders	United Kingdom	Ireland
+subregion	United States	Northern America
+borders	United States	Canada|Mexico
+subregion	Uruguay	South America
+borders	Uruguay	Argentina|Brazil
+subregion	Uzbekistan	Central Asia
+borders	Uzbekistan	Afghanistan|Kazakhstan|Kyrgyzstan|Tajikistan|Turkmenistan
+subregion	Vanuatu	Melanesia
+borders	Vanuatu	-
+subregion	Vatican City	Southern Europe
+borders	Vatican City	Italy
+subregion	Venezuela	South America
+borders	Venezuela	Brazil|Colombia|Guyana
+subregion	Vietnam	South-Eastern Asia
+borders	Vietnam	Cambodia|China|Laos
+subregion	Yemen	Western Asia
+borders	Yemen	Oman|Saudi Arabia
+subregion	Zambia	Eastern Africa
+borders	Zambia	Angola|DR Congo|Malawi|Mozambique|Namibia|Tanzania|Zimbabwe
+subregion	Zimbabwe	Eastern Africa
+borders	Zimbabwe	Botswana|Mozambique|South Africa|Zambia
