@@ -39,7 +39,8 @@ make
 ```
 
 Enter sends a question, Esc stops an answer, Up recalls earlier questions,
-PgUp and PgDn scroll, and `/help` lists the commands.
+PgUp, PgDn and the mouse wheel scroll (hold Shift to select text with the
+mouse), and `/help` lists the commands.
 
 ```
 ./little 0            creativity 0 to 9 (0 = always the surest answer)
@@ -47,6 +48,14 @@ PgUp and PgDn scroll, and `/help` lists the commands.
 ./little -b < FILE    one answer per line
 ./little -m FILE      another weight file (default: little.bin here, else next to little)
 ```
+
+Little knows the date and time from the computer's clock. The network
+answers "What time is it?" with "It is {time}.", and the program prints the
+clock's value in place of the slot: `{time}` 2:05 PM, `{date}` November 24,
+1998, `{day}` Tuesday, `{month}`, `{year}`, `{daypart}` (morning, afternoon,
+evening or night), `{tomorrow}`, `{yesterday}` and `{season}` (by the
+month, as in the northern half of the world). If the PC's clock is wrong,
+so is Little.
 
 On 32-bit x86 `make` builds one program for any PC from the 486 up, tuned
 for the Pentium MMX. It uses MMX only if the CPU has it;
@@ -272,6 +281,13 @@ hand-written facts the network learns from:
   answer one character's words with the next character's. Paragraphs with
   racial slurs or caricatured dialect are left out, and so are books with
   many of them.
+- **Everyday talk** from two U.S. State Department books for English
+  learners: the 30 short dialogues of *Everyday Conversations: Learning
+  American English* (public domain; greetings, shopping, directions, the
+  doctor), and the 30 interviews of *American Teens
+  Talk!* by Nancy Ackles (reproduced with attribution), where teenagers
+  answer questions about school, family and weekends. In
+  `training/talk/`; not yet in the released network.
 
 It wants a CUDA GPU. The downloads take about an hour:
 
@@ -309,6 +325,32 @@ The released network was trained before the move from TINY, so it still
 calls itself Tiny and thinks it runs on DOS; the facts in
 `training/facts/` now describe Little on Linux. With those facts the same
 network scores 72.6%.
+
+### What the training would have taken in 1998
+
+Little runs on a 1998 PC, but it could not have been trained on one. The
+latest run (v6) took 4 hours on an RTX PRO 4500: 244,753 steps of 256
+examples, about 5.9 billion letters, 11.0 million weights. That is about
+4.1×10¹⁷ operations, counting the padding in each batch, so the GPU
+sustained about 28 TFLOPS, roughly a seventh of its tensor peak. The same
+work on the computers of 1998:
+
+| Machine | Speed (peak) | At peak | Realistic |
+|---|---|---|---|
+| Pentium MMX 233 (x87), the PC Little runs on | 0.23 GFLOPS | ~55 years | ~110 years |
+| Pentium II 450 (x87, no SSE yet) | 0.45 GFLOPS | ~29 years | ~57 years |
+| DEC Alpha 21264, 600 MHz | 1.20 GFLOPS | ~11 years | ~22 years |
+| ASCI Red, fastest supercomputer of 1998 | 1.83 TFLOPS | ~3 days | ~4 days |
+
+The realistic column assumes half the peak for the desktop CPUs, about what
+tuned matrix code reached on them, and the LINPACK rate (1.34 TFLOPS) for
+ASCI Red. A model this small could not have kept ASCI Red's 9,152 CPUs busy,
+so its time is a lower bound. Memory was not the obstacle: the weights and
+the optimizer state take about 180 MB, which a 1998 workstation could hold.
+The figures come from `training/cost.py runs/v6.log`.
+
+How the amount of training text compares with the size of the network, and
+with well-known language models, is in [DATA_SCALE.md](DATA_SCALE.md).
 
 ## Licence
 
