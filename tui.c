@@ -32,7 +32,7 @@
 typedef struct { unsigned char r, g, b, lin, x256, ansi; } Token;
 
 enum { T_PAGE, T_RAISED, T_LINE, T_FAINT, T_MUTED, T_INK2, T_INK,
-       T_ACCENT, T_MATCHA, T_WARN, T_BAD, T_COUNT };
+       T_ACCENT, T_MATCHA, T_WARN, T_BAD, T_STAT, T_COUNT };
 
 static const Token tokens[T_COUNT] = {
     { 0x12, 0x11, 0x10,  0, 233,  0 },
@@ -45,17 +45,20 @@ static const Token tokens[T_COUNT] = {
     { 0x39, 0x87, 0xe5,  4,  68, 12 },
     { 0x8e, 0xde, 0x2b,  2, 112, 10 },
     { 0xfa, 0xb2, 0x19,  3, 214, 11 },
-    { 0xf0, 0x62, 0x5a,  1, 203,  9 }
+    { 0xf0, 0x62, 0x5a,  1, 203,  9 },
+    { 0x74, 0x72, 0x6d,  8, 243,  8 }       /* dim grey: letter count and speed */
 };
 
 enum { R_PAGE, R_TEXT, R_MUTED, R_FAINT, R_LINE, R_ACCENT, R_MATCHA, R_WARN,
-       R_BAD, R_BUBBLE, R_TITLE, R_MMX, R_COUNT };
+       R_BAD, R_BUBBLE, R_TITLE, R_MMX, R_STATS, R_COUNT };
 
 static const unsigned char roles[R_COUNT][2] = {
     { T_INK2, T_PAGE }, { T_INK, T_PAGE }, { T_MUTED, T_PAGE }, { T_FAINT, T_PAGE },
     { T_LINE, T_PAGE }, { T_ACCENT, T_PAGE }, { T_MATCHA, T_PAGE }, { T_WARN, T_PAGE },
-    { T_BAD, T_PAGE }, { T_INK, T_RAISED }, { T_INK, T_PAGE },
-    { T_WARN, T_PAGE }          /* "MMX" in the title, golden yellow */
+    { T_BAD, T_PAGE }, { T_ACCENT, T_PAGE },   /* your messages: light blue text, no background */
+    { T_INK, T_PAGE },
+    { T_WARN, T_PAGE },         /* "MMX" in the title, golden yellow */
+    { T_STAT, T_PAGE }          /* letter count and speed under an answer: dim */
 };
 
 enum { C_16, C_256, C_TRUE, C_LINUX };
@@ -214,7 +217,7 @@ static void ui_restore(void)
         return;
     active = 0;
     olen = 0;
-    out("\033[0m\033[?7h");
+    out("\033[0m\033[?7h\033[?1006l\033[?1000l");
     if (glyph_mode == GM_CP437)
         out("\033[10m");
     if (color_mode == C_LINUX)
@@ -291,8 +294,7 @@ static int probe_utf8(void)
     int c, col = 0, state = 0;
     unsigned long end;
 
-    olen = 0;
-    out("\r\xc3\xa9\033[6n");
+    out("\r\xc3\xa9\033[6n");           /* after what ui_init queued: never drop that */
     out_flush();
     end = now_ms() + 250;
     while (now_ms() < end) {
@@ -323,6 +325,19 @@ static void detect_colors(int console)
         color_mode = C_256;
     else
         color_mode = C_16;
+}
+
+/* The screen modes Little needs on the alternate screen: no line wrap, no
+   cursor, and the mouse wheel reported to Little, so that the wheel scrolls
+   the chat and the terminal never scrolls its own view; holding Shift still
+   selects text with the mouse. Asked for again on every full repaint, in
+   case something reset the terminal. */
+static void screen_modes(void)
+{
+    out("\033[?7l\033[?25l");
+    if (color_mode != C_LINUX)
+        out("\033[?1000h\033[?1006h");
+    term_cursor = 0;
 }
 
 static void ui_init(void)
@@ -367,8 +382,8 @@ static void ui_init(void)
         }
     term_role = -1;
     set_role(R_PAGE);
-    out("\033[?7l\033[?25l\033[2J");
-    term_cursor = 0;
+    screen_modes();
+    out("\033[2J");
     set_size();
 }
 
@@ -491,7 +506,7 @@ static void draw_msg(const Msg *m, int top, int left, int w, int clip_t, int cli
     if (m->stats[0]) {
         y = top + (n ? n : 1);
         if (y >= clip_t && y <= clip_b)
-            text_at(left + 2, y, m->stats, R_MUTED);
+            text_at(left + 2, y, m->stats, R_STATS);
     }
 }
 
@@ -509,7 +524,7 @@ static void draw_empty(int left, int w, int t, int b)
 
     if (h >= 8) {
         y = t + (h - 7) / 2;
-        center_text(left, w, y, "T I N Y", R_TITLE);
+        center_text(left, w, y, "Little", R_TITLE);
         center_text(left, w, y + 1, "A small neural network on your computer.", R_MUTED);
         center_text(left, w, y + 3, "try asking", R_FAINT);
         for (i = 0; i < 3; i++)
@@ -712,6 +727,7 @@ static void frame(int force)
     if (resized) {
         resized = 0;
         set_size();
+        screen_modes();
         term_role = -1;
         set_role(R_PAGE);
         out("\033[2J");
@@ -727,7 +743,13 @@ static void frame(int force)
 /* ---- keyboard ----------------------------------------------------- */
 
 enum { K_NONE = -1, K_EOF = -2, K_UP = 256, K_DOWN, K_LEFT, K_RIGHT, K_HOME,
-       K_END, K_DEL, K_PGUP, K_PGDN, K_OTHER };
+       K_END, K_DEL, K_PGUP, K_PGDN, K_WHEEL_UP, K_WHEEL_DOWN, K_OTHER };
+
+/* a mouse report: button 64 is the wheel turned up, 65 down; clicks are ignored */
+static int mouse_key(int button)
+{
+    return button == 64 ? K_WHEEL_UP : button == 65 ? K_WHEEL_DOWN : K_OTHER;
+}
 
 static int read_key(int ms)
 {
@@ -753,6 +775,23 @@ static int read_key(int ms)
         if (d == '[') {                 /* Linux console F1 to F5 */
             in_byte(40);
             return K_OTHER;
+        }
+        if (d == '<') {                 /* mouse, ESC [ < button ; x ; y M (or m) */
+            n = 0;
+            d = in_byte(40);
+            while (d >= '0' && d <= '9') {
+                n = n * 10 + d - '0';
+                d = in_byte(40);
+            }
+            while (d == ';' || (d >= '0' && d <= '9'))
+                d = in_byte(40);
+            return d == 'M' ? mouse_key(n) : K_OTHER;
+        }
+        if (d == 'M') {                 /* mouse, older form: ESC [ M and three bytes */
+            n = in_byte(40);
+            in_byte(40);
+            in_byte(40);
+            return n >= 32 ? mouse_key(n - 32) : K_OTHER;
         }
         if (d >= '0' && d <= '9') {
             n = 0;
@@ -825,50 +864,77 @@ static int stop_requested(void)
     }
 }
 
+/* adds n shown bytes to Little's answer, as far as they fit */
+static void show_add(Msg *m, const char *buf, int n)
+{
+    if (n > (int)sizeof(m->text) - 1 - m->len)
+        n = (int)sizeof(m->text) - 1 - m->len;
+    if (n <= 0)
+        return;
+    memcpy(m->text + m->len, buf, n);
+    m->len = (short)(m->len + n);
+    m->text[m->len] = 0;
+}
+
 static void ask(const char *q)
 {
     Msg *m;
-    int p, k, tok, stopped = 0, letters = 0, toks[LITTLE_BATCH];
+    int p = 0, k, w, tok, len, stopped = 0, letters = 0, toks[LITTLE_BATCH];
     unsigned long t0, first = 0, end;
+    char buf[LITTLE_SHOWMAX];
+    LittleShow show;
 
     add_msg('u', q);
     m = add_msg('a', "");
+    little_show_start(&show);
     live = m;
     chat_scroll = 0;
     gen_state = 1;
-    gen_n = (int)strlen(q) + 1;
+    len = (int)strlen(q);
+    gen_n = little_begin(len);          /* earlier turns still to be read, the question, its end mark */
     gen_i = 0;
     t0 = now_ms();
     frame(1);
 
-    /* the question and its end mark, several letters at a time */
-    for (p = 0; p < gen_n && !stopped; p += k) {
-        for (k = 0; k < little_batch && p + k < gen_n; k++)
-            toks[k] = p + k < gen_n - 1 ? LITTLE_TOKEN((unsigned char)q[p + k]) : LITTLE_END;
-        little_read_many(toks, p, k);
-        gen_i = p + k;
+    while (!stopped && little_tidy(little_batch) > 0) {
+        gen_i = gen_n - len - 1 - little_pending();
         stopped = stop_requested();
         frame(0);
     }
-    if (!stopped) {
+    /* the question and its end mark, several letters at a time */
+    for (p = 0; p <= len && !stopped; p += k) {
+        for (k = 0; k < little_batch && p + k <= len; k++)
+            toks[k] = p + k < len ? LITTLE_TOKEN((unsigned char)q[p + k]) : LITTLE_END;
+        little_feed(toks, k);
+        gen_i = gen_n - len - 1 + p + k;
+        stopped = stop_requested();
+        frame(0);
+    }
+    if (stopped && p <= len) {
+        little_end(0);                  /* the question was not read: as if never asked */
+    } else {
         gen_state = 2;
-        for (; p < little_ctx; p++) {
+        while (little_room()) {
             tok = little_next();
             if (tok <= LITTLE_END)
                 break;
             if (letters == 0)
                 first = now_ms();
-            m->text[letters++] = (char)LITTLE_LETTER(tok);
-            m->text[letters] = 0;
-            m->len = (short)letters;
-            frame(0);
-            little_read(tok, p);
+            letters++;
+            /* the clock slots ({time}, {date} ...) are shown filled in */
+            w = little_show(&show, LITTLE_LETTER(tok), buf);
+            show_add(m, buf, w);
+            if (w > 0)
+                frame(0);
+            little_take(tok);
             if (stop_requested()) {
                 stopped = 1;
                 break;
             }
         }
+        little_end(1);
     }
+    show_add(m, buf, little_show_end(&show, buf));
     end = now_ms();
     if (letters > 1 && end > first)
         sprintf(m->stats, "%s%d letters | %.1f/s | first in %.1f s", stopped ? "stopped | " : "",
@@ -908,6 +974,7 @@ static void command(const char *q)
         want_quit = 1;
     } else if (n == 6 && strncmp(q, "/clear", 6) == 0) {
         msg_count = msg_first = chat_scroll = 0;
+        little_forget();                /* a new chat: Little forgets the turns before */
     } else if ((n == 2 && strncmp(q, "/c", 2) == 0) ||
                (n == 11 && strncmp(q, "/creativity", 11) == 0)) {
         while (arg && *arg == ' ')
@@ -917,8 +984,9 @@ static void command(const char *q)
         else
             add_msg('s', "Creativity is a number from 0 (surest) to 9 (wild), like /creativity 3.");
     } else if (n == 5 && strncmp(q, "/help", 5) == 0) {
-        add_msg('s', "/clear  new chat\n/creativity 0-9  0 is surest, 9 is wild\n/quit  leave\n"
-                     "Esc stops an answer. PgUp and PgDn scroll. Up and Down recall questions.");
+        add_msg('s', "/clear  new chat, and Little forgets the turns before\n/creativity 0-9  0 is surest, 9 is wild\n/quit  leave\n"
+                     "Esc stops an answer. PgUp, PgDn and the mouse wheel scroll. Up and Down recall "
+                     "questions. Hold Shift to select text with the mouse.");
     } else {
         add_msg('s', "Unknown command. Try /help.");
     }
@@ -1017,6 +1085,11 @@ static void handle_key(int k)
         chat_scroll -= page;
         if (chat_scroll < 0) chat_scroll = 0;
         break;
+    case K_WHEEL_UP: chat_scroll += 3; break;
+    case K_WHEEL_DOWN:
+        chat_scroll -= 3;
+        if (chat_scroll < 0) chat_scroll = 0;
+        break;
     default:
         if (k >= 32 && k <= 126 && input_len < maxq) {
             memmove(input + input_pos + 1, input + input_pos, input_len - input_pos);
@@ -1064,7 +1137,12 @@ int tui_main(const char *model)
     frame(1);
 
     while (!want_quit) {
-        k = read_key(-1);
+        /* turns waiting to be read again are read while the person reads and types */
+        k = read_key(little_pending() > 0 ? 0 : -1);
+        if (k == K_NONE && little_pending() > 0) {
+            little_tidy(little_batch);
+            continue;
+        }
         if (k != K_NONE)
             handle_key(k);
         frame(1);

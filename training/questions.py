@@ -16,7 +16,7 @@ Every generator keeps some phrasings and items back for testing, so the
 test set measures whether the model generalises, not whether it memorised.
 
 Run: python3 -I questions.py   -> statistics and samples."""
-import glob, os, random, collections, string
+import glob, os, random, re, collections, string
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FACTS = os.path.join(HERE, 'facts')
@@ -50,6 +50,21 @@ def load_txt():
             else:
                 train_q, test_q = qs, []
             facts.append(dict(theme=theme, train_q=train_q, test_q=test_q, answers=ans))
+    # more wordings for training only, written by a local model and checked against the answers:
+    # facts/wordings/<theme>.txt, "first question => wording | wording"; never the test wording
+    first = {(f['theme'], f['train_q'][0]): f for f in facts if f['train_q']}
+    for fn in sorted(glob.glob(os.path.join(FACTS, 'wordings', '*.txt'))):
+        theme = os.path.basename(fn)[:-4]
+        for line in open(fn):
+            line = line.strip()
+            if not line or line.startswith('#'):
+                continue
+            q0, more = line.split('=>')
+            f = first.get((theme, q0.strip()))
+            if f is None:
+                continue                         # the fact was rewritten since; its wordings are dropped
+            seen = set(f['train_q'] + f['test_q'])
+            f['train_q'] += [q for q in (w.strip() for w in more.split('|')) if q and q not in seen]
     return facts
 
 
@@ -959,11 +974,99 @@ def typo(q, rng):
     return q
 
 
+INDIRECT = ('please tell me ', 'can you tell me ', 'i want to know ', 'tell me ', 'i wonder ', 'do you know ',
+            'could you tell me ')
+_KEEP_END = {'for', 'from', 'like', 'about', 'of', 'with', 'in', 'on', 'at', 'to', 'called', 'made', 'used', 'mean', 'do',
+             'by', 'into', 'after', 'before', 'between', 'part', 'exactly'}
+
+
+def indirect(q):
+    """after "I wonder" or "do you know" people say "what I can do with X", "who X is": the
+    reordered question, where that is a simple move"""
+    m = re.match(r"(?i)(what|where|when|why|how|which \w+|who) (can|could|should|will|would) (i|you|we|they) (.+)$", q)
+    if m:
+        return '%s %s %s %s' % (m.group(1), m.group(3), m.group(2), m.group(4))
+    m = re.match(r"(?i)(what|where|when|why|how|who) do (i|you|we|they) (.+)$", q)
+    if m:
+        return '%s %s %s' % (m.group(1), m.group(2), m.group(3))
+    m = re.match(r"(?i)(what|who|where) (is|are|was|were) (.+)$", q)
+    if m and m.group(3).split()[-1].lower() not in _KEEP_END:     # not "what a sound card for is"
+        return '%s %s %s' % (m.group(1), m.group(3), m.group(2))
+    return q
+
+
+# Misspelled names. typo() makes one slip of the fingers anywhere; people also spell a name the way it
+# sounds, often wrong in two or three places ("Coppenhaggan"). misspell() does that to a name Little
+# knows, keeps the first letter, and leaves the answer as it is, so the answer spells the name right.
+# Never for names Little does not know: that answer repeats the name as asked.
+_KNOWN = None
+
+
+def known_words():
+    global _KNOWN
+    if _KNOWN is None:
+        _KNOWN, plain = set(), set()
+        for pairs in REL.values():
+            for s, a in pairs:
+                _KNOWN.update(x.lower() for x in re.findall(r"\b[A-Z][a-z]{4,}\b", s + ' ' + a))
+                plain.update(re.findall(r"\b[a-z]{5,}\b", s + ' ' + a))
+        for f in TXT:
+            plain.update(re.findall(r"\b[a-z]{5,}\b", ' '.join(f['train_q'] + f['answers'])))
+        _KNOWN -= plain                                     # names only: not "Where" at the start of a sentence
+    return _KNOWN
+
+
+_SOUNDS = [('ph', 'f'), ('f', 'ph'), ('ck', 'k'), ('c', 'k'), ('k', 'c'), ('ie', 'ei'), ('ei', 'ie'), ('ou', 'u'),
+           ('s', 'z'), ('z', 's'), ('y', 'i'), ('i', 'y'), ('gh', ''), ('th', 't'), ('sch', 'sh'), ('x', 'ks'),
+           ('qu', 'kw'), ('w', 'v'), ('v', 'w'), ('j', 'g'), ('g', 'j'), ('ss', 's'), ('s', 'ss'), ('c', 's')]
+
+
+def _misspell1(w, rng):
+    for _ in range(10):
+        i = rng.randrange(1, len(w))
+        c, k = w[i], rng.random()
+        if k < 0.3 and c.isalpha() and c not in 'aeiouy':
+            if i + 1 < len(w) and w[i + 1] == c:
+                return w[:i] + w[i + 1:]                    # one letter where there are two
+            return w[:i] + c + w[i:]                        # two where there is one
+        if k < 0.6 and c in 'aeiou':
+            return w[:i] + rng.choice([v for v in 'aeio' if v != c]) + w[i + 1:]   # the vowel as it sounds
+        if k < 0.9:
+            for x, y in rng.sample(_SOUNDS, len(_SOUNDS)):
+                j = w.find(x, 1)
+                if j > 0:
+                    return w[:j] + y + w[j + len(x):]
+        elif w.endswith('e'):
+            return w[:-1]
+    return w
+
+
+def misspell(q, rng):
+    known = known_words()
+    ws = [m for m in re.finditer(r"[A-Za-z]{5,}", q) if m.group(0).lower() in known]
+    if not ws:
+        return q
+    m = rng.choice(ws)
+    w = v = m.group(0)
+    for _ in range(1 if len(w) < 7 else rng.choice((1, 2, 2, 3))):
+        v = _misspell1(v, rng)
+    if v.lower() == w.lower() or v.lower() in known:
+        return q                                            # not another name Little knows
+    return q[:m.start()] + v + q[m.end():]
+
+
+MISSPELL = 0.06
+NO_MISSPELL = ('letters', 'unknown', 'names')                # spelling questions; unknown names are echoed
+
+
 def style(q, rng, test=False, typos=True):
     if typos and not test and rng.random() < 0.10:
         q = typo(q, rng)
     if rng.random() < 0.18:
-        q = rng.choice(PREFIX) + q
+        p = rng.choice(PREFIX)
+        if p in INDIRECT and rng.random() < 0.6:
+            q = indirect(q)
+        q = p + q
     r = rng.random()
     if r < 0.45:
         q = q.lower()
@@ -971,10 +1074,13 @@ def style(q, rng, test=False, typos=True):
         q = cap(q)
     elif r < 0.81:
         q = q.upper()                                       # caps lock
-    if rng.random() < 0.5:
+    r = rng.random()
+    if r < 0.5:
         q += '?'
-    elif rng.random() < 0.08:
-        q += rng.choice(SUFFIX)
+    elif r < 0.62 and not q.endswith('.'):           # "Tell me about Nintendo DS." - the full stop is not the name's
+        q += '.'
+    elif r < 0.66:
+        q += rng.choice(SUFFIX + ['.', ' please.'])
     if rng.random() < 0.03:
         q = '  ' + q.replace(' ', '  ', 1)
     return q
@@ -982,7 +1088,7 @@ def style(q, rng, test=False, typos=True):
 
 # ---------------------------------------------------------------- mixture
 GENS = [  # name, function, share of the training data
-    ('facts', g_txt, 0.23),
+    ('facts', g_txt, 0.144),          # one-off facts: ~6% of Little's mix, still ~4,000 sightings each per 3 h
     ('tables', g_rel, 0.31),
     ('landlocked', g_landlocked, 0.015),
     ('borders', g_borders, 0.035),
@@ -993,7 +1099,7 @@ GENS = [  # name, function, share of the training data
     ('numbers', g_numbers, 0.10),
     ('numbers2', g_numbers2, 0.02),
     ('letters', g_letters, 0.06),
-    ('unknown', g_unknown, 0.03),
+    ('unknown', g_unknown, 0.015),   # gibberish names; mix.py adds real and real-sounding ones
 ]
 
 
@@ -1004,6 +1110,8 @@ def sample(rng, test=False, kind=None):
         else:
             name, fn, _ = rng.choices(GENS, weights=[g[2] for g in GENS])[0]
         q, a, theme = fn(rng, test)
+        if not test and name not in NO_MISSPELL and rng.random() < MISSPELL:
+            q = misspell(q, rng)
         q = style(q, rng, test, typos=name not in ('letters', 'yesno', 'numbers2'))
         if len(q) <= 80 and len(q) + len(a) <= MAXLEN and all(32 <= ord(c) <= 126 for c in q + a):
             return q, a, name

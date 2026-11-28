@@ -3,3 +3,5 @@ runs/
 sources/
 little
 .venv/
+training/talk/assistant.txt
+training/facts-next/

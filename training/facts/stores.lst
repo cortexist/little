@@ -1,0 +1,62 @@
+# Stores: name, kind of store, what you can buy there: things separated by commas, the main
+# ones first (answers name the first two or three). Written by hand (MIT, like everyday.tsv);
+# not a .tsv, so it is not read as a fact table. mix.py g_place asks what a store sells, where to buy a thing, and
+# "is X a bookstore?".
+Walmart	discount store	groceries, clothes, toys, electronics, medicine
+Target	discount store	clothes, groceries, toys, home goods, electronics
+Costco	warehouse club	groceries in big packs, electronics, tires, household things
+Sam's Club	warehouse club	groceries in big packs, electronics, household things
+Kmart	discount store	clothes, toys, home goods, snacks
+Sears	department store	tools, appliances, clothes
+JCPenney	department store	clothes, shoes, jewelry, home goods
+Macy's	department store	clothes, shoes, perfume, home goods
+Kohl's	department store	clothes, shoes, home goods
+Nordstrom	department store	fashion clothes, shoes
+Home Depot	home improvement store	tools, wood, paint, plants
+Lowe's	home improvement store	tools, wood, paint, appliances
+Best Buy	electronics store	computers, TVs, phones, video games
+RadioShack	electronics store	electronic parts, batteries, radios, cables
+Circuit City	electronics store	TVs, stereos, computers, video games
+CompUSA	computer store	computers, printers, software, computer parts
+TigerDirect	computer store	computer parts, computers, software
+Toys R Us	toy store	toys, games, bikes, video games
+Babies R Us	baby store	cribs, strollers, diapers, baby clothes
+KB Toys	toy store	toys, games
+FAO Schwarz	toy store	toys, dolls, stuffed animals
+Borders	bookstore	books, magazines, music, movies
+B. Dalton	bookstore	books, magazines
+Waldenbooks	bookstore	books, magazines, calendars
+Crown Books	bookstore	cheap books
+Barnes and Noble	bookstore	books, magazines, toys, games, coffee
+Blockbuster	video rental store	movies to rent, video games to rent
+Hollywood Video	video rental store	movies to rent, video games to rent
+Tower Records	music store	records, tapes, CDs
+Sam Goody	music store	CDs, tapes, movies
+Musicland	music store	CDs, tapes, movies
+Woolworth	five-and-dime store	candy, toys, household things
+Kroger	supermarket	groceries, bread, milk, fruit, vegetables
+Safeway	supermarket	groceries, bread, milk, fruit, vegetables
+Publix	supermarket	groceries, sandwiches, fruit, vegetables
+Trader Joe's	grocery store	groceries, snacks, frozen food, flowers
+Whole Foods	supermarket	organic food, groceries
+Aldi	supermarket	cheap groceries
+Walgreens	drugstore	medicine, snacks, makeup, photos
+CVS	drugstore	medicine, snacks, makeup, photos
+Rite Aid	drugstore	medicine, snacks, makeup
+Dollar General	discount store	snacks, cleaning supplies, household things
+Dollar Tree	discount store	party supplies, snacks, household things
+Ikea	furniture store	furniture, kitchen things, meatballs
+Amazon	online store	almost anything
+GameStop	video game store	video games, game consoles, used games
+EB Games	video game store	video games, game consoles
+Staples	office supply store	paper, pens, printer ink, school supplies
+Office Depot	office supply store	paper, pens, printer ink, school supplies
+Petco	pet store	pet food, fish, pet toys
+PetSmart	pet store	pet food, pet toys, pet supplies
+Michaels	craft store	art supplies, yarn, paint, picture frames
+Hobby Lobby	craft store	art supplies, yarn, fabric, decorations
+Gap	clothing store	jeans, shirts, sweaters
+Old Navy	clothing store	clothes for the whole family
+Foot Locker	shoe store	sneakers, sports clothes
+Payless	shoe store	cheap shoes
+Pier 1	home decor store	candles, pillows, home decorations

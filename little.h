@@ -41,6 +41,42 @@ int  little_max_question(void);
 int  little_clean(const char *line, char *q, int max);
 int  little_is_word(const char *s, const char *word);
 
+/* Clock slots. The network writes {time}, {date}, {day}, {month}, {year},
+   {daypart}, {tomorrow}, {yesterday} or {season}, and the program shows the value from
+   this computer's clock instead: "2:05 PM", "November 24, 1998", "Tuesday",
+   "November", "1998", "afternoon", "Wednesday", "Monday"; {season} gives
+   "winter", "spring", "summer" or "autumn" by the month. The network still
+   reads back the letters it wrote; only what is shown changes.
+   little_show() takes the network's letters one by one and writes what to
+   show now into out (at least LITTLE_SHOWMAX bytes, not 0-terminated), and
+   returns how many bytes that is: 0 while a slot may still be open. At the end
+   of the answer, little_show_end() gives back anything left open.
+   A comma is held back until the next letter: an answer that ends on a comma
+   ends on a period instead (book replies cut before "said Tom" taught it that). */
+#define LITTLE_SHOWMAX 40
+typedef struct { char name[12]; int n, comma; } LittleShow;  /* n = -1: no slot open */
+void little_show_start(LittleShow *s);
+int  little_show(LittleShow *s, int ch, char *out);
+int  little_show_end(LittleShow *s, char *out);
+int  little_slot(const char *name, char *out);          /* value, or -1 */
+
+/* Earlier turns (see little.c). For each question: little_begin(its length),
+   which says how many letters are to be read before the answer starts;
+   little_feed() the question and its end mark; little_take() each letter the
+   network writes, while little_room(); then little_end(1), or little_end(0)
+   when stopped before the question was read. little_tidy(n) reads up to n
+   letters of turns waiting to be read again, and returns how many still wait;
+   little_forget() starts a new conversation. */
+int  little_memory(void);
+void little_forget(void);
+int  little_begin(int len);
+void little_feed(const int *toks, int n);
+int  little_room(void);
+void little_take(int tok);
+void little_end(int finished);
+int  little_pending(void);
+int  little_tidy(int most);
+
 int  tui_main(const char *model);
 
 #endif

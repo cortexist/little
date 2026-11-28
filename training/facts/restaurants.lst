@@ -1,0 +1,51 @@
+# Restaurants: name, kind of place, what you can eat there (things separated by commas, the
+# main ones first). Written by hand (MIT). mix.py g_place asks what you can eat at a place and where to get a food.
+McDonald's	fast food restaurant	hamburgers, French fries, Big Macs, Happy Meals, milkshakes
+Wendy's	fast food restaurant	square hamburgers, Frostys, French fries
+Burger King	fast food restaurant	Whoppers, hamburgers, French fries, onion rings
+Panda Express	fast food restaurant	orange chicken, fried rice, chow mein
+Taco Bell	fast food restaurant	tacos, burritos, nachos
+Applebee's	family restaurant	hamburgers, steaks, salads, chicken
+Chili's	family restaurant	fajitas, hamburgers, ribs
+Olive Garden	Italian restaurant	pasta, breadsticks, salad, lasagna
+Red Lobster	seafood restaurant	shrimp, lobster, fish, cheese biscuits
+Denny's	diner	pancakes, eggs, bacon, hamburgers
+IHOP	pancake restaurant	pancakes, waffles, eggs, crepes
+Waffle House	diner	waffles, hash browns, eggs
+Cracker Barrel	family restaurant	biscuits, fried chicken, pancakes
+Subway	sandwich shop	sandwiches, subs, cookies
+Pizza Hut	pizza restaurant	pizza, breadsticks, wings
+Domino's	pizza place	pizza delivered to your home, wings
+Papa John's	pizza place	pizza, garlic sauce
+Little Caesars	pizza place	pizza, crazy bread
+KFC	fast food restaurant	fried chicken, mashed potatoes, biscuits, coleslaw
+Popeyes	fast food restaurant	fried chicken, biscuits, chicken sandwiches
+Chick-fil-A	fast food restaurant	chicken sandwiches, chicken nuggets, waffle fries
+Arby's	fast food restaurant	roast beef sandwiches, curly fries
+Sonic	drive-in restaurant	hamburgers, hot dogs, slushes, tater tots
+Dairy Queen	fast food restaurant	ice cream, Blizzards, hamburgers
+Jack in the Box	fast food restaurant	hamburgers, tacos, curly fries
+In-N-Out	hamburger restaurant	hamburgers, French fries, milkshakes
+Five Guys	hamburger restaurant	hamburgers, French fries, peanuts
+Chipotle	fast food restaurant	burritos, burrito bowls, tacos, chips
+Starbucks	coffee shop	coffee, Frappuccinos, tea, pastries
+Dunkin'	coffee shop	doughnuts, coffee, bagels
+Krispy Kreme	doughnut shop	glazed doughnuts, coffee
+Baskin-Robbins	ice cream shop	ice cream in 31 flavors, ice cream cakes
+Cold Stone	ice cream shop	ice cream with toppings mixed in
+Hardee's	fast food restaurant	hamburgers, biscuits, fried chicken
+Carl's Jr.	fast food restaurant	hamburgers, French fries
+White Castle	hamburger restaurant	small square hamburgers
+Long John Silver's	seafood restaurant	fried fish, hush puppies, shrimp
+Panera	bakery cafe	soup, sandwiches, bread, salads
+Outback Steakhouse	steakhouse	steaks, Bloomin' Onions, ribs
+Golden Corral	buffet restaurant	all you can eat from a buffet
+Ponderosa	steakhouse	steaks, a salad bar
+Bennigan's	family restaurant	sandwiches, hamburgers
+Chuck E. Cheese	family restaurant	pizza, arcade games, birthday parties
+Shakey's	pizza restaurant	pizza, fried chicken, potatoes
+Sbarro	pizza restaurant	big slices of pizza
+Orange Julius	drink stand	Orange Julius drinks, smoothies
+Auntie Anne's	pretzel stand	soft pretzels, pretzel bites, lemonade
+Cinnabon	bakery	cinnamon rolls
+Pizza Inn	pizza buffet	pizza from a buffet

@@ -1,0 +1,503 @@
+# American Teens Talk! by Nancy Ackles, U.S. Department of State, Office
+# of English Language Programs (2016); reproduced with attribution, as the
+# publication allows. Built by ../teens.py from the PDF's text.
+
+# Bianca, 17
+Interviewer: What have you been doing this week?
+Bianca: Well, this week I started with having a day off on Monday, but I've been doing a lot of calculus homework the entire week. I was lucky enough to go to a conference today, on women's philanthropy, and I was so excited to meet a lot of people who are involved in supporting many philanthropies which deal with feeding the hungry in my area.
+Interviewer: Why did you get to go to the conference?
+Bianca: I got to go to the conference because I am on the service council at my school, and I was one of the ten in the county who was invited. I was able to meet Barbara Bush's granddaughter, and she was speaking about her charity that she has had for about ten years, which is called FEED, which basically feeds hungry children in America as well as around the world.
+Interviewer: What does the service council do?
+Bianca: What the service council does is try to get my school united in doing service projects or raising money for local food banks. We also put together Christmas care packages for abused as well as neglected children.
+Interviewer: What did you do for the Labor Day holiday?
+Bianca: For the Labor Day holiday, I was doing a lot of studying to get ready for my calculus and Spanish class. But we also had a barbecue for dinner and we ate as a family, which is something we always do on holidays and long weekends.
+Interviewer: Can you tell me a little bit about your family?
+Bianca: My parents came to America from India, and they met in college. My grandmother is Portuguese, and I am very close to her. I also have a younger sister, named Capri, and she is fifteen years old.
+Interviewer: Does your family have any special traditions?
+Bianca: Yes, we have lots of special traditions, and they are really all important to me. I grew up cooking with my grandmother and my mother, so baking cookies for Christmas is a huge tradition. We love Italian food, grilled chicken, and salads.
+Interviewer: What do you want to do after high school?
+Bianca: I would love to go to college and pursue my passions for Spanish, history, and business.
+Interviewer: Do you have an idea of a career you'd like to follow?
+Bianca: I would love to somehow bring all of these passions together by doing a type of corporate job, but I'm not really quite sure yet.
+Interviewer: Is there anything that you would like to say to kids in other countries?
+Bianca: I'm so excited to be able to talk to you guys and to share part of my culture with you guys. I hope one day to travel to your countries and to learn a little bit more about how small the world really is.
+
+# Max, 15
+Interviewer: What have you been doing this week?
+Max: Oh well, let's see, this has been a different week than usual. Last Friday my school orchestra went to Atlanta, Georgia, where we went to perform in a competition and we went everywhere in Atlanta after that. We went to the Hard Rock Cafe and even got to listen to the Atlanta Symphony. It was like a two-and-a-half-hour performance, but they were unbelievable! It was great! The next day we attended the actual competition and were ranked as being superior, which is the best ranking of course. And after that we went to Six Flags, the amusement park, for about nine hours and rode just about every ride there. And then the next day we went to the Georgia Aquarium and got to see all sorts of sea life that was really cool from all over the world. And after that we went to the World of Coca-Cola and got to taste sodas from every continent. It was very neat. Following that day we got back on the bus and rode five hours all the way home watching Jack Black movies.
+Interviewer: Who is Jack Black?
+Max: Oh, he's a real goofy actor. The bus ride was kind of long because of Atlanta's traffic, so it felt good to be back in my little old hometown.
+Interviewer: What instrument do you play?
+Max: Well, my main instrument is the piano, but I also play the bass guitar and the upright bass, which is what I play in the school orchestra.
+Interviewer: What do you do on an ordinary day?
+Max: On an ordinary school day, I try to wake up at 6:00 every morning and get some extra piano practice before going to what we call zero period at school. Most students start at first period, but zero period is like an extra class you can take before that. I take jazz ensemble. I get home after school at around 4:30, and then I do homework, eat dinner, practice instruments, or maybe go to church for a music rehearsal, and I usually try to go to bed by 11:00.
+Interviewer: Is there anything you would like to say to kids in other countries?
+Max: Um. Let's see. I'd probably like to give the advice to make sure to cherish your youthful years. I do.
+
+# Sol, 17
+Interviewer: What have you been doing this week?
+Sol: Well, this week I've been focusing on trying to get my extracurriculars started, because the year has just started, and I'm trying to study and getting my grades up this year.
+Interviewer: What kind of extracurricular activities do you do?
+Sol: Oh, I've been doing speech and debate, and Battle of the Books, and soon Science Olympiad is going to get started and I'm going to be doing that. And in addition after school I also have a Jewish youth program that I do, and I help with the kids in Sunday school at Temple. I'm basically like a teacher's assistant.
+Interviewer: And what is Battle of the Books?
+Sol: Battle of the Books is a school club that is focused on a competition with a list of books that we get every year, and we compete on our knowledge of the books.
+Interviewer: What kind of books?
+Sol: Well, this year there are fifteen on the list, and I just started reading The Bell Jar by Sylvia Plath. And the list is mostly fiction but there is some nonfiction in there.
+Interviewer: And what is the Science Olympiad?
+Sol: Science Olympiad is a school club that is also geared to preparing towards a competition, but it's for a state science competition where we compete in partners on different science events.
+Interviewer: What do you hope to do after high school?
+Sol: After high school I really hope to get a degree in chemistry because that's what I'm really passionate about, and then probably go to medical school to focus on people and the brain, which I'm also really interested in, and I want to be a neurologist.
+Interviewer: Is there anything that you would like to say to kids in other countries?
+Sol: Uh, I don't know. I'm kind of a new English speaker. I've been here for six years so it's kind of surreal to talk to kids who are also learning English.
+Interviewer: What is your first language?
+Sol: My first language is Hebrew. I'm from Israel.
+Interviewer: How did you end up here?
+Sol: Well, my dad got a transfer from work, and we all thought it would be a really good experience, and I have loved it so far and so has my whole family.
+Interviewer: So, is there anything you would like to say to kids in other countries?
+Sol: Well, first of all, "Hi." And I guess a really good piece of advice is really go after what you love and work towards doing what you are passionate about.
+
+# Michael, 12
+Interviewer: What have you been doing this week?
+Michael: I've been going to school and playing outside with friends, mostly.
+Interviewer: What are you doing in school?
+Michael: We just finished our end-of-grade tests. School ends in two weeks.
+Interviewer: What do you play when you play with friends?
+Michael: I play football, soccer, basketball with the guys in the neighborhood. We play at Evan's house. He has a basketball hoop in his yard.
+Interviewer: And I see a fishing pole in your hands.
+Michael: Yeah, I like to go to the pond and fish. I normally go about once a week. I usually catch a few. Today I hooked five, but they all got off. But I did catch two. It really keeps you going. It makes you think, "I really want to catch that fish." My dad loves to fish, so he taught me.
+Interviewer: I don't think you've always lived in this neighborhood. Is that right?
+Michael: Yeah. We lived in Switzerland for two years. I liked it, but I like it here more. There's more stuff to do here, more entertainment. But it was fun in Switzerland.
+Interviewer: Did you learn a new language in Switzerland?
+Michael: I already knew Swiss German because my mom was from Switzerland. I learned it when I was three or four.
+Interviewer: Is there anything that you would like to say to kids in other countries?
+Michael: Um. Hello from America!
+
+# Trevor, 13
+Interviewer: What have you been doing this week?
+Trevor: We're on a school field trip. It's a four-day trip across our state and back.
+Interviewer: Where have you gone?
+Trevor: We went to UNC and learned about the basketball history and their star basketball players. Then we went to Somerset Plantation and we learned about how they treated the slaves and how they made candles and wrote, and we learned about the owners too. Then we went to the Blackbeard museum, and we learned about Blackbeard, how he became a pirate and how he died and what his battle style was. Then we learned about the Wright brothers' history. That's today. Before we came onto the trip, we built replicas of their gliders at school. We researched what they flew and how they flew and what inspired them.
+Interviewer: Are you doing anything just for fun, or are all your activities educational?
+Trevor: Um, tonight we'll have a dance and last night we went bowling.
+Interviewer: Do you have any special interests?
+Trevor: I like sports. I like basketball, and I'm on the school baseball team.
+Interviewer: What are your plans for the future, after you finish school?
+Trevor: Um, I want to be a zoologist. I want to study animals. And I might be like my older sister and be a photographer and take pictures of animals too.
+Interviewer: Is there anything that you would like to say to kids in other countries?
+Trevor: You guys are going to get there. Just keep working hard.
+
+# Alex, 14
+Interviewer: What have you been doing this week?
+Alex: Well, this week my cousins came down from New York and we celebrated Thanksgiving at my house with the other side of the family that is in Charlotte. We had a turkey, and everybody brought something, like a dessert, and we all just sat at the table and had fun. And afterward we played games.
+Interviewer: Are there any other foods that are Thanksgiving traditions for your family besides the turkey?
+Alex: We always have my grandmother's broccoli and cheese casserole, which sounds gross but it's really delicious. We had mashed potatoes and sweet potatoes. My mom made her amazing orange-cranberry relish, and this year we also had ham, which was different. We also had pecan pie and pumpkin cheesecake.
+Interviewer: What kind of games did you play?
+Alex: Well, this year we played Wii basketball and tennis.
+Interviewer: Did you go shopping on Friday?
+Alex: We went to Charlotte because it was my aunt's birthday, so we hung out with them for a while and watched the football game between Auburn and Alabama. My mom went to a bookstore for a while, but we didn't do any other shopping.
+Interviewer: What have you been doing today?
+Alex: Well, my dad and I went for a run together, and then we decided to stop and take a break here to get something to drink. It's a little cold outside.
+Interviewer: How far do you run?
+Alex: Well, it'll be five miles after we run back home from here.
+Interviewer: Did you do anything else this week?
+Alex: Well, I saw the new Harry Potter movie, which is very good, with a lot of my friends. Tonight I'll babysit my little brother and my sister so my parents can go see the Harry Potter movie together.
+Interviewer: Is there anything that you would like to say to kids in other countries?
+Alex: Well, I don't know if we're that different or not, but it doesn't seem like we are. I would like to say, well, good luck and have a good time with your life.
+
+# Bella, 13
+Interviewer: What have you been doing this week?
+Bella: Well, I've been going to glee practice to perform for a winter concert. I've been doing a lot of homework, and I'm going to piano practice later today.
+Interviewer: Tell me about glee.
+Bella: It's this group of people who sing and dance the songs for the season, or whatever we like, songs from the 50s, back in the past, or modern music. We have a teacher who leads us. It's an after- school activity. The regular class in school is chorus. Glee is an additional activity.
+Interviewer: What classes are you taking?
+Bella: Um, well, I take Algebra 1, and advanced language arts, and science, and social studies, chorus, technology, and PE.
+Interviewer: What are you doing in your piano lessons?
+Bella: Well, right now, I'm just a beginner so I'm studying how to play.
+Interviewer: Why did you decide to study piano?
+Bella: I see how amazing the pianists are and how they're really good at playing these amazing pieces, so I decided to learn how to do that.
+Interviewer: Did you celebrate Thanksgiving this past week?
+Bella: My sister and I celebrated Thanksgiving with our family that came around the state. Some of our cousins are in college, and they came. We ate turkey, of course, and corn, mashed potatoes, gravy, and these special Vietnamese chips. They're hard to describe though.
+Interviewer: What are you going to do this weekend?
+Bella: I'm going to my temple and practice dancing for Vietnamese New Year. It's in February. I go to, like, a Buddhist temple. We have lots of different celebrations.
+Interviewer: How many people in your family can speak Vietnamese?
+Bella: Basically all of us. The kids are kind of losing the Vietnamese culture, so we're trying to keep it up and keep up with our Vietnamese.
+Interviewer: Do you know what you want to do when you are an adult?
+Bella: I don't really know. I'm still trying to decide, but I want to do something that helps other people. Maybe a nurse, but I'm not sure.
+Interviewer: Is there anything that you would like to say to kids in other countries?
+Bella: Um, well, keep learning and have a good education so you can have a good future in life.
+
+# Blake, 15
+Interviewer: What have you been doing this week?
+Blake: Well, exam time is coming up and I've been trying to study hard for them, taking notes and all. It's a very stressful time for me.
+Interviewer: How do you prepare for the exams?
+Blake: Well, the teachers give us notes, and we write them down and study 'em and then take the exams, but most of us barely have any time to study, especially the basketball team. They have a lot of games next week. I'm actually in the church choir. I have to do all my exam work and practice for the choir, and we have all this stuff coming up for Christmas.
+Interviewer: Tell me about singing in the choir.
+Blake: We usually have practice once or twice a week. We sing, we get to meet each other, and we all have fun together, and we all sing together at church. The choir sings every Sunday. My dad sings every Sunday and I do too. But we have extra practices for Christmas music. On an ordinary Sunday we do one to three songs, and Christmas we do, I don't know, like ten songs, and that's why we have extra practices for Christmas music.
+Interviewer: Tell me what you did this weekend.
+Blake: This weekend I got to go to my grandmother's house, which was a very big treat for me. I love to help her out, and I did work in her yard. I got paid for it, but I'd work without pay anytime she wants me to because I really love her.
+Interviewer: Tell me about her.
+Blake: My grandmother is very sweet. She helps a lot of people. She's a Methodist, so she goes to a Methodist church every Sunday. She helps anyone who is in need. She has two sweet dogs, Bell and Ella. One is a golden lab and the other is a mixture. She has the best cooking ever. Her cake is wonderful. Her pies are FANTASTIC! If the only thing I ever had to eat for the rest of my life was her cooking, I would be happy. She makes the best grilled cheese ever!
+Interviewer: How is your family?
+Blake: My family's been OK. I mean, a little argument here and there, but that's OK. It's a very happy time we have. We're kind of last-minute people. So we set up everything at the last minute and then get ready for Christmas.
+Interviewer: Is there anything that you would like to say to kids in other countries?
+Blake: Happy Holidays!
+
+# Amy, 13
+Interviewer: What have you been doing this week?
+Amy: We haven't been doing a lot at school because it is right before the break, so we don't do a lot. They try to squish in a lot of tests during the week before we get out so we can start a new unit after the break. So I had a math test and a science test. In orchestra we've been learning new notes, how to read them and how to do them on the instrument.
+Interviewer: What instrument do you play?
+Amy: I play the viola.
+Interviewer: Is there anything else happening?
+Amy: I have a guitar lesson this afternoon. And Christmas is coming very soon. On Christmas most of my friends wake up in the morning and open presents, but my family doesn't traditionally celebrate Christmas. We don't have any Vietnamese holidays in this part of the year so we just celebrate Christmas for the fun of it. We don't open presents in the morning. We prepare food all day and then my family and friends come over, and we open presents at night and eat. We usually make Vietnamese food, and sometimes chicken wings too.
+Interviewer: Have you been buying and making presents?
+Amy: I usually make cards or homemade gifts, but this year I haven't had time. I had this test in language arts a couple weeks ago and I failed it. I got really upset, and I asked the teacher if I could have a re- take. At first she said no, and I started crying because I knew my mom would get really upset, so the teacher let me take a re-take, so I have been studying. I got 100 on my re-take.
+Interviewer: What do you study in language arts?
+Amy: We learn parts of speech, grammar, and do presentations in class. Recently we made a parody of The Night Before Christmas and we presented it today.
+Interviewer: Anything else?
+Amy: My birthday is tomorrow, so I'm having friends over. We're going to have a sleepover. We'll go ice skating and then we'll go rent movies and we'll go back home and watch them.
+Interviewer: Is there anything that you would like to say to kids in other countries?
+Amy: Umm, let me think. You should work hard for your future because it will pay off.
+
+# Gordon, 15
+Interviewer: What have you been doing this week?
+Gordon: Let me think. I go to school. I had soccer practice only once a week 'cause it's winter. I went to see the Trans-Siberian Orchestra. They come to town every year. They're really good.
+Interviewer: What kind of music do they do?
+Gordon: It's like rock, but it's like Christmas too sort of. It's a really good show. They've got lasers and pyrotechnics. I also went to church and choir practice. I do the sound board most of the time.
+Interviewer: What are you studying in school?
+Gordon: I'm taking pre-calculus, AP European history, band, English, French, chemistry, and environmental science.
+Interviewer: What instrument do you play in band?
+Gordon: I play the bassoon for concert band. For marching band I play the tuba. They're completely different instruments. You can't march with a bassoon.
+Interviewer: What do you study in environmental science?
+Gordon: So far we've studied a lot about weather and weather patterns. We also learn about earthquakes and tornados and that sort of stuff.
+Interviewer: What will you do after high school?
+Gordon: I plan to go to college. I'm not sure what I'll go for yet. Probably something in science because I enjoy science.
+Interviewer: Is there anything that you'd like to say to kids in other countries?
+Gordon: Um. I think that a lot of the things that the rest of the world thinks about America, that they get in movies or on TV--from reality TV shows and things like that-- don't really portray American life. We're probably not that different from you.
+
+# Jacob, 17
+Interviewer: What have you been doing this week?
+Jacob: I've been, sort of, preparing for finals, finishing up work, trying to balance the things I need to do with the things I should do. I need to do things like studying for a test now or getting in assignments that are past due, and I should do things like exercising or catching up on things that will help me up ahead, on tests in the future. I've been trying to work on a big English assignment and prepare for finals. I stayed up all night trying to finish, as well as preparing for a performance on the clarinet.
+Interviewer: Have you been doing anything else?
+Jacob: I've been trying to get a basic draft of a book I want to write. I feel like the essays you write at school are constricting. This is writing I enjoy doing. It helps me relax and wind down.
+Interviewer: What do you want to do after high school?
+Jacob: After high school I want to go to a university and get a doctorate in some kind of science. Right now I'm aiming for entomology, the study of insects, especially ants. That's my passion. I'm really interested in the complex societies they form and how they work together. If you want to get me talking, ask me about ants. They have really complex and diverse societies. They are the most complex of all animal societies. It's ants, not elephants or primates or monkeys, that are the closest to human societies.
+Interviewer: I know that when you were small, you had serious health problems. Your parents had to take you to the hospital really fast many times. Is that still true?
+Jacob: I still have health issues. I have allergy- induced asthma. That means I have allergies that sometimes make it very difficult to breathe. It limits me from doing activities or going places sometimes. It's just a part of my life. I live with it.
+Interviewer: Are you doing anything for Martin Luther King Day?
+Jacob: I'm probably going to study with a friend because I have finals right away. We had a powerful assembly program at school. The African-American student community group gave a serious eye-opener on how bad it was at that time period. A lot of people were disturbed by it.
+Interviewer: Is there anything that you would like to say to kids in other countries?
+Jacob: Hmm. In the end, we're all human. It's good to have an identity and celebrate your history, but in the end, we're all human.
+
+# Jasmine, 15
+Interviewer: What have you been doing this week?
+Jasmine: Basically, I go to school. After I go to school, I might hang out, socialize with my friends at Burger King or McDonald's. First I study and then I hang with my friends and socialize. On weekends I might go to the movies, go to a party, get my hair did, or go to the nail shop.
+Interviewer: What did you do last weekend?
+Jasmine: I went to a party, and I watched movies on TV every day.
+Interviewer: What are you doing in school this week?
+Jasmine: I'm studying biology. We're studying the ecosystem. I don't like biology too much. Actually, I hate it. It's my least favorite class.
+Interviewer: What classes do you like?
+Jasmine: I like dance--that's my favorite subject-- and math. I have to do a lot of research in dance.
+Interviewer: Dance sounds unusual. Is it a regular subject?
+Jasmine: Dance is like any other subject. It's like physical education. We study all kinds of dance: ballet, modern, jazz, hip-hop. We do it, and we study about it. I have to do my research on it every day. My teacher gives us a famous dancer like Alvin Ailey. He's dead now, but he founded a famous dance company. I get on the computer and do research on him and his dance company. We have questions like, "What kind of positioning do they use?"; "What kind of energy do they use?"
+Interviewer: Do you like living in San Francisco?
+Jasmine: Actually, I used to live in San Francisco, but I moved to Oakland a year ago. San Francisco is a great city, but it's very large. You have to know your way. In Oakland, well you have to avoid some parts of Oakland, but there is less drama in Oakland. You feel free in Oakland.
+Interviewer: Is there anything you want to say to kids in other countries?
+Jasmine: Do you want to visit San Francisco? You should think about it, because it's a good city.
+
+# Kyle, 14
+Interviewer: What have you been doing this week?
+Kyle: Well, in school we're having a lot of new math and stuff, and we took a couple of tests this week also.
+Interviewer: What's happening outside of school?
+Kyle: Baseball is about to start and I'm really ready for that. I'm in a PONY League and it's recreational. It's not a very big league. What you do is your parents sign you up and pay a little money for you to play, and it doesn't cost very much. Basketball season just ended, and I was playing that. There are a lot of other teams in that league. And my birthday is in four days and I'll be fourteen.
+Interviewer: How will you celebrate?
+Kyle: Oh I don't know. I'll probably go play laser tag or something.
+Interviewer: I think your parents are divorced. Is that right?
+Kyle: Yeah. I live with my mom normally, and every Thursday I go to my dad's for the evening, from 6:00 to 9:00. Every other weekend I go to my dad's house and stay from Friday to Sunday, and then I go back to my mom's.
+Interviewer: What are you looking forward to?
+Kyle: Baseball. And I'm kind of excited to go into high school this fall. I'm probably going to take a class called Scientific Visualization and Graphics. It's really cool. You can learn how to make video games and stuff.
+Interviewer: Will you do anything special this summer?
+Kyle: Probably go on a couple of camping trips with my family, my mom's family most of the time. We like camping a lot. At the end of the school year we have a camping trip where there is a thirteen-mile trail down the mountain. We camp for like three days and then go hike down the trail. It's pretty cool.
+Interviewer: Do you know what you'd like to do after high school?
+Kyle: Not really. I have a faint idea. I'd like to go into science or engineering. We did a career finder thing on the computer at school, and it suggested science or engineering for me. The first four careers were all kinds of engineering. The fourth was nuclear engineering. Right. As if I'm going to handle nuclear bombs or something.
+Interviewer: Is there anything you'd like to say to kids in other countries?
+Kyle: Just "Hi," I guess.
+
+# Sue, 17
+Interviewer: What have you been doing this week?
+Sue: I've gone to school every day this week, and we have exams next week, so we have been studying a lot. I play two sports and I've gone to basketball practice and volleyball practice. And we had a basketball game that we just won.
+Interviewer: Did you have to travel to get to the game?
+Sue: We traveled about thirty minutes to play the other team.
+Interviewer: Does playing two sports take time?
+Sue: A lot. I usually have two hours of basketball practice every day and two and a half hours of volleyball practice twice a week.
+Interviewer: What are you studying?
+Sue: I'm in pre-calculus, and I take Spanish 3 and physics. I also take humanities, which is like history and English combined.
+Interviewer: Is that all of your classes?
+Sue: Yes Ma'am.
+Interviewer: What will you do this weekend?
+Sue: Study for my exams! That's about all I have time to do.
+Interviewer: How is your family?
+Sue: Well, my brother is sick. He has a cough and can't sleep well, but we're really OK.
+Interviewer: Is there anything that you would like to say to kids in other countries?
+Sue: I hope you have a great year, do well, and study hard.
+
+# Four Friends, ages 13 and 14
+Interviewer: What have you been doing this week?
+Asim: After school today, we came to the park. Two of us were playing baseball, and two of us walked around making videos.
+Interviewer: Why are you making videos?
+Alex: Because it's fun, something to kill time. We put them on YouTube.
+Interviewer: What are you doing in school this week?
+Mahmoud: CST preparation. That's California Standardized Testing. Everyone in second through eleventh grade takes the test. It helps decide what classes you get to take next year. The preparation helps us get ready for the test.
+Interviewer: What do you do on weekends?
+Des: Go to the mall.
+Alex: Buy clothes.
+Asim: I play video games. I go on the computer a little. Sometimes I hang with my brother, or I hang out with my friends.
+Interviewer: How do you get money to buy clothes?
+Des: From Mom.
+Asim: I have a job painting. I paint houses on weekends with my uncles, and when I get money, I use it to buy clothes.
+Alex: I work at East Oakland Regional Park. We go and paint benches, pull up weeds, make the park cleaner. I get money, and then I buy clothes, or food (I'm a junk food junkie), or I might take these friends to the movies.
+Interviewer: Is there anything you want to say to kids in other countries?
+Des: Stay safe.
+Alex: Have as much fun as possible. Learn to turf. (It's a kind of dance.)
+Asim: Hmm. Don't go to the bad stuff, like drugs or alcohol--or war.
+Mahmoud: Admire the little things.
+
+# Gabriela, 19
+Interviewer: What have you been doing this week?
+Gabriela: Well, I go to San Jose State. Mondays and Wednesdays I get up and work out, and I start my classes. In between classes I have an hour-and-a-half break, so I usually go to the library and read, browse the internet, do homework, write essays, anything I have to do. Tuesdays and Thursdays I usually get up and go to school for an 8:30 class, and then since the class is anatomy, I go to the library and study, study, study. Then I have a lecture. Then I go to lunch, something fast because I have another class afterwards.
+Interviewer: Today is Friday. What are you doing?
+Gabriela: Fridays I have off, so I'm out here enjoying the weather. It's a day to do other things than reading and homework. I'm here with my mom and my two little nieces and my little cousin. We took them to story time at the library and then we came here.
+Interviewer: How old are they?
+Gabriela: They're four, two, and nine months.
+Interviewer: What do you do on the weekends?
+Gabriela: Saturday morning I go out for a run, see friends, or go to a family get-together. Sunday I study.
+Interviewer: What are you studying?
+Gabriela: Nursing.
+Interviewer: Why did you decide to become a nurse?
+Gabriela: When I was fifteen, an aunt of mine had quadruplets, and seeing her through the pregnancy and going to the hospital when she was there and helping her with four kids, I decided I wanted to become a nurse. Before that I wanted to be a teacher. It changed my perspective.
+Interviewer: How many people are in your family?
+Gabriela: My mother's family had eight sisters and two brothers, but I'm her only child. There are a lot of cousins and a whole lot of little girls. We usually try to spend time together and do a lot of things together --family bonding time, you could say. When I'm a nurse, I want to specialize with kids.
+Interviewer: Is there anything that you would like to say to kids in other countries?
+Gabriela: Well, make sure to read and get involved in things, so you can pursue a career in something that you are really going to like.
+
+# Andrew, 14
+Interviewer: What have you been doing this week?
+Andrew: I came here to the park yesterday afternoon, and we slept here last night in that tent. It's like the kind they used in the Revolutionary War, but a little bit bigger because people then were shorter than they are now.
+Interviewer: What do you do while you're here?
+Andrew: We pretty much cook over the fire. I've been playing the drums, hauling wood, and throwing a tomahawk.
+Interviewer: What's a tomahawk?
+Andrew: It's kinda like an ax. It's got only one sharp edge. You try to get it to hit a target.
+Interviewer: Are you good at that?
+Andrew: Ohhh yeah.
+Interviewer: What kind of a shirt are you wearing?
+Andrew: Uh, it's a shirt they would have worn in the 18th century.
+Interviewer: How about your shoes? Your socks?
+Andrew: Yeah. Everything I'm wearing is like clothes they wore in the 1700s.
+Interviewer: How long have you been doing reenactments?
+Andrew: Pretty much since I was born because my parents are reenactors. We go at least once a month, pretty much all over the state of North Carolina.
+Interviewer: What did you do the rest of the week?
+Andrew: School. Monday we had marching band practice. I play percussion--the tenor drum.
+Interviewer: Tell us about marching band.
+Andrew: There are ninety-one of us in the band. While we march, we play music and do different formations and stuff. We have formations like boxes and figure eights. We play in competitions and at football games. We've won forty-one trophies in competitions.
+Interviewer: Tell me about your dog over there.
+Andrew: Oh, he's a German Shepherd. He's two or three years old. We found him while we were at a reenactment. He was hungry and didn't have a home, so we took him home with us. When we got him, he weighed sixty pounds and now he weighs 125 pounds, so he was pretty hungry and thin when we found him. When I wait for the school bus, he goes to the end of the road and waits with me until I actually get on the bus before he goes back to the house. He comes out to the end of the road right about the time school gets out and waits for me to get off the bus. Then he walks home with me.
+Interviewer: Is there anything you'd like to say to kids in other countries?
+Andrew: Hmm. I guess, "Hi!"
+
+# Nichole, 17
+Interviewer: What have you been doing this week?
+Nichole: This has been a busy week. I have lots to tell. Monday I went to school and then I went to work Monday night. And Tuesday I went to school but only for half a day because I went on a field trip with my photography class to a local college to take pictures. And then on Wednesday I went to a baseball game for the whole class day because all of the students who made honor roll got to go on a baseball trip. And then Thursday I went to school and I went to work Thursday night. And then on Friday I went to school, and then Friday night I went to the big birthday dinner of one of my really close friends. And today I'm here at this service project.
+Interviewer: What do you do when you go to work?
+Nichole: I'm the front desk secretary at a counseling center.
+Interviewer: Are you graduating from high school?
+Nichole: I'm going to graduate this year.
+Interviewer: What will you do after that?
+Nichole: I'm planning on going to Appalachian State. I'm going to be a double major in photography and Spanish with a minor in social work.
+Interviewer: Why do you want to study these subjects?
+Nichole: Well, I guess these are the things I'm extremely fond of. I love photography, and helping the Hispanic community is what I'm really passionate about.
+Interviewer: Is there anything that you would like to say to kids in other countries?
+Nichole: Whoa, I don't know. I guess, always think the best of people. People are trying to be the best they can be. There is hate in the world, but there is also a lot of love.
+
+# Casey, 16
+Interviewer: What have you been doing this week?
+Casey: Well, this week I've been working on schoolwork and going to a swim class to get ready for a swimming meet.
+Interviewer: What are you doing in school?
+Casey: Oh, a lot of stuff. Math and biology and history, and I've been learning Italian.
+Interviewer: You're home schooled, aren't you? Tell me about it.
+Casey: I guess it's like going to public school, but the school is only a few feet away and the teacher is your mother. My sisters and brother are my only classmates. I'm the only one in my grade. I kind of have to be responsible for getting my work done. We study and take required tests.
+Interviewer: What happens if you don't do well on a test?
+Casey: I haven't ever done bad on a test. I guess if I didn't pass a test, I would get a talk from my mother.
+Interviewer: Have you been doing anything else?
+Casey: I volunteer at Horse Power, which is a riding center. It's for kids with disabilities or who are in wheelchairs, so they can learn to ride horses. Sometimes I lead the horses, and sometimes I walk beside the horse and help the kids keep their balance and learn how to ride.
+Interviewer: What are you looking forward to this year?
+Casey: I'm looking forward to going to Italy. That's why I've been studying Italian. So that when I get there, hopefully I'll know some stuff. My Girl Scout troop is going. There are thirteen girls going; my sister is going too. We thought it would be cool to go to a different country and see what they have there, like all the art and history over there. We have two adult leaders going with us.
+Interviewer: How are you getting money for the trip?
+Casey: We've been working toward this for two years. We raise funds by selling flowers in the spring and fall and wreaths at Christmas. We had a spaghetti dinnerand car washes. And we sell Girl Scout cookies of course.
+Interviewer: Is there anything you'd like to say to kids in other countries?
+Casey: I hope you are OK over there and having a good time. I hope you are doing good.
+
+# Aidan, 14
+Interviewer: What have you been doing this week?
+Aidan: Skateboarding and hanging out with my friends. It's spring break. Me and my friends walked to McDonald's. I'm trying to get a job there right now. I dropped job applications at like six of them, everywhere.
+Interviewer: Your dad is in Afghanistan. How do you feel about that?
+Aidan: I don't really like having him over there. I miss him a lot. I guess most people think it's special having a dad overseas, but it's not. It's really hard, and I don't get to see him a lot. When he comes home, we eat out a lot. We spend money. We play Call of Duty a lot (that's a video game), my brother and my dad and me. We work out together.
+Interviewer: Do you worry about him?
+Aidan: All the time. I try to keep him in my prayers. I call him when I can and talk to him.
+Interviewer: Why are you here helping feed homeless people today?
+Aidan: My mom didn't tell me about this until about 2:00 when she said, "We're going to go feed a bunch of people" and I was like, "OK."
+Interviewer: Is there anything that you would like to say to kids in other countries?
+Aidan: Hmm. Fulfill your dreams. Don't stop.
+
+# Lilac, 16
+Interviewer: What have you been doing this week?
+Lilac: Swimming. I'm on the school swim team and we just won conference. First place! It's like the third most intense meet of the whole season, and we won.
+Interviewer: What's happening at school?
+Lilac: We just had exams, midterms, and it was crazy. Now I have SATs coming up and I've got to take SATs classes.
+Interviewer: Is there anything else coming up?
+Lilac: My birthday is in two months and I'll be seventeen and I'm going to buy a car. It's an 89 Toyota with four wheel drive and 33x12.50 tires and four-inch lifters and a roll bar. I have to pay for it myself. I have to pay for the insurance, which is expensive, but I don't mind. I work and I've been saving for it.
+Interviewer: Do you like working here?
+Lilac: I get paid to smile and talk to people. I like this job. It's fun. The bosses train us to do second mile service. They teach us the best ways to talk to the customers. We have to say, "How may I serve you?" not "Can I help you?" and when we carry something for our customer we always say, "I'll carry this for you" not "May I carry this for you?" because people don't like to ask for help.
+Interviewer: What are you looking forward to this year?
+Lilac: Well, next year I have to make some big decisions. After high school I might train to be a CNA and an EMT and join the Air Force, or I could commit to the Army and they would pay for me to train as a nurse. Right now I'm an explorer at the Fire Academy, where we learn about being a firefighter and an EMT. I get to ride along on the rescue and fire trucks and learn what they do.
+Interviewer: Is there anything you'd like to say to kids in other countries?
+Lilac: Hey! What's up?
+
+# Brian, 14
+Interviewer: What have you been doing this week?
+Brian: I've been having parties lately, like baby showers and stuff. I've been studying a lot. I've been playing ball with the neighbors, basketball.
+Interviewer: Why have you been having baby showers?
+Brian: Because we just had a little baby. He was born on Easter. He's cute. He was born early, because he was supposed to be born on May 2. He's the smallest thing I've ever seen. He's like a doll. He weighs just a little bit more than five pounds.
+Interviewer: So you didn't have a usual kind of Easter, did you?
+Brian: No, we took Mom to the hospital. She went in about 1:00 am and the baby came at about 10:00 pm. I stayed home and take care of the little kids with my brother and uncle. We cleaned the house to surprise mom.
+Interviewer: Please explain what a baby shower is.
+Brian: It's when you have a party for a woman who is pregnant, and they bring gifts like diapers and baby food and clothes. We did games for the adults. We played Spanish music for the people to dance. We made some hamburgers and hot dogs and passed out cake.
+Interviewer: What classes are you taking?
+Brian: Science, social studies, math, language arts, reading lab, guided studies, that's when they help you study, and health.
+Interviewer: What languages do you speak at home?
+Brian: Spanish and English. With my brother, I speak English because we are used to English, but with my mom, I speak Spanish. With my dad, I speak both. We talk both languages, really. I was born in Puerto Rico, and I was about seven when we came to the mainland U.S. I didn't speak English. We were in Wisconsin, and there aren't a lot of Spanish speakers in Wisconsin. The teachers would take me out of class to learn English.
+Interviewer: Is there anything that you are looking forward to doing this summer?
+Brian: We'll probably go to Myrtle Beach this summer. It's a whole family trip. We go to the beach or hang out at the pool at the hotel. We go out to eat and to the fun park. It has roller coasters and stuff. Next Friday is the eighth grade dance. It's like a prom but for eighth graders. You take a date. You dress in a suit, and you go to the dance and have fun there. They'll have music and a DJ.
+Interviewer: Is there anything that you'd like to say to kids in other countries?
+Brian: I hope you follow your dreams and never stop believing or trying.
+
+# Caroline, 14
+Interviewer: What have you been doing this week?
+Caroline: I've been grounded. My report card was so bad that I hid it from my parents. Then the school mailed another one. I was at my grandmother's house, and my dad came and got me. I can't do guitar lessons or hang out with my friends or go on the computer. I'm grounded from the internet.
+Interviewer: How long are you grounded for?
+Caroline: Until my grades get better.
+Interviewer: Are you studying hard?
+Caroline: Yeah. I have no choice. That's the only thing I can do now. I have to study.
+Interviewer: What are you doing here today?
+Caroline: Every two months I come here with my family. I like it. We feed people who are homeless or who have been in jail. I serve and help make food.
+Interviewer: What classes are you taking at school?
+Caroline: Uh, English, world history, art, earth and environmental science, Algebra 1, PE, and health.
+Interviewer: Is there anything that you would like to say to kids in other countries?
+Caroline: Don't do drugs. I've seen people do drugs, and it's bad. Study hard.
+
+# Caleb, 14
+Interviewer: What have you been doing this week?
+Caleb: I want to talk about what I did two weeks ago. Is that OK?
+Interviewer: Well, sure. What did you do two weeks ago?
+Caleb: Two weeks ago I went to Disney World in Florida. It was for our eighth grade trip, about 200 kids went, and we went for four days. We went by bus, and it was a thirteen-hour trip to get there, and a thirteen-hour trip to get back.
+Interviewer: What did you do there?
+Caleb: On the first day we went to Epcot Center, and they do a lot of scientific research and stuff, so we learned about chemistry there, and we rode on the GM test track and saw some cars like water-powered cars and solar-powered cars. The second day we went to the Hall of Presidents at Disney World, and they had these robots, like models of the presidents, that moved and talked, and they were the same height as the real presidents and the same shoe size and everything. It was cool. The robots talked about the history of America. It was about the difficulties we went through in the past and how the presidents dealt with it. And they talked about the Civil War, and Abraham Lincoln talked then, and talked about how slavery was wrong.
+Interviewer: What else did you do?
+Caleb: The third day we went to the Animal Kingdom and rode on a new ride. It's called Everest, like Mt. Everest. It's a roller coaster. It goes like forty miles an hour, and it goes backwards part of the way, and a Yeti pops up. We rode that thing like eighteen times. We just rode it all day. One of my friends threw up everywhere, so we took a bus back to where we were staying. I roomed with three people, and our room was connected to a room with three more boys and one of my friends' dad, and three of the seven people on the bus ride threw up. It was a crazy bus ride. That night people were sick. It was from riding Everest. On the fourth day we went to MGM, and they closed a section of the roller coaster and made it so it was just for the eighth graders. It was awesome. They closed down that part of the park for us and that was the most fun, and we rode it all day. Then we came home on the bus, and it was 6:00 in the morning and our parents came to get us. We slept on the bus.
+Interviewer: Is there anything you'd like to say to kids in other countries?
+Caleb: I hope you get to go to Disney World someday.
+
+# Landry, 14
+Interviewer: What have you been doing this week?
+Landry: Well, school every day, and then after school my friend drives me home and normally I go to her house and we do our homework together, and then I go home after that and eat dinner with my family.
+Interviewer: Did you do anything extra or different this week?
+Landry: Also this week I was driving with the driver education teacher to get my learner's permit.
+Interviewer: Please tell what a learner's permit is.
+Landry: It's for driving a car. First I had to take three weeks of classes, four hours a day, four days a week, to study for the book test. Then the big written test is 200 questions. Then you have to drive for six hours with an instructor. Then when you're fifteen years old, you can have a learner's permit.
+Interviewer: What can you do with a learner's permit?
+Landry: You can drive anytime during the day until 9:00 pm with an adult in the car with you. The adult has to have a driving license for five years. Then when you are sixteen years old, you can get your driving license.
+Interviewer: What do you do on weekends?
+Landry: Sunday I go to church and youth group. On Friday nights I normally have a sleepover with friends.
+Interviewer: What is a sleepover?
+Landry: I go over to a friend's house and stay there the night. We talk girl talk. We eat popcorn, watch movies, and talk about boys. Pretty much what every girl does.
+Interviewer: Is there anything that you would like to say to kids in other countries?
+Landry: Just "Hey," I guess.
+
+# Walker, 15
+Interviewer: What have you been doing this week?
+Walker: This was the last week of school for us.
+Interviewer: Did you do anything to celebrate the last day of school?
+Walker: A couple of us went to the movies after the last day. We went to see a movie called The Losers . It's kind of like an action movie.
+Interviewer: What are you going to do this summer?
+Walker: I'm going to New Orleans. It's a Habitat for Humanity trip. We'll be building a house and also, like, sightseeing. I think there are thirteen of us kids and then there's parents. We'll be there a week. And then there's the swim team.
+Interviewer: Tell me about the swim team.
+Walker: We have our first meet on Saturday and then another on Tuesday. I swim backstroke and butterfly the best. We practice every day, unless weather conditions won't let us. We have meets every weekend all summer till the beginning of August.
+Interviewer: Are you planning anything else?
+Walker: My dad and I are going to Boy Scout summer camp. This is like my fifth time. I'm going to be doing archery and a couple other merit badges. We stay in Adirondacks. They got three sides, a roof, and an open front. We go to a big mess hall for breakfast, lunch, and dinner. And there are lots of Indian-themed things. There's a big lake and we go swimming. There are also, like, a lot of sports and stuff.
+Interviewer: What is your dad going to do?
+Walker: He's going to be herding children basically. He's going to be one of the main dads for the troop, making sure we don't get hurt and stuff.
+Interviewer: Is there anything else that you like to do?
+Walker: I really like music mostly now. I'm trying to learn to play the piano. That's going to be hard. I already play the trumpet.
+Interviewer: Is there anything you'd like to say to kids in other countries?
+Walker: Hello, from America!
+
+# Hannah, 18
+Interviewer: So, what have you been doing this week?
+Hannah: Well, Sunday I went to church and I called my friend Shelby. I was going to go by myself, but she said her parents had left for church without her, so we went together. After church, we went to the store and got food and ate outside in the park, and that was really beautiful. I've gone to school all week. After school I went to work a couple of days. I work at a retirement community.
+Interviewer: Maybe you should explain what a retirement community is.
+Hannah: OK. It's like a big neighborhood with rich old people. It's a nice place to stay, and it has an assisted living section for people who need nurses. It's really fun, but it's hard work too. I work in the dining room. I really enjoy working with elderly people. Some of them are my friends. Not all the time, but sometimes you can tell you bless them just by being there.
+Interviewer: What else have you been doing?
+Hannah: I started track this week. The track season started two months ago, but two of the girls got hurt, so the coach asked if I would run. Everyone else was in shape, so I was running and inside going "Uh ow!" That was Friday, so then I went to my second job to waitress at a Japanese restaurant. It was really busy, so I pretty much worked my butt off, 'cause you have to clean and a lot of things. A friend picked me up and we went to her house for a birthday party after work. We ate way too much ice cream and stayed up way too late because I had to get up early Saturday morning and go to school to help with landscaping for community service. At my school, a certain number of hours of community service are required each year, so I choose things I like. I had a really good time, as much fun as you can have weeding and mowing and potting flowers. I killed my back because I had to go between the cracks of the bricks in the sidewalk and clean out moss. It was kind of hard. I went home, took a nap, and then I went to work again at the Japanese place.
+Interviewer: So you are really busy. Do you enjoy your life?
+Hannah: Yeah, I do. Sometimes I don't like being so busy. Today I couldn't go to church because I had to go to work at 11:00. So I got a teaching tape and some food and got back in bed and listened to the tape and ate breakfast in bed. I copied part of Psalm 146 onto a card and put it in my pocket when I went to work. Because it blessed me tons. 'Cause everything is better when you're focused on God and not on yourself.
+Interviewer: Is there anything that you would like to say to kids in other countries?
+Hannah: I hope the people who read this won't think I'm lazy or anything.
+Interviewer: I really don't think they will.
+
+# James, 15
+Interviewer: What have you been doing this week?
+James: I've been going to school. I'm taking art, world history, Spanish, geometry, English, and earth science. They are all honors classes, except Spanish. There are no honors classes in Spanish.
+Interviewer: What are you doing in art class?
+James: We learn how to draw things. We learn how to hold pencils and get different shades. I'm drawing a tiger right now. We also learn to use pastels and paint.
+Interviewer: Is it your favorite class?
+James: Yes.
+Interviewer: Have you been doing anything else?
+James: Hanging out with my friend Clare. I always wrestle her little brother. I sleep a lot really. And I eat a lot. It doesn't show though.
+Interviewer: Are you growing a lot? Teenage boys often eat and sleep a lot because they're growing a lot.
+James: I've been growing for quite a while now.
+Interviewer: Is there anything happening at school?
+James: We have been having midterms. They're the middle-of-the-year tests. The tests are hard, especially in honors classes.
+Interviewer: Is there anything that you are looking forward to?
+James: Summer. My family is going to California. I have a mother and a father and a little sister. My mother says she is sick and tired of staying in the house, so we're hitting up Cali. We'll go to Los Angeles. I'm just sort of going along with whatever my mom says.
+Interviewer: What do you want to do after high school?
+James: Go to college. I want to study health sciences or medicine. I think I can earn a lot of money that way. I'd like to do sports medicine.
+Interviewer: Is there anything that you would like to say to kids in other countries?
+James: Wazzup?
+
+# Hunter, 14
+Interviewer: What have you been doing this week?
+Hunter: I bought a ukulele. I'm studying for exams, and I'm playing the drums.
+Interviewer: Where do you play drums?
+Hunter: At my house. I have lessons there. A teacher comes to my house.
+Interviewer: Why are you learning to play drums?
+Hunter: I just think it's a cool instrument to learn. I like funk and rock music. Funk is just so upbeat.
+Interviewer: Why did you buy a ukulele?
+Hunter: Because I'd like to learn how to play. We play Jamaican music. I've heard lots of it and I thought it would be fun to learn how to play it.
+Interviewer: Is there anything that you are looking forward to?
+Hunter: This summer I'm going to Puerto Rico. We visit there a lot because my mom is from there. We visit family and have vacation there. My grandfather, my dad's dad, will visit us there. My sister is in college now. She'll go with us.
+Interviewer: Do you like Puerto Rico?
+Hunter: It's very nice and tropical. They have nice beaches. I like the fruit they have, the different foods. I really like platanos.
+Interviewer: What do you hope to do after high school?
+Hunter: I'd like to go to college and later get my Ph.D. I've thought about studying U.S. history. I want to be a professor when I grow up. I'd like to be a teacher, and I like history.
+Interviewer: Is there anything that you would like to say to kids in other countries?
+Hunter: To just work hard in school.
+
+# Haley, 17
+Interviewer: What have you been doing this week?
+Haley: Well, mostly all of my days start with getting up at 6:30 and going to the pool to practice with my year-round swim team. At 8:00 I head over to another pool to coach a swim team. That's one of my part-time jobs. I finish at 11:00 and get home around 11:30 or so. Usually I go home and eat lunch and get my relaxation for the day.
+Interviewer: What do you do in the afternoons?
+Haley: After lunch I usually go back to the pool either to lifeguard or to hang out with friends. I love to catch a minute, if I can, to read. After that I usually do dinner with the family; that's from 5:00 to 6:00. At 6:00 I head back to the pool. I coach a night practice. After practice, like 9-ish, I spend time with the family. We play Wii or watch a movie. Between 10:00 and 11:00, probably, I'll check the computer, talk on the phone with my friend, and head to bed. Full days.
+Interviewer: What do you do on the weekends?
+Haley: On the weekend, I usually have Saturday off. I like to get out with my friends, go shopping, just relax. It's nice not to be at the pool. On Sunday I usually go to church and do lunch with the family and just hang out.
+Interviewer: You said you like to read. What kinds of things do you like to read?
+Haley: This summer I'm doing a class for school next year. It's called We the People . I'm actually reading constitutional books. Sounds dull, but I find it interesting. We read about how the constitution was written and the deeper meaning of it. If I get any free time in the middle of the day, I sleep. Those early mornings make me tired.
+Interviewer: Is there anything you'd like to say to kids in other countries?
+Haley: Hmmm. Don't close yourself off. Take advantage of all the opportunities you have. Have a full life. Don't think you can't learn more. I think I learn something more nearly every day.

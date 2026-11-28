@@ -8,26 +8,28 @@ ANSI terminals, tuned for the Pentium MMX.
 Little is inspired by [TINY 2.1](https://github.com/WollyMonjac/Tiny-2.1),
 a tiny question-answering network for DOS in Turbo C. Little is a new
 program for a different platform: Linux on PCs from the 486 up, with a
-network 30 times bigger, trained on new data. Its hand-written facts
+network over 40 times bigger, trained on new data. Its hand-written facts
 started from TINY's.
 
-- 11 million weights: 8 layers, 336 wide, 256 letters of context, reads
-  and writes letter by letter
-- 4-bit layer weights (one scale per row), 5.7 MB, mapped into memory
-  rather than copied; uses about 7 MB of RAM in all
+- 16 million weights: 9 layers, 384 wide, 512 letters of context, enough
+  for the last three questions and answers; reads and writes letter by
+  letter
+- 4-bit layer weights (one scale per row), 8.4 MB, mapped into memory
+  rather than copied; uses about 11 MB of RAM in all
 - MMX integer arithmetic for every matrix product and both halves of
   attention. The program checks the CPU when it starts and says "Little
   MMX" in the title when it uses MMX; other CPUs run plain C that gives
   the same answers
-- Questions are read eight letters at a time, sharing each weight read
-  from memory, with exactly the same results as one at a time
+- 8.5 to 13.6 letters a second written, 10.6 to 18.3 read, on a Pentium
+  MMX at 233 MHz
 - A chat screen with streamed answers, history and scrolling, in truecolor
   with rounded boxes where the terminal supports it, and down to 16
   colours and ASCII
-- Trained on about 3,500 hand-written facts, 8,400 facts from Wikidata
-  and 1,300 public domain children's books, so it can also tell a short
-  story or chat like a character in a book. It still makes things up
-  confidently.
+- Trained on about 3,700 hand-written facts, 15,000 facts from Wikidata,
+  1,300 public domain children's books and everyday talk, so it can also
+  greet you, tell a short story or chat like a character in a book. It
+  knows the everyday Linux commands of its time and says what to type; it
+  runs nothing. It still makes things up confidently.
 
 Written by Fable 5.2 and trained by Opus 5.5.
 
@@ -59,204 +61,129 @@ so is Little.
 
 On 32-bit x86 `make` builds one program for any PC from the 486 up, tuned
 for the Pentium MMX. It uses MMX only if the CPU has it;
-`LITTLE_MMX=0 ./little` turns MMX off for comparison. Without MMX the
-network is about 15 times slower on the same Pentium (20 test questions:
-1,153 s instead of 76 s), with the same answers.
+`LITTLE_MMX=0 ./little` turns MMX off for comparison: the same answers,
+13 to 23 times slower.
 
 ## Speed on a Pentium MMX
 
-All numbers below were measured on one machine: a Pentium MMX at 233 MHz
-on an Intel 430TX board with 256 MB of RAM, Linux 2.4.33 and gcc 3.4.6
-(`-O2 -march=pentium-mmx -fomit-frame-pointer`; the current build,
-`-march=i486 -mmmx -mtune=pentium-mmx`, runs at the same speed).
+Measured on a Pentium MMX at 233 MHz on an Intel 430TX board with 256 MB
+of RAM, Linux 2.4.33 and gcc 3.4.6, with a recorded conversation; the best
+of three runs. Writing is one letter at a time, reading eight:
+
+| Time per letter              | ms     | Letters/s |
+|------------------------------|--------|-----------|
+| writing, letters 0 to 24     | 73.7   | 13.6      |
+| writing, letters 160 to 184  | 85.8   | 11.7      |
+| writing, letters 320 to 344  | 104.8  | 9.5       |
+| writing, letters 480 to 504  | 117.1  | 8.5       |
+| reading, letters 0 to 64     | 54.7   | 18.3      |
+| reading, letters 200 to 264  | 73.5   | 13.6      |
+| reading, letters 400 to 464  | 94.1   | 10.6      |
+
+Each new letter looks back at every letter before it, so after 500
+letters of conversation a letter takes 60% longer than at the start.
+
+The checks and benchmarks are in [tests](tests/README.md);
+`make -C tests check` checks that MMX and plain C give the same results.
 
 ### What limits the speed
 
-The network reads one letter at a time, and every letter passes through
-every weight once. So the time per letter is mostly the time it takes to
-read all the weights and multiply them. The Pentium is an in-order CPU with
-no prefetch: when a read misses the cache, everything waits for memory.
-How fast Little's MMX loop gets through weights, by where they are:
+Every letter passes through every weight once, so the time per letter is
+mostly the time it takes to read all the weights. The Pentium is an
+in-order CPU with no prefetch: when a read misses the cache, everything
+waits for memory. Little's first MMX loop got through weights at:
 
-| Weights are in             | 16-byte MMX loop | Cycles per weight |
-|----------------------------|------------------|-------------------|
-| Level 1 cache (8 KB)       | 179 MB/s         | 1.24              |
-| Level 2 cache (128 KB)     | 69 MB/s          | 3.2               |
-| Main memory (8 MB)         | 67 MB/s          | 3.3               |
+| Weights are in             | MB/s | Cycles per weight |
+|----------------------------|------|-------------------|
+| Level 1 cache (8 KB)       | 179  | 1.24              |
+| Level 2 cache (128 KB)     | 69   | 3.2               |
+| Main memory                | 67   | 3.3               |
 
-The board's level 2 cache barely helps. Once a network is bigger than
-the 16 KB level 1 cache, about 67 MB/s of weights is the ceiling, however
-the arithmetic is arranged. That is why the big network stores its layer
-weights in 4 bits: it halves the bytes read per letter.
+The board's level 2 cache barely helps. Little gets past the 67 MB/s
+like this:
 
-### Whole numbers instead of floating point
+- **Whole numbers.** The FPU is slow, and MMX multiplies four pairs of
+  16-bit numbers and adds them in pairs (`pmaddwd`) in one instruction.
+  Each weight row has one float scale; the input vector is rounded to
+  16-bit whole numbers as large as they can be without a 32-bit sum
+  overflowing; one float multiply per row gives the result. Attention
+  works the same way: keys are bytes, one position per row, and values are
+  kept transposed, so both halves are rows times a vector. Only normalising
+  and the softmax stay in floating point.
+- **4-bit weights, no unpacking.** Each group of 16 weights is stored as
+  four 16-bit words, word k holding weights k, k+4, k+8 and k+12. Masking
+  the low nibble of all four gives weights 0-3, ready for `pmaddwd`;
+  shifting by 4, 8 and 12 gives the rest. The nibbles are weight plus 8, so
+  they need no sign handling. The loop is written as the instruction pairs
+  the Pentium should run: 64 weights in 39 cycles.
+- **Asking memory the right way.** A 32-byte line from memory takes about
+  45 cycles asked for alone, but about 30 right after the line before it.
+  So before the loops run over the next rows, one number of each of their
+  lines is read, 48 lines in a row (`warm()`). And a store to a line not in
+  the cache goes out to memory by itself, so a buffer is read before it is
+  filled. From memory the 4-bit loop takes 19.6 cycles per 16 weights,
+  where its first version took 26 to 35. Later processors do both by
+  themselves.
+- **The hidden layer by columns.** A hidden unit below 0 counts as 0, and
+  only about one in 17 is above 0. So the table after it is kept a
+  second time by columns (made when the file is loaded), and only the
+  columns of the units above 0 are added, two in one pass.
+- **Looking back.** Each new letter is compared with every letter before
+  it, in each of the 6 heads of the 9 layers. The keys of one head lie one
+  after the other, so their lines can be asked for together. There is no
+  `exp` (the C library's takes 243 cycles): a table of 256 powers of 2
+  and the float's exponent bits do it, good to one part in a million.
+  There are no divisions, the largest of many floats is found by comparing
+  their bits as whole numbers, and shares that round to 0 are skipped, 32
+  positions at a time.
+- **Reading eight letters at a time.** The letters of a question are known
+  before the network starts, so up to eight go through each layer together
+  (`little_read_many`): each weight row comes from memory once and is
+  multiplied by all eight while it is in the level 1 cache, with bit for
+  bit the same result as one at a time. Over 144 letters,
+  eight at a time take 60 ms a letter, one at a time 79 ms.
+- **Smaller things.** gcc 3.4 turns every float-to-int cast into two
+  changes of the FPU's rounding mode, so Little rounds by adding 1.5 × 2^23
+  and reading the float's bits. Tables start on 8-byte boundaries. `emms`
+  runs after the MMX loops of a table, because the FPU and MMX share
+  registers.
 
-The Pentium's FPU is slow, and MMX can multiply four pairs of 16-bit
-numbers and add them in pairs (`pmaddwd`) in one instruction. So Little does
-every matrix product in whole numbers:
+Where the time of a written letter goes (cycles counted around each part):
 
-- Each weight row is stored as signed bytes (or 4-bit values) with one
-  float scale per row.
-- Before a product, the input vector is rounded to 16-bit whole numbers
-  with one scale for the whole vector. They are made as large as possible
-  without any 32-bit sum overflowing: at most 16383, and less for long
-  rows (2^31 / (row length x 128)).
-- MMX sums each row into a 32-bit whole number. One float multiply per row,
-  by the two scales, gives the result.
-- `emms` runs after each MMX block, because the FPU and MMX share registers.
+| Part                                   | Letters 0 to 24 | Letters 480 to 504 |
+|----------------------------------------|-----------------|--------------------|
+| 4-bit tables times a vector            | 62.3 ms         | 63.3 ms            |
+| looking back: keys                     | 1.1 ms          | 17.9 ms            |
+| looking back: scores and shares        | 0.4 ms          | 13.8 ms            |
+| looking back: mix of values            | 2.7 ms          | 11.7 ms            |
+| hidden layer: units above 0            | 5.5 ms          | 5.6 ms             |
+| looking back: shares as whole numbers  | 0.1 ms          | 4.0 ms             |
+| scaling row sums                       | 2.4 ms          | 2.5 ms             |
+| storing keys and values                | 1.8 ms          | 1.8 ms             |
+| rounding vectors to whole numbers      | 1.6 ms          | 1.8 ms             |
+| normalising                            | 1.0 ms          | 1.0 ms             |
+| letters table (8-bit)                  | 0.5 ms          | 0.5 ms             |
+| all of these                           | 79.5 ms         | 123.9 ms           |
 
-Both parts of attention use the same loop. Keys are kept as bytes, a
-position per row, so "how well does each earlier letter fit" is rows times
-the question vector. Values are kept transposed, one row per number with
-the positions across, so "the mix of earlier values" is also rows times a
-vector: the attention weights, rounded to whole numbers, padded to a
-multiple of 8 positions. Only normalising and the softmax stay in floating
-point.
+The 4-bit tables read in full for every letter written are 5.3 MB, in
+62 ms: 86 MB/s.
+While answering, each letter depends on the one before, so only fewer bytes
+per weight, a smaller network or faster memory can make that part faster.
 
-### The 8-bit loop
+The MMX loops were first written on TINY's 367,000-weight network, where
+100 test questions took 115 s in floating point (as TINY did on DOS) and
+35 s with MMX, with the same score.
 
-MMX has no instruction to widen signed bytes into words. The obvious way,
-unpacking a byte into the top of a word and shifting it down
-(`punpcklbw` + `psraw`), needs four shift-unit instructions per 8 bytes, and
-the Pentium has only one shift unit. Little instead compares the bytes with
-zero (`pcmpgtb`, which runs in the other unit) to get a byte of 0xFF for
-each negative weight, and unpacks each weight next to its sign byte. That is
-a correctly signed word in two shift-unit instructions. The loop also takes
-16 bytes per turn with two separate sums, so one half's multiply can run
-while the other half is unpacked.
+**Same results everywhere.** Other CPUs run plain C that computes the same
+whole numbers, and on one CPU MMX and plain C give the same answers. Between
+the Pentium's FPU and a 64-bit CPU the floating point parts can differ in the
+last bits; where two letters nearly tie, the answer then goes on
+differently: 4 to 7 of 400 test answers differ between a 32-bit and a
+64-bit build.
 
-| Loop variant                         | Level 1 cache | Main memory |
-|--------------------------------------|---------------|-------------|
-| unpack + shift, 8 bytes a turn       | 106 MB/s      | 53-66 MB/s  |
-| compare for the sign, 8 bytes a turn | 126 MB/s      | 64 MB/s     |
-| compare, 16 bytes a turn, two sums   | 179 MB/s      | 67 MB/s     |
-
-All three give the same sums (checked on rows of 8 to 520 bytes).
-
-### The 4-bit loop
-
-Unpacking nibbles one by one would cost more than reading bytes. So the
-file stores each group of 16 weights as four 16-bit words, word k holding
-weights k, k+4, k+8 and k+12 in its four nibbles. Masking the low nibble of
-all four words gives weights 0-3 as words, ready for `pmaddwd`; shifting the
-words right by 4, 8 and 12 gives the rest. That is three shifts and three
-masks per 16 weights, with no unpacking. The nibbles are stored as weight
-plus 8 (0 to 15), so they need no sign handling; the program subtracts 8
-times the sum of the inputs, once per vector.
-
-### Smaller things
-
-- **Rounding.** gcc 3.4 turns every float-to-int cast into two changes of
-  the FPU's rounding mode, which stalls the Pentium. Little rounds by adding
-  1.5 x 2^23 and reading the float's bits instead (`nearest()` in `little.c`).
-- **Shared inputs.** The key, value and query tables of a layer read the
-  same vector, so it is rounded to whole numbers once.
-- **No copying.** The weight file is mapped into memory and used in place.
-  Every table starts on an 8-byte boundary, so MMX reads are aligned.
-  The file is read through once at start-up so the first answer is not
-  slow.
-- **Same results everywhere.** Other CPUs run a plain C version of the
-  loops that computes exactly the same whole numbers. Only the floating
-  point parts can differ in the last bit between the Pentium's FPU and a
-  modern CPU, which once changed a letter in a nonsense answer out of 100.
-
-### Results
-
-The MMX loops were first written and tuned on TINY's 367,000-weight network
-(8-bit), 100 test questions:
-
-| Version                                   | Time  | Letters/s in the chat |
-|-------------------------------------------|-------|-----------------------|
-| floating point (as TINY did on DOS)       | 115 s | about 35              |
-| MMX, first version                        | 43 s  |                       |
-| MMX, tuned loops and rounding             | 35 s  | 90 to 120             |
-
-The score on the 780 held-back test questions stayed the same: 61.5% in
-floating point, 61.3% with MMX, and 768 of 780 answers are identical.
-
-The 11-million-weight network (width 336, 8 layers, 6 heads, middle 1344,
-256 letters of context), measured with random weights so that every answer
-runs to the full 256 letters. Times are averages over all 256 positions;
-letters late in a long answer cost a little more, because attention looks
-back at more letters.
-
-| Layer weights | File   | Time per letter | Letters/s | Memory used |
-|---------------|--------|-----------------|-----------|-------------|
-| 8-bit         | 11.1 MB | 171 ms         | 5.8       | not measured |
-| 4-bit         | 5.7 MB  | 119 ms         | 8.4       | 7.2 MB      |
-
-Where the 4-bit network's time goes (gprof, one full-length answer):
-
-| Part                                       | Share |
-|--------------------------------------------|-------|
-| 4-bit matrix products (`row_sums4`)        | 69%   |
-| attention and the 8-bit output table (`row_sums`) | 10% |
-| softmax, residuals and other floating point (`little_read`) | 6% |
-| scaling row sums (`apply`)                 | 6%    |
-| rounding vectors to whole numbers (`to_ints`, `nearest`) | 7% |
-| normalising, storing keys and values       | 2%    |
-
-The 4-bit products read 5.4 MB per letter in about 82 ms: 66 MB/s, the
-memory ceiling measured above. While answering, each letter depends on the
-one before, so faster instructions cannot help there; only fewer bytes per
-weight, a smaller network or faster memory can.
-
-The plain C build gives exactly the same answers as the MMX build on the
-Pentium, for 8-bit and 4-bit files. A test feeds both loops packed rows
-whose sums NumPy computed independently.
-
-### Reading the question several letters at a time
-
-The letters of a question are all known before the network starts, so up
-to eight of them go through each layer together (`little_read_many`). Each
-weight row comes from memory once and is then multiplied by all eight
-letters' vectors while it is in the level 1 cache. The answer letters
-still go one at a time.
-
-- **Two letters per unpack.** A 4-bit loop (`dot4x2`) unpacks each 16
-  weights once and multiplies them by two letters' vectors.
-- **Schedule for the multiplier.** The Pentium needs three cycles for a
-  `pmaddwd` result, and its pipelines run in order, so an add that uses the
-  result straight away stalls. The first version of `dot4x2` did that and
-  took 39 cycles per 16 weights for two letters, slower than running the
-  one-letter loop twice (31). Reordered so each result is added a few
-  instructions later, it takes 24.
-- **Column slices.** The letters' parts of a 512-column slice are copied
-  next to each other, so they stay in the cache while the weight rows
-  stream past. Left 2.7 KB apart, eight vectors fall on too few cache sets
-  and push each other out.
-- **Same numbers.** The whole-number sums are the same as one letter at a
-  time, and the floating point is done in the same order, so the result is
-  bit for bit the same: the scores and every stored key and value were
-  compared on the Pentium for 1 to 8 letters at a time.
-
-Reading a 144-letter question with the 11-million-weight network:
-
-| Letters at a time | Time per question letter |
-|-------------------|--------------------------|
-| 1                 | 111 ms                   |
-| 2                 | 92 ms                    |
-| 4                 | 77 ms                    |
-| 8                 | 72 to 78 ms              |
-
-With eight letters, the products cost about 15 to 19 cycles per 16
-weights per letter: about 12 for the arithmetic and the rest for waiting
-on memory, which the Pentium cannot overlap with work. Attention, rounding
-and normalising are still done letter by letter and are now about a
-quarter of the time, so the gain stops at about a third. A four-letter
-loop was also tried: it saved only 5% of the arithmetic (11.0 against 11.6
-cycles per 16 weights per letter) and was not kept.
-
-Seven ordinary questions with short answers took 35.2 s one letter at a
-time and 26.8 s eight at a time, with the same answers. TINY's small
-network read questions 27% faster.
-
-### Ideas not tried
-
-- Faster memory timings in the BIOS (SDRAM CAS latency, burst timing) may
-  raise the 66 MB/s ceiling.
-- The softmax uses the C library's `exp`, about 1.6 million calls per
-  long answer; a table would be faster but is only part of 6%.
+**Ideas not tried.** Faster memory timings in the BIOS; and a board whose
+level 2 cache works, where a layer's tables that fit in it should come
+much faster.
 
 ## Train it yourself
 
@@ -272,22 +199,18 @@ hand-written facts the network learns from:
 
 - **Modern knowledge** from [Wikidata](https://www.wikidata.org) (CC0):
   famous people, inventions and discoveries, companies, books, films,
-  paintings, cities, mountains, rivers, moons, World Cups and Olympic
-  Games, about 8,400 facts. Land borders and world regions come from
+  characters, cities, mountains, rivers, moons, World Cups and Olympic
+  Games. Land borders and world regions come from
   [Natural Earth](https://www.naturalearthdata.com) (public domain).
 - **About 1,300 children's and young adult books** from Project Gutenberg,
-  public domain in the United States. The network reads them, learns to
-  answer "tell me a story about a fox" with a paragraph, and learns to
-  answer one character's words with the next character's. Paragraphs with
-  racial slurs or caricatured dialect are left out, and so are books with
-  many of them.
-- **Everyday talk** from two U.S. State Department books for English
-  learners: the 30 short dialogues of *Everyday Conversations: Learning
-  American English* (public domain; greetings, shopping, directions, the
-  doctor), and the 30 interviews of *American Teens
-  Talk!* by Nancy Ackles (reproduced with attribution), where teenagers
-  answer questions about school, family and weekends. In
-  `training/talk/`; not yet in the released network.
+  public domain in the United States, read as they are and as stories and
+  dialogue. Paragraphs with racial slurs or caricatured dialect are left
+  out, and so are books with many of them.
+- **Everyday talk**: the 30 dialogues of *Everyday Conversations: Learning
+  American English* (U.S. State Department, public domain), the 30
+  interviews of *American Teens Talk!* by Nancy Ackles (reproduced with
+  attribution), and short helper answers to everyday questions from
+  HuggingFaceTB's *everyday-conversations-llama3.1-2k* (Apache-2.0).
 
 It wants a CUDA GPU. The downloads take about an hour:
 
@@ -296,61 +219,66 @@ cd training
 python3 -m venv .venv && .venv/bin/pip install torch numpy   # a CUDA build of torch
 python3 build_facts.py fetch && python3 build_facts.py build  # facts/*.tsv from Wikidata
 python3 books.py select && python3 books.py fetch && python3 books.py build
-.venv/bin/python train.py train 180 runs/v3.pt --eval-every 30
-.venv/bin/python train.py export runs/v3.pt ../little.bin
+.venv/bin/python train.py train 300 runs/v7.pt --shape 384,9,6,1536 --eval-every 30
+.venv/bin/python train.py train 600 runs/v9.pt --resume runs/v7.pt --context 512 --lr 5e-4 --eval-every 120
+.venv/bin/python train.py export runs/v9.pt ../little.bin
 ```
 
-`books.py select` writes `books.tsv`; the one in the repository is the
-list used. The full-precision network (44 MB) is not in the repository.
+The released network was trained like that: 5 hours with 256 letters of
+context, then 10 hours grown to 512, 15 hours on an RTX PRO 4500 in all.
+On the 2,280 questions held back for testing:
 
-Three hours on an RTX PRO 4500 (184,000 steps of 256 examples):
+| Questions held back for testing   | Right |
+|-----------------------------------|-------|
+| everything below together         | 72.4% |
+| modern facts, new phrasings        | 92%   |
+| "what did X write / invent"        | 48%   |
+| tables (capitals, animals, words)  | 80%   |
+| numbers, letters, "I don't know"   | 78 to 93% |
+| one-off hand-written facts         | 50%   |
+| date and time, its tools           | 100%  |
+| greetings                          | 63 to 90% |
+| Linux commands                     | 53%   |
 
-| Questions held back for testing | Right |
-|---------------------------------|-------|
-| everything below together       | 73.4% |
-| modern facts, new phrasings     | 72%   |
-| "what did X write / invent"     | 35%   |
-| tables (capitals, animals, words) | 83% |
-| numbers, letters, "I do not know" | 85 to 98% |
-| one-off hand-written facts      | 38%   |
-
-It reads children's books it never saw at 1.46 bits per letter. At
-creativity 5 it answers "tell me a story about a fox" with a new sentence
-or two in the style of the books, and answers "Where are you going?" as a
-character might. It still mixes up names it half knows ("Alice was
-written by Lewis Percis") and knows nothing after its data: it thinks
-George Washington is president.
-
-The released network was trained before the move from TINY, so it still
-calls itself Tiny and thinks it runs on DOS; the facts in
-`training/facts/` now describe Little on Linux. With those facts the same
-network scores 72.6%.
+It reads children's books it never saw at 1.44 bits per letter. It still
+mixes up names it half knows and knows nothing after its data.
 
 ### What the training would have taken in 1998
 
-Little runs on a 1998 PC, but it could not have been trained on one. The
-latest run (v6) took 4 hours on an RTX PRO 4500: 244,753 steps of 256
-examples, about 5.9 billion letters, 11.0 million weights. That is about
-4.1×10¹⁷ operations, counting the padding in each batch, so the GPU
-sustained about 28 TFLOPS, roughly a seventh of its tensor peak. The same
-work on the computers of 1998:
+Little runs on a 1998 PC, but it could not have been trained on one. Its
+two runs did 1.8×10¹⁸ operations (17.5 billion letters, counting the
+padding in each batch), so the GPU sustained about 33 TFLOPS, about a
+sixth of its tensor peak. The same work on the computers of 1998, and on
+GPT-1's:
 
 | Machine | Speed (peak) | At peak | Realistic |
 |---|---|---|---|
-| Pentium MMX 233 (x87), the PC Little runs on | 0.23 GFLOPS | ~55 years | ~110 years |
-| Pentium II 450 (x87, no SSE yet) | 0.45 GFLOPS | ~29 years | ~57 years |
-| DEC Alpha 21264, 600 MHz | 1.20 GFLOPS | ~11 years | ~22 years |
-| ASCI Red, fastest supercomputer of 1998 | 1.83 TFLOPS | ~3 days | ~4 days |
+| Pentium MMX 233 (x87), the PC Little runs on | 0.23 GFLOPS | ~242 years | ~482 years |
+| Pentium II 450 (x87, no SSE yet) | 0.45 GFLOPS | ~125 years | ~250 years |
+| DEC Alpha 21264, 600 MHz | 1.20 GFLOPS | ~47 years | ~94 years |
+| ASCI Red, fastest supercomputer of 1998 | 1.83 TFLOPS | ~11 days | ~15 days |
+| GPT-1's machine, 2018: 8 GPUs of 12 TFLOPS | 96 TFLOPS | ~5 hours | ~16 hours |
 
 The realistic column assumes half the peak for the desktop CPUs, about what
 tuned matrix code reached on them, and the LINPACK rate (1.34 TFLOPS) for
-ASCI Red. A model this small could not have kept ASCI Red's 9,152 CPUs busy,
-so its time is a lower bound. Memory was not the obstacle: the weights and
-the optimizer state take about 180 MB, which a 1998 workstation could hold.
-The figures come from `training/cost.py runs/v6.log`.
+ASCI Red, which a model this small could not have kept busy, so its time is
+a lower bound. Memory was not the obstacle: the weights and the optimizer
+state take about 260 MB, which a 1998 workstation could hold.
 
-How the amount of training text compares with the size of the network, and
-with well-known language models, is in [DATA_SCALE.md](DATA_SCALE.md).
+The last row is the machine OpenAI trained its first GPT on, twenty years
+later: "a single 8 GPU machine" for a month, which OpenAI's June 2018 post
+counts as 8 GPUs × 30 days × 12 TFLOPS × 0.33 utilization = 0.96
+petaflop/s-days. The post calls the GPUs "P600"; 12 TFLOPS (32-bit) fits a
+Quadro P6000. It does not say the machine was the DGX-1 (8 Tesla P100s, 170
+TFLOPS at 16 bits, no tensor cores) that NVIDIA handed to OpenAI in 2016.
+The realistic column uses OpenAI's own 33%. GPT-1's training was about
+47 times Little's. One RTX PRO 4500 (about 200 TFLOPS dense at 16 bits)
+would do it in about two weeks at OpenAI's 33%, or in about a month at
+the rate Little's small model kept it busy.
+
+The figures come from `training/cost.py runs/v7.log runs/v9.log`. How the amount of training text compares with the size of
+the network, and with well-known language models, is in
+[DATA_SCALE.md](DATA_SCALE.md).
 
 ## Licence
 

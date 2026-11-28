@@ -1,0 +1,443 @@
+# Linux commands for g_shell (mix.py). Little runs nothing; it says what to type. Every command was
+# checked on Slackware 11.0 (coreutils 5.97, findutils 4.2.28, grep 2.5, sed 4.1.5, gawk 3.1.5,
+# tar 1.16, procps 3.2.7): the era's tools, so ifconfig not ip, pico not nano.
+#
+# task <TAB> flags <TAB> phrases, " | " between them, the last kept for testing <TAB> command [<TAB> warning]
+#     The answer is "Type: command". A command field that has "ype: " in it already, or none of
+#     it (a key to press), is the whole answer. Flags: none (-). A warning
+#     ("Careful, there is no undo.") goes before the command in every answer, and never "Easy!".
+# what <TAB> flags <TAB> command <TAB> what it does, after "It": "lists the files in a directory"
+#     Flags: w = also an English word, so only asked with "command" or "linux" in the question.
+# unknown <TAB> - <TAB> a computer job Little has no command for <TAB> a word of it for man -k
+# nocmd <TAB> - <TAB> a real command Little does not know
+
+task	-	list files | see the files in this folder | show what is in a directory | see what files are here | list the files in a directory	ls
+task	-	list hidden files | show hidden files | see the dot files | list all files, even the hidden ones | show the files that start with a dot | see the hidden files	ls -a
+task	-	see file details | list files in long format | see file permissions | show who owns the files | see the dates of my files	ls -l
+task	-	list files with their sizes | see how big my files are | show file sizes | see the size of each file	ls -lh
+task	-	sort files by date | see the newest files first | list files by time | find the latest file in a folder	ls -lt
+task	-	sort files by size | list the biggest files first | list files by size | see which file is the largest	ls -lS
+task	-	list files in all subdirectories | list everything in all folders | see the files in subfolders too | list files recursively	ls -R
+task	-	list all the txt files in subdirectories | find all txt files | find every .txt file in all folders | search for all txt files | find text files in subfolders	find . -name '*.txt'
+task	-	find a file by name | search for a file | look for a file called notes.txt | find where a file is | find a file somewhere in my folders	find . -name notes.txt
+task	-	find a file anywhere on the disk | search the whole computer for a file | find a file fast | find a file on the whole system	locate notes.txt
+task	-	find files changed today | find files modified in the last day | find recent files | see which files changed recently	find . -mtime -1
+task	-	find big files | find files larger than 10 megabytes | look for huge files | find files over 10 MB	find . -size +10M
+task	-	find all folders | list only the directories | find every subdirectory | show only the folders	find . -type d
+task	-	find empty files | look for empty files | find files that are empty	find . -empty
+task	-	see which folder I am in | show the current directory | print the working directory | find out which directory I'm in | know where I am	pwd
+task	-	change directory | go into a folder | move into another folder | enter a directory | open a folder	cd games
+task	-	go up one folder | go back to the parent directory | leave this folder | go up a directory	cd ..
+task	-	go to my home directory | get back to my home folder | go home in the shell | go back to my home directory	cd
+task	-	go back to the last folder | return to the previous directory | jump back to the folder I was in	cd -
+task	-	make a new folder | create a directory | make a directory | create a new folder	mkdir games
+task	-	make folders inside folders at once | create nested directories | make a whole path of folders	mkdir -p games/old/saves
+task	-	copy a file | make a copy of a file | duplicate a file | copy a file to a new name	cp notes.txt copy.txt
+task	-	copy a folder | copy a directory with everything in it | duplicate a directory | copy a whole folder	cp -r games games2
+task	-	move a file | move a file to another folder | put a file into a directory | move a file into a folder	mv notes.txt games/
+task	-	rename a file | change the name of a file | give a file a new name | rename a folder	mv old.txt new.txt
+task	-	delete a file | remove a file | erase a file | get rid of a file	rm notes.txt	Careful, there is no undo.
+task	-	delete a folder with everything in it | remove a directory and its files | delete a whole folder | remove a folder that is not empty	rm -r games	Careful, this deletes everything in it, and there is no undo.
+task	-	delete an empty folder | remove an empty directory | get rid of an empty folder	rmdir games
+task	-	make an empty file | create a new empty file | make a blank file | create a file	touch notes.txt
+task	-	make a shortcut to a file | make a symbolic link | create a symlink | make a link to a folder	ln -s /home/tom/games games
+task	-	see what kind of file it is | find out the type of a file | tell what kind of file this is | check what a file is	file notes.txt
+task	-	compare two files | see the differences between two files | find what changed between two files | diff two files	diff old.txt new.txt
+task	-	check a file's md5 sum | get the checksum of a file | check that a download is not broken | get the md5 of a file	md5sum file.tar.gz
+task	-	read a text file | show a file on the screen | print a file to the screen | see what is in a file | look inside a text file	cat notes.txt
+task	-	read a long file one page at a time | scroll through a file | read a big file page by page | page through a long file	less notes.txt
+task	-	see the first lines of a file | show the top of a file | look at the beginning of a file | see the start of a file	head notes.txt
+task	-	see the end of a file | show the last lines of a file | look at the bottom of a file | see the last lines of a file	tail notes.txt
+task	-	see the last 50 lines of a file | show the last fifty lines of a file | print the last 50 lines of a file	tail -n 50 notes.txt
+task	-	watch a log file as it grows | follow a log file | keep watching a log file | see new lines in a log as they come	tail -f /var/log/messages
+task	-	see the system log | read the system messages | check the system log | read the log file	less /var/log/messages
+task	-	count the lines in a file | see how many lines a file has | count lines | find the number of lines in a file	wc -l notes.txt
+task	-	count the words in a file | see how many words are in a file | count words	wc -w notes.txt
+task	-	edit a text file | change a text file | open a file in an editor | write in a file | edit a file	pico notes.txt
+task	-	edit a file with vi | use the vi editor | open a file in vi	vi notes.txt
+task	-	save and quit vi | save a file in vi | write and quit in vi | save and exit vi	Press Esc, then type: :wq
+task	-	quit vi without saving | get out of vi | leave vi without saving | exit vi	Press Esc, then type: :q!
+task	-	save in pico | save a file in pico | quit pico | exit pico	Press Ctrl-X, then Y to save.
+task	-	print a file | send a file to the printer | print a text file | print a document	lpr notes.txt
+task	-	search for a word in a file | find a word in a file | look for some text in a file | find the lines that have a word | search a file for a word	grep word notes.txt
+task	-	search for a word in all files | find a word in every file in a folder | search all files in subfolders for a word | search through all my files for some text | find which files contain a word	grep -r word .
+task	-	search for a word in all the txt files | find a word in every txt file | search only the txt files for a word	grep -r --include='*.txt' word .
+task	-	search without caring about upper and lower case | find a word, ignoring case | do a case insensitive search | search for a word in any case	grep -i word notes.txt
+task	-	find lines that do not have a word | show the lines without a word | hide the lines that have a word | leave out the lines with a word	grep -v word notes.txt
+task	-	see the line numbers of matches | show line numbers with grep | find which line a word is on	grep -n word notes.txt
+task	-	count how many lines have a word | count the lines that have a word | count the matches of a word	grep -c word notes.txt
+task	-	list only the files that have a word | see just the names of files that contain a word | show only the file names that match	grep -rl word .
+task	-	print the first column of a file | show only the first word of each line | get the first field of each line | print column one	awk '{print $1}' notes.txt
+task	-	print the second column of a file | show only the second word of each line | get the second field of each line	awk '{print $2}' notes.txt
+task	-	get the user names from /etc/passwd | print the first field of /etc/passwd | split lines at a colon | print columns separated by colons	awk -F: '{print $1}' /etc/passwd
+task	-	add up a column of numbers | sum the numbers in a column | add the numbers in a file | total the first column	awk '{s += $1} END {print s}' numbers.txt
+task	-	print lines longer than 80 letters | find long lines | show lines over 80 characters	awk 'length > 80' notes.txt
+task	-	replace a word in a file | change a word to another word | swap one word for another in a file | find and replace text | replace text in a file	sed 's/old/new/g' notes.txt
+task	-	replace a word and save the file | change a word inside the file itself | replace text in place | edit a file with sed	sed -i 's/old/new/g' notes.txt	Careful, this changes the file itself.
+task	-	delete lines that have a word | remove the lines with a word | take out the lines containing a word	sed '/word/d' notes.txt
+task	-	print line 10 of a file | show only the tenth line | get line number 10 | see one line of a file	sed -n '10p' notes.txt
+task	-	delete the first line of a file | remove the top line of a file | skip the first line of a file	sed '1d' notes.txt
+task	-	sort the lines of a file | put lines in order | sort a file alphabetically | sort a list	sort notes.txt
+task	-	sort numbers | sort lines by number | put numbers in order	sort -n numbers.txt
+task	-	sort backwards | sort in reverse order | reverse sort a file	sort -r notes.txt
+task	-	remove duplicate lines | get rid of repeated lines | keep only unique lines | delete duplicate lines	sort notes.txt | uniq
+task	-	count how many times each line appears | count repeated lines | count duplicates	sort notes.txt | uniq -c
+task	-	print a column of a csv file | get the third field of each line, split by commas | cut out a column	cut -d, -f3 data.csv
+task	-	change lowercase to uppercase | make text all capitals | turn letters into upper case	tr a-z A-Z < notes.txt
+task	-	save the output of a command to a file | write a command's output to a file | send output to a file | put the result in a file	ls > files.txt	Careful, > replaces what was in the file.
+task	-	add a line to the end of a file | append to a file | add text to the end of a file	echo hello >> notes.txt
+task	-	send the output of one command into another | use a pipe | connect two commands | chain two commands	ls | less
+task	-	run grep on all the files find finds | run a command on many files | use xargs	find . -name '*.txt' | xargs grep word
+task	-	see running programs | list the processes | see what is running | show all processes | see every program that is running	ps aux
+task	-	find a running program | see if a program is running | look for a process by name	ps aux | grep pico
+task	-	see what uses the most cpu | watch the processes live | see the cpu use | see which program is slow	top
+task	-	stop a program | kill a process | end a program | kill a running program	Find its number with ps, then type: kill 1234
+task	-	kill a program that won't stop | force a program to quit | kill a stuck process	Find its number with ps, then type: kill -9 1234	Careful, the program loses its unsaved work.
+task	-	kill a program by its name | stop all programs with a name | kill every copy of a program	killall pico
+task	-	stop the command that is running now | cancel a command | interrupt a program | stop a command	Press Ctrl-C.
+task	-	run a program in the background | start a command in the background | keep using the shell while a program runs	Put & at the end. Type: make &
+task	-	keep a program running after I log out | run a command after logout | keep a program going when I leave	nohup make &
+task	-	pause a program | suspend a running program | put a program on hold	Press Ctrl-Z. Type fg to bring it back.
+task	-	bring a program back to the front | continue a stopped program | resume a background job	fg
+task	-	see the background jobs | list my jobs | see what is running in the background	jobs
+task	-	run a command every day | schedule a command | make a command run every night | run a program at a set time	crontab -e
+task	-	time how long a command takes | see how long a program runs | measure a command's time	time make
+task	-	run a program at a low priority | make a program nicer to others | run a command so that others go first	nice make
+task	-	see how much disk space is free | check the disk space | see how full the disk is | check the free space on my drives | see if the hard disk is full	df -h
+task	-	see how big a folder is | check the size of a directory | find out how much space a folder uses | see how much space my files take	du -sh games
+task	-	see how much memory is free | check the ram | see how much memory is used | check the memory	free
+task	-	see how long the computer has been on | check the uptime | see the load average	uptime
+task	-	see which kernel I have | check the linux version | see the system version | find out which linux kernel is running	uname -a
+task	-	see which slackware version I have | check the slackware version | find out the version of slackware	cat /etc/slackware-version
+task	-	see the cpu | find out which processor I have | see the processor details | check the cpu type	cat /proc/cpuinfo
+task	-	list the pci cards | see what cards are in the computer | see the hardware	lspci
+task	-	list usb devices | see usb devices | see what is plugged into usb	lsusb
+task	-	see the boot messages | read the startup messages | see what the kernel said at boot	dmesg | less
+task	-	see the loaded drivers | list kernel modules | see which modules are loaded	lsmod
+task	-	see the date in the shell | print the date with a command | show the date and time in the shell	date
+task	-	print a calendar in the shell | show a calendar with a command | see this month's calendar in the shell	cal
+task	-	shut down the computer | turn off the computer | shut down linux | power off linux | switch off the computer	shutdown -h now	Save your work first.
+task	-	restart the computer | reboot the computer | restart linux | reboot linux	shutdown -r now	Save your work first.
+task	-	mount a cd | mount a cdrom | read a cd | use the cd drive	mount /dev/cdrom /mnt/cdrom
+task	-	mount a floppy | read a floppy disk | use the floppy drive	mount /dev/fd0 /mnt/floppy
+task	-	unmount a cd | unmount a disk | take out a cd safely	umount /mnt/cdrom
+task	-	eject a cd | open the cd tray | eject the cdrom	eject
+task	-	see the mounted disks | list the mounted drives | see which disks are mounted	mount
+task	-	write everything to disk | flush the disk cache | make sure everything is saved to disk	sync
+task	-	see who I am | see my user name | check which user I am | find out my login name	whoami
+task	-	see who is logged in | see the other users on the system | list the logged in users	who
+task	-	become root | log in as root | get root powers | switch to the root user | become the superuser	su
+task	-	switch to another user | log in as another user | become another user	su - tom
+task	-	change my password | set a new password | pick a new password | change the password	passwd
+task	-	add a new user | make a new user account | create a user	adduser
+task	-	see which groups I am in | check my groups	groups
+task	-	see my user id | check my uid	id
+task	-	see who logged in last | see the last logins | see the login history	last
+task	-	make a script executable | make a file runnable | let a file run as a program | give a file execute permission | allow a script to run	chmod +x script.sh
+task	-	run a script | start a script in this folder | run a program in the current directory	./script.sh
+task	-	make a file private | stop others from reading a file | let only me read a file	chmod 600 notes.txt
+task	-	make a file read only | stop a file from being changed | protect a file from changes	chmod a-w notes.txt
+task	-	change who owns a file | give a file to another user | change the owner of a file	chown tom notes.txt
+task	-	see the permissions of a file | check who can read a file | see a file's rights	ls -l notes.txt
+task	-	unpack a tar.gz file | extract a tgz file | open a tar.gz | unpack a tarball | extract a tar.gz archive	tar xzf file.tar.gz
+task	-	unpack a tar.bz2 file | extract a tar.bz2 | open a bz2 tarball	tar xjf file.tar.bz2
+task	-	make a tar.gz file | pack a folder into an archive | make a tarball | back up a folder into one file | compress a folder	tar czf games.tar.gz games
+task	-	see what is in a tar file | list the files in a tarball | look inside a tar.gz without unpacking it	tar tzf file.tar.gz
+task	-	compress a file | gzip a file | shrink a file | make a file smaller	gzip notes.txt
+task	-	uncompress a gz file | unpack a .gz file | gunzip a file	gunzip notes.txt.gz
+task	-	unzip a zip file | open a zip file | extract a zip archive	unzip file.zip
+task	-	make a zip file | zip a folder | put files in a zip	zip -r games.zip games
+task	-	install a slackware package | install a tgz package | add a package	installpkg package.tgz
+task	-	remove a slackware package | uninstall a package | delete a package	removepkg package
+task	-	see the installed packages | list the installed packages | check if a package is installed	ls /var/log/packages
+task	-	compile a c program | build a c file | compile hello.c | turn c code into a program	gcc -o hello hello.c
+task	-	build a program from source | compile a program from its source code | install a program from source	./configure && make && make install
+task	-	see my ip address | find my ip address | see my network settings | check the network card	ifconfig
+task	-	check if a computer is reachable | test the network | ping a computer | check the connection	ping -c 4 example.com
+task	-	download a file | get a file from the web | download a file from a url | fetch a web page	wget http://example.com/file.tar.gz
+task	-	log in to another computer | connect to a remote computer | log into a server | use ssh	ssh tom@example.com
+task	-	copy a file to another computer | send a file over ssh | upload a file to a server | copy files between computers	scp notes.txt tom@example.com:
+task	-	see the open network ports | see which ports are listening | check the open ports	netstat -tln
+task	-	see the routing table | check the default gateway | see the routes	route -n
+task	-	browse the web in text | read web pages in the terminal | use a text web browser	lynx example.com
+task	-	see my computer's name | check the host name | find the computer's name	hostname
+task	-	look up the ip of a site | look up a domain | find the address of a web site	host example.com
+task	-	clear the screen | wipe the screen | clear the terminal | clean the screen	clear
+task	-	see the commands I typed | see my command history | list my old commands | see what I typed before	history
+task	-	repeat the last command | run the last command again | do the last command again	Press the up arrow, or type: !!
+task	-	complete a file name | finish typing a name fast | autocomplete a command	Press Tab.
+task	-	make a shortcut for a command | make an alias | give a command a short name	alias ll='ls -l'
+task	-	see where a program is | find where a command lives | find the path of a command | see which program runs	which ls
+task	-	read the manual for a command | get help for a command | read the help page for a command | see a command's options | see how a command works	man ls
+task	-	find a command for a job | search the manuals | find which command does something | look up a command by what it does	man -k word
+task	-	print some text | print hello | show a message on the screen	echo hello
+task	-	see my path | print the PATH variable | check the PATH	echo $PATH
+task	-	set an environment variable | change an environment variable | set a variable	export EDITOR=pico
+task	-	see all environment variables | list the variables | see my environment	env
+task	-	log out | log off | leave the shell | exit the shell	exit
+task	-	switch to another console | go to the next console | use another text screen	Press Alt-F2.
+task	-	do maths in the shell | calculate in the terminal | use a calculator in the shell	echo '2+3*4' | bc
+task	-	see folders as a tree | show the folders as a tree | draw a directory tree	tree
+
+what	-	ls	lists the files in a directory
+what	-	cd	changes the directory you are in
+what	-	pwd	prints the directory you are in
+what	-	mkdir	makes a new directory
+what	-	rmdir	removes an empty directory
+what	-	cp	copies files
+what	-	mv	moves or renames files
+what	-	rm	deletes files, and there is no undo
+what	w	touch	makes an empty file, or updates a file's time
+what	w	cat	prints files to the screen
+what	w	less	shows a file one page at a time
+what	w	more	shows a file one page at a time
+what	w	head	prints the first lines of a file
+what	w	tail	prints the last lines of a file
+what	-	grep	searches files for lines that match a pattern
+what	w	find	finds files by name, size, date and more
+what	w	locate	finds files by name, fast, from a list of all files
+what	-	awk	is a small language for columns of text
+what	-	sed	is a stream editor: it changes text as it goes by, like replacing words
+what	w	sort	sorts lines
+what	-	uniq	removes repeated lines that are next to each other
+what	-	wc	counts lines, words and letters
+what	w	cut	cuts columns out of each line
+what	-	tr	changes or deletes letters
+what	-	diff	shows the differences between two files
+what	-	chmod	changes who can read, write or run a file
+what	-	chown	changes the owner of a file
+what	-	ln	makes links to files
+what	-	tar	packs files into one archive, or unpacks them
+what	-	gzip	compresses files
+what	-	gunzip	uncompresses .gz files
+what	-	zip	packs files into a zip archive
+what	-	unzip	unpacks zip archives
+what	-	ps	lists the running processes
+what	w	top	shows the busiest processes, live
+what	w	kill	sends a signal to a process, usually to stop it
+what	-	killall	stops processes by their name
+what	-	df	shows how much disk space is free
+what	-	du	shows how much space files and folders use
+what	w	free	shows how much memory is free
+what	-	uptime	shows how long the computer has been on
+what	-	uname	prints the system name and the kernel version
+what	-	whoami	prints your user name
+what	w	who	shows who is logged in
+what	-	su	switches to another user, usually root
+what	-	sudo	runs a command as another user, usually root
+what	-	passwd	changes a password
+what	w	man	shows the manual for a command
+what	w	which	shows where a command is
+what	w	echo	prints text
+what	w	clear	clears the screen
+what	w	history	lists the commands you typed before
+what	-	cal	prints a calendar
+what	-	ifconfig	shows and sets up the network cards
+what	w	ping	checks if another computer answers
+what	-	wget	downloads files from the web
+what	-	ssh	logs you in to another computer, safely
+what	-	scp	copies files between computers over ssh
+what	w	lynx	is a web browser for the text screen
+what	-	pico	is a simple text editor
+what	-	vi	is a text editor with modes: Esc for commands, i to type text
+what	w	mount	attaches a disk to the file tree
+what	-	umount	detaches a disk from the file tree
+what	-	dmesg	prints the kernel's messages
+what	-	lsmod	lists the loaded kernel modules
+what	-	gcc	compiles C programs
+what	w	make	builds programs, following a Makefile
+what	-	xargs	runs a command on a list it reads
+what	w	tee	writes its input to a file and to the screen
+what	-	crontab	sets up commands to run at set times
+what	-	nohup	keeps a command running after you log out
+what	w	file	tells what kind of data a file holds
+what	-	md5sum	prints a checksum of a file
+what	-	bc	is a calculator
+what	-	installpkg	installs Slackware packages
+what	-	removepkg	removes Slackware packages
+what	w	exit	leaves the shell
+what	-	env	prints the environment variables
+what	w	tree	draws the folders as a tree
+what	w	jobs	lists the programs running in the background
+what	-	fg	brings a background program back to the front
+what	-	lpr	prints files
+what	-	lspci	lists the PCI cards
+what	-	lsusb	lists the USB devices
+what	-	netstat	shows network connections and open ports
+what	w	route	shows and changes the routing table
+what	-	hostname	prints the computer's name
+what	w	host	looks up the address of a name
+what	-	pine	reads and sends mail
+what	-	mc	is a file manager with two panels
+what	-	alias	gives a command a short name
+what	w	export	sets an environment variable
+what	w	nice	runs a program at a low priority
+
+unknown	-	burn a cd	burn
+unknown	-	set up a printer	printer
+unknown	-	change the keyboard layout	keyboard
+unknown	-	set up the sound card	sound
+unknown	-	play an mp3	mp3
+unknown	-	record from the microphone	record
+unknown	-	format a floppy	format
+unknown	-	partition a hard disk	partition
+unknown	-	make a new filesystem	filesystem
+unknown	-	set up a firewall	firewall
+unknown	-	set up the network	network
+unknown	-	dial up with a modem	modem
+unknown	-	change the screen font	font
+unknown	-	change the console colors	colors
+unknown	-	set the hardware clock	hardware
+unknown	-	change the time zone	zone
+unknown	-	make an iso image	iso
+unknown	-	encrypt a file	encrypt
+unknown	-	split a big file into parts	split
+unknown	-	join two files side by side	join
+unknown	-	convert a file to dos line endings	dos
+unknown	-	change the encoding of a file	encoding
+unknown	-	see a file in hex	hex
+unknown	-	trace a program's system calls	trace
+unknown	-	debug a c program	debug
+unknown	-	see the libraries a program needs	libraries
+unknown	-	change the boot loader	boot
+unknown	-	set up lilo	lilo
+unknown	-	change the runlevel	runlevel
+unknown	-	add swap space	swap
+unknown	-	share files with windows computers	share
+unknown	-	set up a web server	server
+unknown	-	send a fax	fax
+unknown	-	scan a picture	scan
+unknown	-	take a screenshot	screenshot
+unknown	-	resize an image	image
+unknown	-	rotate the log files	rotate
+unknown	-	set up disk quotas	quota
+unknown	-	check the battery	battery
+unknown	-	change the mouse speed	mouse
+unknown	-	set up a joystick	joystick
+unknown	-	change the volume	volume
+unknown	-	play a music cd	music
+unknown	-	watch a video	video
+unknown	-	see the cpu temperature	temperature
+unknown	-	make a boot floppy	floppy
+unknown	-	recover a deleted file	recover
+unknown	-	wipe a disk	wipe
+unknown	-	see the network traffic	traffic
+unknown	-	change my login shell	shell
+unknown	-	check the spelling of a file	spell
+unknown	-	make a pdf	pdf
+unknown	-	read a pdf	pdf
+unknown	-	print a file in two columns	columns
+unknown	-	send a message to another user	message
+unknown	-	talk to another user on the system	talk
+unknown	-	find duplicate files	duplicate
+unknown	-	compare two directories	directories
+unknown	-	set up a mail server	mail
+unknown	-	change the screen resolution	resolution
+unknown	-	set up a scanner	scanner
+unknown	-	make a backup tape	tape
+unknown	-	check a disk for bad blocks	blocks
+unknown	-	set up a usb stick	usb
+unknown	-	set up a dns server	dns
+unknown	-	make a random password	random
+unknown	-	convert a picture to jpeg	jpeg
+
+nocmd	-	rsync
+nocmd	-	strace
+nocmd	-	iptables
+nocmd	-	cdrecord
+nocmd	-	mkisofs
+nocmd	-	fdisk
+nocmd	-	cfdisk
+nocmd	-	lsof
+nocmd	-	nmap
+nocmd	-	tcpdump
+nocmd	-	hdparm
+nocmd	-	mkfs
+nocmd	-	mkswap
+nocmd	-	swapon
+nocmd	-	fsck
+nocmd	-	e2fsck
+nocmd	-	tune2fs
+nocmd	-	lilo
+nocmd	-	modprobe
+nocmd	-	insmod
+nocmd	-	rmmod
+nocmd	-	depmod
+nocmd	-	ldd
+nocmd	-	objdump
+nocmd	-	gdb
+nocmd	-	strip
+nocmd	-	ranlib
+nocmd	-	cpio
+nocmd	-	rpm2tgz
+nocmd	-	pkgtool
+nocmd	-	xinit
+nocmd	-	xterm
+nocmd	-	sox
+nocmd	-	mpg123
+nocmd	-	aumix
+nocmd	-	alsamixer
+nocmd	-	cdparanoia
+nocmd	-	bzcat
+nocmd	-	zcat
+nocmd	-	zgrep
+nocmd	-	csplit
+nocmd	-	comm
+nocmd	-	paste
+nocmd	-	tac
+nocmd	-	fold
+nocmd	-	fmt
+nocmd	-	nl
+nocmd	-	od
+nocmd	-	hexdump
+nocmd	-	strings
+nocmd	-	iconv
+nocmd	-	units
+nocmd	-	factor
+nocmd	-	seq
+nocmd	-	expr
+nocmd	-	tput
+nocmd	-	stty
+nocmd	-	setterm
+nocmd	-	loadkeys
+nocmd	-	setfont
+nocmd	-	chroot
+nocmd	-	runlevel
+nocmd	-	telinit
+nocmd	-	sysctl
+nocmd	-	ulimit
+nocmd	-	renice
+nocmd	-	pstree
+nocmd	-	pidof
+nocmd	-	fuser
+nocmd	-	vmstat
+nocmd	-	logger
+nocmd	-	hwclock
+nocmd	-	netconfig
+nocmd	-	pppsetup
+nocmd	-	traceroute
+nocmd	-	nslookup
+nocmd	-	dig
+nocmd	-	telnet
+nocmd	-	finger
+nocmd	-	mutt
+nocmd	-	joe
+nocmd	-	perl
+nocmd	-	ispell
+nocmd	-	ghostscript
+nocmd	-	enscript
+nocmd	-	uuencode
+nocmd	-	slocate
+nocmd	-	updatedb
+nocmd	-	watch
+nocmd	-	pgrep
+nocmd	-	pkill
+nocmd	-	chgrp
+nocmd	-	chattr
+nocmd	-	lsattr
+nocmd	-	stat
+nocmd	-	basename
+nocmd	-	dirname
+nocmd	-	readlink
+nocmd	-	mktemp
+nocmd	-	shred

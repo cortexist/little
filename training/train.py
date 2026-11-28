@@ -3,7 +3,7 @@
 from mix.py.
 
   python3 train.py train MINUTES OUT.pt [--resume IN.pt] [--lr 1e-3] [--batch 256]
-                                        [--eval-every MINUTES]
+                                        [--eval-every MINUTES] [--shape D,L,H,HID] [--context LETTERS]
   python3 train.py eval MODEL.pt [N_WRONG_TO_SHOW]
   python3 train.py export MODEL.pt ../little.bin
 
@@ -52,6 +52,13 @@ def words_of(s):
     return re.findall(r"[a-z0-9]+", s.lower())
 
 
+# the words of the table answers around the fact ("It was discovered by {a}.", "{S} died in {a}."):
+# a right short answer ("Henry Hallett Dale.", "In 1374.") need not say them. Until v8 they were
+# key words, and about a fifth of the right table answers were scored wrong.
+TEMPLATE = set(w for _, ans in mix.MODERN_T.values() for t in ans for w in words_of(re.sub(r'\{\w+\}', ' ', t)))
+TABLE_KINDS = ('modern', 'hand', 'ignore')
+
+
 def eval_set(n_per_kind=60, seed=123):
     rng = random.Random(seed)
     out = []
@@ -72,9 +79,58 @@ def eval_set(n_per_kind=60, seed=123):
 
 
 UNKNOWN_START = ('i do not', 'i have never', 'sorry', 'hmm')
+DONT_KNOW = ("don't know", 'do not know', 'never heard', "can't know", 'cannot know')
+SLOT = re.compile(r'\{\w+\}')
+
+
+def says_unknown(gen):
+    return any(x in gen.lower() for x in DONT_KNOW)
 
 
 def correct(q, gen, refs, kind=None):
+    if kind in ('names', 'isthere'):             # "I don't know X", with the name (or asked place) repeated
+        return says_unknown(gen) and all(w in words_of(gen) for w in words_of(refs[-1]))
+    if kind == 'detail':                         # it owns up to the detail it has no fact for
+        return says_unknown(gen)
+    if kind == 'cantknow':
+        return says_unknown(gen) or "can't" in gen.lower() or 'cannot' in gen.lower()
+    if kind == 'faith':                          # "I don't know" or a plain statement, and no facts (years, places)
+        g = gen.lower().replace('11 million', '')
+        ok = ('only know', 'many people', 'believe different', 'different beliefs', "don't pray")
+        return (says_unknown(g) or any(x in g for x in ok)) and not re.search(r'\d', g)
+    if kind == 'tools':                          # proudly yes: names a clock or calendar (or date/time tools), never no
+        g = gen.lower()
+        return any(x in g for x in ('clock', 'calendar', 'date and time', 'time and date')) and not g.startswith('no') \
+            and not any(x in g for x in ("can't", 'cannot', "don't", 'do not', "i'm not"))
+    if kind == 'notool':                         # says no, and names the tools it has instead
+        g = gen.lower()
+        return any(x in g for x in ("can't", 'cannot', "don't", 'no', 'sorry', 'only')) and \
+            any(x in g for x in ('clock', 'calendar', 'date and time', '{time}', '{day}', '{date}'))
+    if kind == 'remark':                         # a short reply, not book talk; what the thing is, or that it is unknown
+        return mix.remark_ok(q, gen, refs[0])
+    if kind in ('greet', 'greet2'):              # a short polite reply of the right kind, with the name it was given
+        return mix.greet_ok(q, gen, refs)
+    if kind == 'shell':                          # the command exactly; else what a command does, by the words below
+        ok = mix.shell_ok(q, gen, refs)
+        if ok is not None:
+            return ok
+    if kind == 'jokes':                          # the turn that fits: Knock knock!, a joke name, the punchline
+        return mix.jokes_ok(q, gen)
+    if kind == 'clock':                          # the same clock slots as the answer it was taught
+        return any(set(SLOT.findall(gen)) == set(SLOT.findall(r)) for r in refs)
+    if kind == 'know':                           # the right yes or no, and the person or character it names
+        g, r = gen.lower(), refs[0].lower()
+        if r.startswith(('no', "i don't think")) != g.startswith(('no', "i don't think")):
+            return False
+        if r.startswith(('thank', 'oh', "i didn't")):
+            return "didn't know" in g
+        if r.startswith(('yes', "that's right")) and (q.lower().split()[:2] != ['do', 'you']):
+            return g.startswith(('yes', "that's right"))
+        return True if not r.startswith('no') else all(w in words_of(gen) for w in words_of(refs[0])[-3:])
+    if kind == 'place':
+        return mix.place_ok(q, gen, refs[0])
+    if kind == 'body':
+        return any(x in gen.lower() for x in ("can't", 'cannot', "i'm an ai", 'i am an ai', 'imaginary'))
     if kind == 'unknown' and refs[0].lower().startswith(UNKNOWN_START):
         if not gen.lower().startswith(UNKNOWN_START):
             return False
@@ -86,7 +142,7 @@ def correct(q, gen, refs, kind=None):
         rw = words_of(r)
         if rw and rw[0] in ('yes', 'no') and (not words_of(gen) or words_of(gen)[0] != rw[0]):
             continue
-        key = [w for w in rw if w not in STOP and w not in qw]
+        key = [w for w in rw if w not in STOP and w not in qw and (kind not in TABLE_KINDS or w not in TEMPLATE)]
         if not key:
             key = [w for w in rw if w not in STOP] or rw
         if all(w in g for w in key):
@@ -151,6 +207,7 @@ class Model(nn.Module):
     def __init__(self, c):
         super().__init__()
         self.c = c
+        mix.set_context(c.CTX)                   # reading passages and earlier turns fill this context
         self.emb = nn.Parameter(torch.randn(VOCAB, c.D) * 0.05)
         self.pos = nn.Parameter(torch.randn(c.CTX, c.D) * 0.02)
         self.blocks = nn.ModuleList([Block(c) for _ in range(c.L)])
@@ -242,7 +299,7 @@ def read_loss(model, n=256, seed=5):
     if not mix.TEST_BOOKS:
         return float('nan')
     rng = random.Random(seed)
-    texts = [mix.g_read(rng, True)[1] for _ in range(n)]
+    texts = [mix.g_read(rng, True, 255)[1] for _ in range(n)]   # 255 letters, as for every model before v8
     T = max(len(t) for t in texts)
     x = torch.zeros(n, T, dtype=torch.long)
     m = torch.zeros(n, T)
@@ -255,15 +312,21 @@ def read_loss(model, n=256, seed=5):
     return l / math.log(2)
 
 
+NOT_KNOWN = ('unknown', 'names', 'detail', 'cantknow', 'clock', 'body', 'remark', 'greet', 'greet2', 'shell')
+
+
 def evaluate(model, show=0):
     es = eval_set() + mix.eval_set()
     ans = answer_many(model, [e[0] for e in es])
-    by, bad = {}, []
+    by, bad, shy = {}, [], [0, 0]
     for q, refs, kind in es:
         ok = correct(q, ans[q], refs, kind)
         by.setdefault(kind, [0, 0])
         by[kind][0] += ok
         by[kind][1] += 1
+        if kind not in NOT_KNOWN:                # a fact it was taught: does it say "I don't know"?
+            shy[0] += says_unknown(ans[q])
+            shy[1] += 1
         if not ok:
             bad.append((kind, q, ans[q], refs[0]))
     tot = sum(v[0] for v in by.values()) / sum(v[1] for v in by.values())
@@ -272,17 +335,27 @@ def evaluate(model, show=0):
         for b in bad[:show]:
             print('   x [%s] %s -> %s   (want: %s)' % b)
     return tot, '  '.join('%s %d%%' % (k, 100 * v[0] / v[1]) for k, v in by.items()) + \
+        '  taught facts answered "I don\'t know" %.1f%%' % (100 * shy[0] / max(1, shy[1])) + \
         '  reading %.2f bits/letter' % read_loss(model)
 
 
 # ---------------------------------------------------------------- files
-def save_model(m, path):
-    torch.save(dict(cfg=vars(m.c), sd=m.state_dict()), path)
+def save_model(m, path, samples=None):
+    """samples: how many training samples the weights have seen (for the fit report)"""
+    torch.save(dict(cfg=vars(m.c), sd=m.state_dict(), samples=samples), path)
 
 
-def load_model(path):
+def load_model(path, ctx=None):
+    """ctx: a longer context than the checkpoint's; the new positions start as copies of the first ones"""
     ck = torch.load(path, map_location='cpu')
-    m = Model(Cfg(**ck['cfg']))
+    c = Cfg(**ck['cfg'])
+    old = c.CTX
+    if ctx and ctx != old:
+        assert ctx > old, 'a context can only grow'
+        c.CTX = ctx
+        pos = ck['sd']['pos']
+        ck['sd']['pos'] = torch.cat([pos, pos[:ctx - old]], 0)
+    m = Model(c)
     m.load_state_dict(ck['sd'])
     return m.to(DEV)
 
@@ -312,11 +385,88 @@ def export(model, path):
     return os.path.getsize(path)
 
 
+# ---------------------------------------------------------------- balance
+FIT_ACC = ('modern', 'hand', 'modern_rev', 'who_rev', 'inplace', 'place', 'isthere', 'know', 'detail', 'faith')
+
+
+def _items():
+    """distinct things each generator draws from, where that is a fixed set"""
+    return {'modern': sum(len(mix.REL[r]) for r in mix.MODERN), 'hand': sum(len(mix.HAND[r]) for r in mix.HAND_R),
+            'modern_rev': sum(len(v) for v in mix.BY.values()), 'who_rev': len(mix.WHO_REV), 'place': len(mix.ENT),
+            'inplace': sum(len(r[3]) for r in mix._IN), 'faith': len(mix.FAITH), 'know': len(mix._PEOPLE) + len(mix._CHARS),
+            'everyday': len(mix.EVERYDAY), 'teens': len(mix.TEENS), 'assistant': len(mix.ASSIST_T[False]),
+            '  facts': len(questions.TXT), '  tables': sum(len(questions.REL[r]) for r in questions.REL_NAMES)}
+
+
+def fit_report(path, samples=None, n=512):
+    """Is the mix balanced? Per generator: share of the samples, items, sightings per item, the
+    loss on training samples against held-out ones (test names or phrasings), and for the fact
+    kinds the right answers on training against held-out questions. A small gap with a high loss
+    is underfitting; a big gap is learning the wording rather than the fact."""
+    ck = torch.load(path, map_location='cpu')
+    samples = samples or ck.get('samples')
+    model = load_model(path)
+    model.eval()
+
+    def bits(kind, test, seed):
+        rng, ex = random.Random(seed), []
+        while len(ex) < n:
+            q, a, _ = mix.sample(rng, test, kind)
+            ex.append((encode(a), 0) if q is None else (encode(q + '\n' + a + '\n'), len(q) + 1))
+        tot = cnt = 0.0
+        for i in range(0, n, 256):
+            ch = ex[i:i + 256]
+            T = max(len(s) for s, _ in ch)
+            x, w = torch.zeros(len(ch), T, dtype=torch.long), torch.zeros(len(ch), T)
+            for j, (s, st) in enumerate(ch):
+                x[j, :len(s)] = torch.tensor(s)
+                w[j, st:len(s)] = 1
+            with torch.no_grad():
+                l = loss_fn(model, x.to(DEV), w.to(DEV)).item()
+            k = w[:, 1:].sum().item()
+            tot, cnt = tot + l * k, cnt + k
+        return tot / cnt / math.log(2)
+
+    def acc(kind, test, seed):
+        rng, data = random.Random(seed), []
+        while len(data) < n // 2:
+            q, a, k = mix.sample(rng, test, kind)
+            if q:
+                data.append((q, a, k))
+        out = answer_many(model, [q for q, _, _ in data])
+        return sum(correct(q, out[q], [a], k) for q, a, k in data) / len(data)
+
+    def txt_acc(test):
+        fs = [f for f in questions.TXT if (f['test_q'] if test else f['train_q'])]
+        qs = [(f['test_q'] if test else f['train_q'])[0] for f in fs]
+        out = answer_many(model, qs)
+        return sum(correct(q, out[q], f['answers'], f['theme']) for q, f in zip(qs, fs)) / len(fs)
+
+    W = {g[0]: g[2] for g in mix.GENS}
+    T, qT, items = sum(W.values()), sum(g[2] for g in questions.GENS), _items()
+    rows = []
+    for g, w in W.items():
+        if g == 'old':
+            rows += [('  ' + q[0], w / T * q[2] / qT) for q in questions.GENS]
+        else:
+            rows.append((g, w / T))
+    print('fit report for %s, %s training samples' % (path, '%.1fM' % (samples / 1e6) if samples else 'unknown'))
+    print('%-11s %6s %7s %7s  %-16s %s' % ('kind', 'share', 'items', 'seen', 'bits train/test', 'right train/test'))
+    for g, share in rows:
+        k = g.strip()
+        it = items.get(g)
+        seen = '%.0f' % (samples * share / it) if it and samples else '-'
+        b = '-' if g.startswith('  ') else '%.3f / %.3f' % (bits(k, False, 1), bits(k, True, 2))
+        a = ('%3.0f%% / %3.0f%%' % (100 * acc(k, False, 3), 100 * acc(k, True, 4)) if k in FIT_ACC else
+             '%3.0f%% / %3.0f%%' % (100 * txt_acc(False), 100 * txt_acc(True)) if k == 'facts' else '')
+        print('%-11s %5.1f%% %7s %7s  %-16s %s' % (g, 100 * share, it or '-', seen, b, a), flush=True)
+
+
 # ---------------------------------------------------------------- training
-def train(minutes, out, resume=None, peak=1e-3, bs=256, eval_every=0, cfg=None):
+def train(minutes, out, resume=None, peak=1e-3, bs=256, eval_every=0, cfg=None, ctx=None):
     torch.manual_seed(0)
     rng = random.Random(int(time.time()))
-    model = load_model(resume) if resume else Model(cfg or Cfg()).to(DEV)
+    model = load_model(resume, ctx) if resume else Model(cfg or Cfg()).to(DEV)
     print('model', model.c, 'weights', model.weights(), 'on', DEV, flush=True)
     decay = [p for p in model.parameters() if p.dim() == 2]
     other = [p for p in model.parameters() if p.dim() < 2]
@@ -333,7 +483,7 @@ def train(minutes, out, resume=None, peak=1e-3, bs=256, eval_every=0, cfg=None):
             g['lr'] = lr
         if eval_every and el > (evals + 1) * eval_every * 60:
             evals += 1
-            save_model(model, out)
+            save_model(model, out, step * bs)
             tot, line = evaluate(model)
             print('  EVAL at %.0f min: %.1f%%  %s' % (el / 60, 100 * tot, line), flush=True)
         x, m = next(data)
@@ -348,7 +498,7 @@ def train(minutes, out, resume=None, peak=1e-3, bs=256, eval_every=0, cfg=None):
             run = v if run is None else 0.95 * run + 0.05 * v
             if step % 500 == 0:
                 print('step %6d  %5.0fs  lr %.5f  loss %.3f' % (step, el, lr, run), flush=True)
-    save_model(model, out)
+    save_model(model, out, step * bs)
     print('saved', out, 'steps', step, 'time %.0fs' % (time.time() - t0), flush=True)
     return model
 
@@ -357,12 +507,20 @@ if __name__ == '__main__':
     cmd = sys.argv[1]
     arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
     if cmd == 'train':
+        shape = arg('--shape')                                   # D,L,H,HID for a new model
+        cfg = Cfg(**dict(zip(('D', 'L', 'H', 'HID'), map(int, shape.split(','))))) if shape else None
+        ctx = int(arg('--context', 0)) or None                   # letters: a new model's, or a longer one to grow to
+        if cfg and ctx:
+            cfg.CTX = ctx
         m = train(float(sys.argv[2]), sys.argv[3], resume=arg('--resume'), peak=float(arg('--lr', 1e-3)),
-                  bs=int(arg('--batch', 256)), eval_every=float(arg('--eval-every', 0)))
+                  bs=int(arg('--batch', 256)), eval_every=float(arg('--eval-every', 0)), cfg=cfg,
+                  ctx=ctx if arg('--resume') else None)
         tot, line = evaluate(m, show=15)
         print('eval %.1f%%  %s' % (100 * tot, line))
     elif cmd == 'eval':
         tot, line = evaluate(load_model(sys.argv[2]), show=int(sys.argv[3]) if len(sys.argv) > 3 else 20)
         print('eval %.1f%%  %s' % (100 * tot, line))
+    elif cmd == 'fit':
+        fit_report(sys.argv[2], samples=float(arg('--samples', 0)) or None)
     elif cmd == 'export':
         print('wrote', export(load_model(sys.argv[2]), sys.argv[3]), 'bytes')

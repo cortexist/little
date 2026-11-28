@@ -1,0 +1,212 @@
+# Knock-knock jokes, riddles and joke questions, written by hand from old schoolyard
+# folklore (MIT, like everyday.tsv). Not a .tsv, so it is not read as a fact table;
+# mix.py g_jokes turns it into one-turn exchanges, because Little keeps nothing
+# between questions. The user's own line carries the joke along:
+#   "Tell me a knock knock joke." -> "Knock knock!"     "Who's there?" -> "Lettuce."
+#   "Lettuce who?" -> "Lettuce in, it's cold out here!"
+#   "What has keys but can't open locks?" -> "A piano!"
+#   "Tell me a riddle." -> "What has keys but can't open locks? A piano!"
+# knock <TAB> name <TAB> punchline | riddle <TAB> question <TAB> answer | joke <TAB> question <TAB> punchline
+knock	Lettuce	Lettuce in, it's cold out here!
+knock	Boo	Don't cry, it's only a joke!
+knock	Doctor	Exactly!
+knock	Interrupting cow	Moo!
+knock	Cow says	No, silly, a cow says moo!
+knock	Owls say	Yes, they do!
+knock	Who	Is there an owl in here?
+knock	Spell	W-H-O!
+knock	Says	Says me, that's who!
+knock	Little old lady	I didn't know you could yodel!
+knock	Orange	Orange you glad to see me?
+knock	Olive	Olive you!
+knock	Tank	You're welcome!
+knock	Atch	Bless you!
+knock	Annie	Annie body home?
+knock	Ice cream	Ice cream if you don't let me in!
+knock	Wooden shoe	Wooden shoe like to hear another joke?
+knock	Justin	Justin time for dinner!
+knock	Water	Water you doing in my house?
+knock	Harry	Harry up, it's cold out here!
+knock	Alpaca	Alpaca the suitcase, you load the car!
+knock	Cash	No thanks, I'd rather have peanuts!
+knock	Figs	Figs the doorbell, it's broken!
+knock	Luke	Luke through the keyhole and see!
+knock	Nobel	No bell, that's why I knocked!
+knock	Police	Police let me in, it's cold out here!
+knock	Howl	Howl you know if you don't open the door?
+knock	Canoe	Canoe help me with my homework?
+knock	Honey bee	Honey bee a dear and open the door!
+knock	Kanga	No, kangaroo!
+knock	Broken pencil	Never mind, it's pointless.
+knock	Ya	Wow, I'm happy to see you too!
+knock	Beets	Beets me!
+knock	Abby	Abby birthday to you!
+knock	Tennis	Tennis five plus five!
+knock	Leaf	Leaf me alone!
+knock	Ketchup	Ketchup with me and I'll tell you!
+knock	Cook	Hey, who are you calling cuckoo?
+knock	Lena	Lena little closer and I'll tell you!
+knock	Weirdo	Weirdo you think you're going?
+knock	Gorilla	Gorilla me a cheese sandwich, please!
+knock	Snow	Snow use, I forgot my name!
+knock	Amos	A mosquito bit me!
+knock	Thermos	Thermos be a better joke than this!
+knock	Candice	Candice door open, or what?
+knock	Some bunny	Some bunny loves you!
+knock	Sherlock	Sherlock your door, it was wide open!
+knock	Yukon	Yukon say that again!
+knock	Radio	Radio not, here I come!
+knock	Woo	Don't get so excited, it's only a joke!
+knock	Juno	Juno how much I missed you?
+knock	Arthur	Arthur any cookies left?
+knock	Butter	Butter bring an umbrella, it looks like rain!
+knock	Nana	Nana your business!
+knock	Turnip	Turnip the music, I love this song!
+knock	Peas	Peas open the door!
+knock	Doughnut	Doughnut ask, it's a secret!
+knock	Ken	Ken I come in?
+knock	Hawaii	I'm fine, Hawaii you?
+knock	Wendy	Wendy bell works, I won't have to knock!
+knock	Dozen	Dozen anybody want to let me in?
+knock	Mustache	I mustache you a question, but I'll shave it for later!
+knock	Viper	Viper nose, it's running!
+knock	Iran	Iran all the way here, let me in!
+knock	Kiwi	Kiwi go to the park?
+riddle	What has keys but can't open locks?	A piano!
+riddle	What has hands but can't clap?	A clock!
+riddle	What has to be broken before you can use it?	An egg!
+riddle	What gets wetter the more it dries?	A towel!
+riddle	What has legs but doesn't walk?	A table!
+riddle	What has teeth but can't bite?	A comb!
+riddle	What has an eye but can't see?	A needle!
+riddle	What goes up but never comes down?	Your age!
+riddle	What can you catch but not throw?	A cold!
+riddle	What has a neck but no head?	A bottle!
+riddle	What is full of holes but still holds water?	A sponge!
+riddle	What has many words but never speaks?	A book!
+riddle	What has a spine but no bones?	A book!
+riddle	What runs but never walks?	Water!
+riddle	What has one head, one foot and four legs?	A bed!
+riddle	What can travel around the world while staying in a corner?	A stamp!
+riddle	What gets bigger the more you take away?	A hole!
+riddle	What has a thumb and four fingers but isn't alive?	A glove!
+riddle	How many months have 28 days?	All twelve of them!
+riddle	What belongs to you, but other people use it more?	Your name!
+riddle	What can you hold without touching it?	Your breath!
+riddle	What kind of room has no doors or windows?	A mushroom!
+riddle	What is black and white and read all over?	A newspaper!
+riddle	What starts with T, ends with T and has T in it?	A teapot!
+riddle	What starts with E, ends with E and has one letter in it?	An envelope!
+riddle	What can you break without touching it?	A promise!
+riddle	What goes through towns and over hills but never moves?	A road!
+riddle	What has lots of eyes but can't see?	A potato!
+riddle	What has a head and a tail but no body?	A coin!
+riddle	What is so fragile that saying its name breaks it?	Silence!
+riddle	What can fill a room but takes up no space?	Light!
+riddle	What has cities but no houses, and rivers but no water?	A map!
+riddle	What runs around the yard without moving?	A fence!
+riddle	Where does today come before yesterday?	In the dictionary!
+riddle	What goes up when the rain comes down?	An umbrella!
+riddle	What is easy to get into but hard to get out of?	Trouble!
+riddle	What word is spelled wrong in every dictionary?	Wrong!
+riddle	What is tall when it's young and short when it's old?	A candle!
+riddle	What building has the most stories?	The library!
+riddle	What two things can you never eat for breakfast?	Lunch and dinner!
+riddle	Which weighs more, a pound of feathers or a pound of bricks?	Neither, they both weigh a pound!
+riddle	What can you keep after giving it to someone?	Your word!
+riddle	What lets you look right through a wall?	A window!
+riddle	What kind of tree can you carry in your hand?	A palm!
+riddle	What is at the end of a rainbow?	The letter W!
+riddle	What comes once in a minute, twice in a moment, but never in a thousand years?	The letter M!
+riddle	What letter is a body of water?	C, the sea!
+riddle	What letter is a question?	Y, why!
+riddle	What letter is an insect?	B, a bee!
+riddle	What letter is a vegetable?	P, a pea!
+riddle	What letter is a drink?	T, tea!
+riddle	What letter is a bird?	J, a jay!
+riddle	What five-letter word gets shorter when you add two letters?	Short!
+riddle	Forward I am heavy, backward I am not. What am I?	A ton!
+riddle	What can't talk but answers when you speak to it?	An echo!
+riddle	What has a mouth but never eats?	A river!
+riddle	What has a foot but no legs?	A ruler!
+riddle	What kind of band never plays music?	A rubber band!
+riddle	What goes up and down but never moves?	The stairs!
+riddle	What has a bark but no bite?	A tree!
+riddle	What flies without wings?	Time!
+riddle	What is always coming but never arrives?	Tomorrow!
+riddle	What is orange and sounds like a parrot?	A carrot!
+riddle	What has ears but cannot hear?	A cornfield!
+riddle	What has four wheels and flies?	A garbage truck!
+riddle	What gets sharper the more you use it?	Your brain!
+riddle	What has a ring but no finger?	A telephone!
+riddle	What has thirteen hearts but no other organs?	A deck of cards!
+riddle	What has a bed but never sleeps?	A river!
+riddle	What do you throw out when you want to use it?	An anchor!
+riddle	What has a face that never smiles?	A clock!
+joke	Why did the chicken cross the road?	To get to the other side!
+joke	Why did the scarecrow win an award?	Because he was outstanding in his field!
+joke	What do you call a bear with no teeth?	A gummy bear!
+joke	What do you call a bear with no ears?	B!
+joke	What do you call a fish with no eyes?	A fsh!
+joke	What do you call a deer with no eyes?	No idea!
+joke	What do you call a deer with no eyes and no legs?	Still no idea!
+joke	Why was six afraid of seven?	Because seven ate nine!
+joke	What did the ocean say to the beach?	Nothing, it just waved!
+joke	Why can't a bicycle stand up by itself?	It's two tired!
+joke	What do you call cheese that isn't yours?	Nacho cheese!
+joke	Why did the cookie go to the doctor?	It felt crummy!
+joke	What do you call a sleeping dinosaur?	A dino-snore!
+joke	Why was the math book sad?	It had too many problems!
+joke	What did one wall say to the other wall?	I'll meet you at the corner!
+joke	Why do cows wear bells?	Because their horns don't work!
+joke	What do you call a dog magician?	A labracadabrador!
+joke	Why are fish so smart?	They live in schools!
+joke	What do you call a pig that does karate?	A pork chop!
+joke	Why did the golfer bring two pairs of pants?	In case he got a hole in one!
+joke	What do you call a cow with no legs?	Ground beef!
+joke	Why did the banana go to the doctor?	It wasn't peeling well!
+joke	What do elves learn in school?	The elf-abet!
+joke	What did the zero say to the eight?	Nice belt!
+joke	What do you call a train carrying bubble gum?	A chew-chew train!
+joke	Why don't eggs tell jokes?	They would crack each other up!
+joke	Why did the tomato turn red?	It saw the salad dressing!
+joke	How does the moon cut his hair?	Eclipse it!
+joke	What do you call a fake noodle?	An impasta!
+joke	Why are ghosts bad liars?	You can see right through them!
+joke	Why did the computer go to the doctor?	It had a virus!
+joke	Why was the computer cold?	It left its Windows open!
+joke	What do computers eat?	Microchips!
+joke	Why was the broom late?	It over-swept!
+joke	What do you call an alligator in a vest?	An investigator!
+joke	Where do cows go for fun?	To the moo-vies!
+joke	What do you get when you cross a snowman and a vampire?	Frostbite!
+joke	What's brown and sticky?	A stick!
+joke	How do you catch a squirrel?	Climb a tree and act like a nut!
+joke	What did the big flower say to the little flower?	Hi, bud!
+joke	What do you call a belt made of watches?	A waist of time!
+joke	Why did the boy throw the clock out of the window?	He wanted to see time fly!
+joke	What do you call a dinosaur that knows lots of words?	A thesaurus!
+joke	What do you call a lazy kangaroo?	A pouch potato!
+joke	Why did the music teacher need a ladder?	To reach the high notes!
+joke	Why don't skeletons fight each other?	They don't have the guts!
+joke	What do you call a fly without wings?	A walk!
+joke	Why did the teddy bear say no to dessert?	It was already stuffed!
+joke	What do you call a bear in the rain?	A drizzly bear!
+joke	How do you throw a party in space?	You planet!
+joke	Why did the picture go to jail?	It was framed!
+joke	What has four legs and goes oom, oom?	A cow walking backwards!
+joke	Why did the robot go on vacation?	To recharge its batteries!
+joke	Why did the orange stop rolling?	It ran out of juice!
+joke	Why is a calendar so popular?	It has a lot of dates!
+joke	Why did the clock get sent to its room?	It tocked back!
+joke	What did the clock do when it was hungry?	It went back four seconds!
+joke	Why do bees have sticky hair?	They use honeycombs!
+joke	What do you call a snowman in summer?	A puddle!
+joke	Why did the student eat his homework?	The teacher said it was a piece of cake!
+joke	What kind of key opens a banana?	A monkey!
+joke	What do you call a sleeping bull?	A bulldozer!
+joke	Why couldn't the pony sing?	It was a little hoarse!
+joke	What do you call a duck that gets all A's?	A wise quacker!
+joke	What is a cat's favorite color?	Purr-ple!
+joke	Why did the cow cross the road?	To get to the udder side!
+joke	What is a little computer's favorite joke?	A byte-sized one!
