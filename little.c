@@ -30,12 +30,15 @@
 #include <sys/time.h>
 
 #include "little.h"
+#include "letters.h"
 
 int little_width, little_layers, little_heads, little_hidden, little_ctx, little_bits;
 long little_weights;
 int creativity = 5;
 int little_batch = LITTLE_BATCH;
 int little_mmx;
+int little_vocab;
+static void letters(void);
 
 /* MMX is used on 32-bit x86 when the CPU has it; the same program runs on
    a 486 or a Pentium without MMX, using plain C. */
@@ -129,7 +132,8 @@ static int vlen;
 /* ---- the weight file ------------------------------------------------
 
    "LTL1", then eight little-endian 16-bit numbers: width, layers, heads,
-   hidden, context, vocabulary, bits per layer weight (4 or 8), 0.
+   hidden, context, vocabulary, bits per layer weight (4 or 8), 0; then
+   when the training finished, in seconds since 1970 (32 bits; 0: not known).
    Then, each block padded to 8 bytes:
      letters table (vocabulary x width), positions table (context x width),
      for every layer: gains, q, k, v, o (width x width), gains,
@@ -144,6 +148,7 @@ static int vlen;
 static const unsigned char *file;
 static long file_size, file_at, header;
 static int wbits, file_mapped;
+static unsigned long born;              /* when the training finished; 0: not known */
 volatile unsigned char little_touched;    /* reading the file in early */
 
 static long pad8(long n)
@@ -283,8 +288,10 @@ const char *little_load(const char *path, void (*progress)(int percent))
         return "this is not a Little weight file";
     header = 24;
     wbits = u16(6);
+    born = (unsigned long)u16(8) | (unsigned long)u16(9) << 16;
     D = u16(0); L = u16(1); H = u16(2); HID = u16(3); CTX = u16(4);
-    if (u16(5) != LITTLE_VOCAB || (wbits != 4 && wbits != 8) || D < 16 || D > 4096 ||
+    little_vocab = u16(5);
+    if ((little_vocab != 97 && little_vocab != LITTLE_VOCAB) || (wbits != 4 && wbits != 8) || D < 16 || D > 4096 ||
         D % (wbits == 4 ? 16 : 8) || L < 1 || L > 64 || H < 1 || D % H || (D / H) % 8 ||
         HID < 16 || HID > 8192 || HID % (wbits == 4 ? 16 : 8) || CTX < 16 || CTX % 8 ||
         CTX > LITTLE_MAXCTX)
@@ -300,7 +307,7 @@ const char *little_load(const char *path, void (*progress)(int percent))
 
     file_at = header;
     err = "the weight file is too short";
-    if (!take_table(&emb, LITTLE_VOCAB, D, 8) || !take_table(&pos, CTX, D, 8))
+    if (!take_table(&emb, little_vocab, D, 8) || !take_table(&pos, CTX, D, 8))
         return err;
     for (l = 0; l < L; l++)
         if (!(g1[l] = take_gains()) || !take_table(&wq[l], D, D, wbits) ||
@@ -341,7 +348,7 @@ const char *little_load(const char *path, void (*progress)(int percent))
 
     little_width = D; little_layers = L; little_heads = H; little_hidden = HID; little_ctx = CTX;
     little_bits = wbits;
-    little_weights = (long)(LITTLE_VOCAB + CTX) * D + L * (4L * D * D + 2L * D * HID) + (2L * L + 1) * D;
+    little_weights = (long)(little_vocab + CTX) * D + L * (4L * D * D + 2L * D * HID) + (2L * L + 1) * D;
 
     /* Read the whole file once now, so the first answer is not slow. */
     step = file_size / 50 + 1;
@@ -351,6 +358,7 @@ const char *little_load(const char *path, void (*progress)(int percent))
             progress((int)(i * 100 / file_size));
     }
     columns();
+    letters();
     if (progress)
         progress(100);
     return NULL;
@@ -1603,18 +1611,18 @@ int little_next(void)
     int i, best = 0;
     float t, sum = 0.0f, r;
 
-    for (i = 1; i < LITTLE_VOCAB; i++)
+    for (i = 1; i < little_vocab; i++)
         if (score[i] > score[best]) best = i;
     if (creativity <= 0)
         return best;
     t = creativity / 5.0f;
-    for (i = 0; i < LITTLE_VOCAB; i++) {
+    for (i = 0; i < little_vocab; i++) {
         bs[i] = safe_exp((score[i] - score[best]) / t);
         if (bs[i] < 0.15f) bs[i] = 0.0f;      /* never pick unlikely letters */
         sum += bs[i];
     }
     r = sum * (float)(rand() % 10000) / 10000.0f;
-    for (i = 0; i < LITTLE_VOCAB; i++) {
+    for (i = 0; i < little_vocab; i++) {
         r -= bs[i];
         if (r < 0.0f && bs[i] > 0.0f) return i;
     }
@@ -1627,22 +1635,147 @@ int little_max_question(void)
     return n > LITTLE_MAXQ ? LITTLE_MAXQ : n;
 }
 
+/* ---- letters ------------------------------------------------------- */
+
+#define SIGNS 10                        /* signs for other alphabets, 0x90.. */
+#define EXTRAS ((int)sizeof(extra_letters) - 1)
+
+static int tok_of[256], letter_of[LITTLE_VOCAB];
+
+/* the tokens of this network's letters: 97 (ASCII) or 148 (and the accented ones and the signs) */
+static void letters(void)
+{
+    int c, i;
+
+    memset(tok_of, 0, sizeof(tok_of));
+    for (c = 32; c < 127; c++)
+        tok_of[c] = c - 30;
+    tok_of['\n'] = LITTLE_END;
+    for (i = 0; i < EXTRAS; i++)
+        tok_of[(unsigned char)extra_letters[i]] =
+            little_vocab > 97 ? 97 + i : tok_of[(unsigned char)extra_ascii[i]];
+    for (i = 0; i < SIGNS; i++)
+        tok_of[0x90 + i] = little_vocab > 97 ? 97 + EXTRAS + i : tok_of['?'];
+    memset(letter_of, 0, sizeof(letter_of));
+    for (c = 255; c > 0; c--)           /* the ASCII letter wins for a v9 network */
+        if (tok_of[c] && (c < 127 || tok_of[c] >= 97))
+            letter_of[tok_of[c]] = c;
+}
+
+int little_token(int c)
+{
+    return tok_of[c & 255] ? tok_of[c & 255] : tok_of['?'];
+}
+
+int little_letter(int tok)
+{
+    return tok > 0 && tok < little_vocab ? letter_of[tok] : '?';
+}
+
+long little_decode(const char *s, int n, int *i)
+{
+    const unsigned char *u = (const unsigned char *)s + *i;
+    int k, more = u[0] >= 0xF0 && u[0] <= 0xF4 ? 3 : u[0] >= 0xE0 && u[0] < 0xF0 ? 2 :
+                  u[0] >= 0xC2 && u[0] < 0xE0 ? 1 : 0;
+    long cp = u[0] & (0x3F >> more);
+
+    if (more == 0 || *i + more >= n) {  /* ASCII, Latin-1, or cut short */
+        (*i)++;
+        return u[0];
+    }
+    for (k = 1; k <= more; k++) {
+        if ((u[k] & 0xC0) != 0x80) {
+            (*i)++;                     /* not UTF-8: a Latin-1 letter */
+            return u[0];
+        }
+        cp = cp << 6 | (u[k] & 0x3F);
+    }
+    if ((more == 2 && cp < 0x800) || (more == 3 && (cp < 0x10000 || cp > 0x10FFFF))) {
+        (*i)++;
+        return u[0];
+    }
+    *i += more + 1;
+    return cp;
+}
+
+int little_encode(long cp, char *out)
+{
+    unsigned char *o = (unsigned char *)out;
+
+    if (cp < 0x80) { o[0] = (unsigned char)cp; return 1; }
+    if (cp < 0x800) { o[0] = 0xC0 | cp >> 6; o[1] = 0x80 | (cp & 0x3F); return 2; }
+    if (cp < 0x10000) {
+        o[0] = 0xE0 | cp >> 12; o[1] = 0x80 | (cp >> 6 & 0x3F); o[2] = 0x80 | (cp & 0x3F);
+        return 3;
+    }
+    o[0] = 0xF0 | cp >> 18; o[1] = 0x80 | (cp >> 12 & 0x3F);
+    o[2] = 0x80 | (cp >> 6 & 0x3F); o[3] = 0x80 | (cp & 0x3F);
+    return 4;
+}
+
+int little_utf8(const char *in, int n, char *out)
+{
+    int i, k = 0, c;
+
+    for (i = 0; i < n; i++) {
+        c = (unsigned char)in[i];
+        k += little_encode(c >= 0x80 && c < 0xA0 ? '?' : c, out + k);  /* a sign is never written back */
+    }
+    return k;
+}
+
+/* one code point as an inside letter, or 0 to leave it out */
+static int inside(long cp)
+{
+    int i;
+
+    if (cp == 9) return ' ';
+    if (cp >= 32 && cp < 127) return (int)cp;
+    if (cp >= 0xA0 && cp < 0xA0 + (long)sizeof(latin1) - 1) return (unsigned char)latin1[cp - 0xA0];
+    if (cp >= 0x1E00 && cp < 0x1E00 + (long)sizeof(latin2) - 1) return (unsigned char)latin2[cp - 0x1E00];
+    if (cp >= 0xFF01 && cp <= 0xFF5E) return (int)(cp - 0xFEE0);     /* wide ASCII */
+    for (i = 0; i < (int)(sizeof(punct) / sizeof(punct[0])); i++)
+        if (punct[i].cp == cp) return (unsigned char)punct[i].to;
+    for (i = 0; i < (int)(sizeof(scripts) / sizeof(scripts[0])); i++)
+        if (cp >= scripts[i].lo && cp <= scripts[i].hi) return 0x90 + scripts[i].sign;
+    return 0;
+}
+
+int little_byte(long cp, int cp437)
+{
+    int c = inside(cp), i;
+
+    if (c >= 32 && c < 127)
+        return c;
+    for (i = 0; c && i < EXTRAS; i++)
+        if ((unsigned char)extra_letters[i] == c)
+            return (unsigned char)(cp437 ? extra_cp437[i] : extra_ascii[i]);
+    return '?';
+}
+
 int little_clean(const char *line, char *q, int max)
 {
-    int i, n = 0, lower = 0, upper = 0;
-    for (i = 0; line[i] && n < max; i++)
-        if (line[i] >= 32 && line[i] <= 126)
-            q[n++] = line[i];
+    int i = 0, n = 0, c, len = (int)strlen(line), lower = 0, upper = 0;
+
+    while (i < len && n < max) {
+        c = inside(little_decode(line, len, &i));
+        if (c && !(c >= 0x90 && c < 0xA0 && n > 0 && (unsigned char)q[n - 1] == c))
+            q[n++] = (char)c;           /* a run of one alphabet is one sign */
+    }
     while (n > 0 && q[n - 1] == ' ')
         n--;
     q[n] = 0;
     for (i = 0; i < n; i++) {
-        if (q[i] >= 'a' && q[i] <= 'z') lower++;
-        if (q[i] >= 'A' && q[i] <= 'Z') upper++;
+        c = (unsigned char)q[i];
+        if ((c >= 'a' && c <= 'z') || (c >= 0xDF && c != 0xF7)) lower++;
+        if ((c >= 'A' && c <= 'Z') || (c >= 0xC0 && c < 0xDF && c != 0xD7)) upper++;
     }
-    if (upper > 0 && lower == 0)
-        for (i = 0; i < n; i++)
-            if (q[i] >= 'A' && q[i] <= 'Z') q[i] += 'a' - 'A';
+    if (upper > 0 && lower == 0)        /* the upper case accented ones all have a lower case one */
+        for (i = 0; i < n; i++) {
+            c = (unsigned char)q[i];
+            if ((c >= 'A' && c <= 'Z') || (c >= 0xC0 && c < 0xDF && c != 0xD7))
+                q[i] = (char)(c + 32);
+        }
     return n;
 }
 
@@ -1664,16 +1797,150 @@ static const char *const month_names[12] = {
     "August", "September", "October", "November", "December"
 };
 
+static int count(char *out, long n, const char *unit)
+{
+    return sprintf(out, "%ld %s%s", n, unit, n == 1 ? "" : "s");
+}
+
+/* s seconds as Little's age: "29 seconds", "5 minutes", "20 hours and 40
+   minutes", "5 days", "1 year and 3 days" */
+static int age(long s, char *out)
+{
+    long day = 86400L, year = 365 * day, big, small;
+    int n;
+
+    if (s < 60)
+        return count(out, s, "second");
+    if (s < 3600)
+        return count(out, s / 60, "minute");
+    if (s >= day && s < year)
+        return count(out, s / day, "day");
+    big = s < day ? s / 3600 : s / year;
+    small = s < day ? s / 60 % 60 : s % year / day;
+    n = count(out, big, s < day ? "hour" : "year");
+    if (small > 0) {
+        n += sprintf(out + n, " and ");
+        n += count(out + n, small, s < day ? "minute" : "day");
+    }
+    return n;
+}
+
+/* ---- the person's name ------------------------------------------------
+
+   "Hi! I'm Bob." keeps Bob for {name} and {yourname}. Only a very common
+   first name counts, to be sure it is one: right after "my name is", "I'm",
+   "I am", "call me" or "this is", at the start of the line or after a
+   greeting, and followed by nothing but a surname or punctuation. "I'm
+   sick", "I'm Bob and ..." and a name not in the list leave it as it was;
+   a new chat forgets it. */
+
+static const char common_names[] =
+    " aaron abby abigail adam ahmed alan albert alex alexander alexis alice amanda amber amy andrea andrew andy angela"
+    " anna annie anthony arthur ashley austin ava barbara becky ben benjamin beth betty beverly bill billy bob bobby"
+    " brandon brenda brian brittany bruce bryan caleb carl carlos carol caroline catherine cathy charles charlie"
+    " charlotte cheryl chloe chris christina christine christopher cindy claire dan daniel danielle danny dave david"
+    " dean debbie deborah denise dennis diana diane don donald donna doris dorothy doug douglas dylan ed eddie edward"
+    " eli elizabeth ella ellen emily emma eric erica erin ethan evan evelyn frances frank fred gabe gabriel gary"
+    " george gerald gloria grace greg gregory hannah harold harry heather helen henry holly ian isaac isabella jack"
+    " jackie jacob jake james jamie jane janet janice jason jean jeff jeffrey jen jennifer jenny jeremy jerry jesse"
+    " jessica jessie jim jimmy joan joe joey john johnny jon jonathan jordan jose joseph josh joshua joyce juan judith"
+    " judy julia julie justin karen kate katherine kathleen kathy katie kayla keith kelly ken kenneth kevin kim"
+    " kimberly kyle larry laura lauren leah leo liam lily linda lisa liz logan lori louis lucas lucy luis luke madison"
+    " maria marie marilyn mark martha mary mason matt matthew max meg megan melissa mia michael michelle miguel mike"
+    " molly nancy natalie nate nathan nicholas nick nicole noah nora oliver olivia owen pam pamela pat patricia"
+    " patrick paul peggy pete peter phil philip rachel ralph randy ray raymond rebecca richard rick rob robert roger"
+    " ron ronald rosa rose roy russell ruth ryan sam samantha sammy samuel sandra sara sarah scott sean sharon shirley"
+    " sophia sophie steph stephanie stephen steve steven sue susan tammy ted teresa terry theresa thomas tim timothy"
+    " tina tom tommy tony tracy tyler vanessa vicky victoria vince vincent virginia walt walter wayne wendy will"
+    " william zach zachary zoe ";
+static char your_name[16];
+static int name_told;                   /* how often {yourname} was said */
+
+static int letter(int c)
+{
+    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
+}
+
+/* the length of w (lower case) at the start of s, ending at a non-letter; 0 if not there */
+static int starts(const char *s, const char *w)
+{
+    int i;
+
+    for (i = 0; w[i]; i++)
+        if ((s[i] >= 'A' && s[i] <= 'Z' ? s[i] + 32 : s[i]) != w[i])
+            return 0;
+    return letter((unsigned char)s[i]) ? 0 : i;
+}
+
+void little_hear(const char *q)
+{
+    static const char *const lead[] = {"hi", "hello", "hey", "hiya", "howdy", "greetings", "good morning",
+        "good afternoon", "good evening", "good day", "oh", "well", "ok", "okay", "yes", "no", "actually",
+        "and", "little", "there", NULL};
+    static const char *const say[] = {"my name is", "my name's", "the name's", "you can call me", "call me",
+        "i'm", "i am", "im", "this is", NULL};
+    char w[16], look[20];
+    int i, n = 0, k, more = 1;
+
+    while (more) {                      /* greetings and the like before it */
+        while (*q == ' ' || *q == ',' || *q == '!' || *q == '.')
+            q++;
+        for (i = 0, more = 0; lead[i] && !more; i++)
+            if ((n = starts(q, lead[i])) > 0)
+                q += n, more = 1;
+    }
+    for (i = 0; say[i]; i++)
+        if ((n = starts(q, say[i])) > 0)
+            break;
+    if (say[i] == NULL || q[n] != ' ')
+        return;
+    for (q += n; *q == ' '; q++)
+        ;
+    for (k = 0; k < 15 && letter((unsigned char)q[k]); k++)
+        w[k] = (char)(q[k] >= 'A' && q[k] <= 'Z' ? q[k] + 32 : q[k]);
+    if (k < 2 || k == 15)
+        return;
+    w[k] = 0;
+    q += k;
+    if (q[0] == ' ' && q[1] >= 'A' && q[1] <= 'Z')         /* a surname: "I'm Bob Smith." */
+        for (q++; letter((unsigned char)*q) || *q == '\'' || *q == '-'; q++)
+            ;
+    while (*q == ' ')
+        q++;
+    if (*q && strchr(".!,;:", *q) == NULL)
+        return;
+    sprintf(look, " %s ", w);
+    if (strstr(common_names, look) == NULL)
+        return;
+    strcpy(your_name, w);
+    your_name[0] -= 'a' - 'A';
+}
+
 /* The value of a slot from the clock now, into out; returns its length, or
    -1 if name is not a slot. */
 int little_slot(const char *name, char *out)
 {
-    time_t t = time(NULL);
-    struct tm *tm = localtime(&t);
+    static const char *const told[3] = {"Your name is %s.", "You're %s!", "You told me your name is %s."};
+    time_t t = time(NULL), b = (time_t)born;
+    struct tm *tm;
     int h;
 
-    if (tm == NULL)
+    if (strcmp(name, "name") == 0)
+        return sprintf(out, "%s", your_name[0] ? your_name : "friend");
+    if (strcmp(name, "yourname") == 0 && your_name[0])
+        return sprintf(out, told[name_told++ % 3], your_name);
+    if (strcmp(name, "yourname") == 0)
+        return sprintf(out, "%s", name_told++ % 2 ? "You haven't told me your name yet." :
+                                  "I don't know your name yet. What is it?");
+    if ((tm = localtime(&t)) == NULL)
         return -1;
+    if (strcmp(name, "age") == 0 && born)  /* a clock set before it: 0 seconds */
+        return age(t > b ? (long)(t - b) : 0L, out);
+    if (strcmp(name, "birthday") == 0 && born) {
+        if ((tm = localtime(&b)) == NULL)
+            return -1;
+        return sprintf(out, "%s %d, %d", month_names[tm->tm_mon], tm->tm_mday, tm->tm_year + 1900);
+    }
     h = tm->tm_hour % 12 == 0 ? 12 : tm->tm_hour % 12;
     if (strcmp(name, "time") == 0)
         return sprintf(out, "%d:%02d %s", h, tm->tm_min, tm->tm_hour < 12 ? "AM" : "PM");
@@ -1806,6 +2073,7 @@ int little_memory(void)
 void little_forget(void)
 {
     conv_n = conv_read = turns = 0;
+    your_name[0] = 0;
 }
 
 static void drop_oldest(void)
@@ -1899,6 +2167,23 @@ static double seconds(void)
     return tv.tv_sec + tv.tv_usec / 1e6;
 }
 
+static int utf8_out = 1;                /* else Latin-1 bytes, for a terminal set up for those */
+
+/* inside letters to stdout */
+static void put_letters(const char *s, int n)
+{
+    char buf[2 * LITTLE_SHOWMAX];
+    int i, k;
+
+    for (i = 0; i < n; i += k) {
+        k = n - i > LITTLE_SHOWMAX ? LITTLE_SHOWMAX : n - i;
+        if (utf8_out)
+            fwrite(buf, 1, little_utf8(s + i, k, buf), stdout);
+        else
+            fwrite(s + i, 1, k, stdout);
+    }
+}
+
 /* Answers q into out (LITTLE_MAXCTX + 1 bytes), with the clock slots filled
    in; returns the number of letters the network wrote. */
 static int answer(const char *q, char *out, int echo)
@@ -1909,10 +2194,11 @@ static int answer(const char *q, char *out, int echo)
     LittleShow show;
 
     little_show_start(&show);
+    little_hear(q);
     little_begin(len);
     for (p = 0; p <= len; p += k) {     /* the question and its end mark, after the turns before */
         for (k = 0; k < little_batch && p + k <= len; k++)
-            toks[k] = p + k < len ? LITTLE_TOKEN((unsigned char)q[p + k]) : LITTLE_END;
+            toks[k] = p + k < len ? little_token((unsigned char)q[p + k]) : LITTLE_END;
         little_feed(toks, k);
     }
     while (little_room()) {
@@ -1920,12 +2206,12 @@ static int answer(const char *q, char *out, int echo)
         if (tok <= LITTLE_END)
             break;
         n++;
-        w = little_show(&show, LITTLE_LETTER(tok), buf);
+        w = little_show(&show, little_letter(tok), buf);
         if (w > LITTLE_MAXCTX - shown)
             w = LITTLE_MAXCTX - shown;
         memcpy(out + shown, buf, w);
         if (echo && w > 0) {
-            fwrite(buf, 1, w, stdout);
+            put_letters(buf, w);
             fflush(stdout);
         }
         shown += w;
@@ -1937,7 +2223,7 @@ static int answer(const char *q, char *out, int echo)
         w = LITTLE_MAXCTX - shown;
     memcpy(out + shown, buf, w);
     if (echo && w > 0)
-        fwrite(buf, 1, w, stdout);
+        put_letters(buf, w);
     out[shown + w] = 0;
     return n;
 }
@@ -1982,7 +2268,8 @@ static int plain_main(int batch)
             break;
         if (batch) {
             answer(q, out, 0);
-            printf("%s\n", out);
+            put_letters(out, (int)strlen(out));
+            putchar('\n');
             continue;
         }
         printf("  ");
@@ -1991,6 +2278,19 @@ static int plain_main(int batch)
         printf("\n   [%d letters in %.1f seconds]\n", n, seconds() - t);
     }
     return 0;
+}
+
+/* 1 if the locale names a character set that is not UTF-8 ("en_US", "de_DE.ISO-8859-1");
+   no locale, C or POSIX is taken as UTF-8, what terminals use now */
+static int latin1_locale(void)
+{
+    const char *l = getenv("LC_ALL");
+
+    if (!l || !*l) l = getenv("LC_CTYPE");
+    if (!l || !*l) l = getenv("LANG");
+    if (!l || !*l || strcmp(l, "C") == 0 || strcmp(l, "POSIX") == 0)
+        return 0;
+    return !(strstr(l, "UTF-8") || strstr(l, "utf-8") || strstr(l, "UTF8") || strstr(l, "utf8"));
 }
 
 /* little.bin in the current directory, else next to this program */
@@ -2024,6 +2324,7 @@ int main(int argc, char **argv)
     int i, plain = 0, batch = 0;
 
     little_mmx = cpu_has_mmx() && !(m && strcmp(m, "0") == 0);
+    utf8_out = latin1_locale() == 0;
 
     if (b && *b >= '1' && *b <= '0' + LITTLE_BATCH && b[1] == 0)
         little_batch = *b - '0';          /* for speed tests */

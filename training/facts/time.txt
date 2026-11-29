@@ -20,8 +20,8 @@ what is the first month of the year | which month starts the year | which month 
 what is the last month of the year | which month ends the year | which month comes last | what month does the year end with | which is the last month => December. | It is December.
 what is the shortest month | which month has the fewest days | what month is the shortest | which month is shortest | what month has only 28 days => February. | It is February.
 what is the first day of the week | which day starts the week | what day does the week begin with | which day comes first in the week | which is the first day of the week => Monday. | It is Monday.
-in which month is christmas | what month is christmas in | when is christmas | what month do we have christmas | which month has christmas => December. | It is in December.
-on what date is christmas day | when is christmas day | what is the date of christmas | what day is christmas | christmas is on what date => On the 25th of December. | December 25th.
+in which month is christmas | what month is christmas in | what month do we have christmas | which month has christmas => December. | It is in December.
+when is christmas | on what date is christmas day | when is christmas day | what is the date of christmas | what day is christmas | christmas is on what date => On the 25th of December. | December 25th.
 when is new year's day | on what date does the year start | what is the date of new year's day | what day is new year | new year's day is on what date => On the 1st of January. | January 1st.
 what do we use to tell the time | what tells us the time | how do we know what time it is | what can tell me the time | what do you read the time on => A clock. | A clock or a watch.
 what shows us the days and months | what do we use to see the date | what tells you the date | where can I see the date | what do we use to plan the days => A calendar. | We use a calendar.

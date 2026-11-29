@@ -23,9 +23,9 @@ endif
 PYTHON  := $(shell which python3 2>/dev/null || which python)
 MODEL   = ../little.bin
 OLD     =
-LITTLE  = ../little.c ../tui.c ../little.h
+LITTLE  = ../little.c ../tui.c ../little.h ../letters.h
 
-TOOLS   = little little-dump selftest speed batch
+TOOLS   = little little-dump selftest speed batch letters
 X86ONLY = parts kernels libm-exp mem-lines mem-mmx mem-stores mem-cache
 ifneq ($(X86),)
 TOOLS  += $(X86ONLY)
@@ -51,17 +51,20 @@ parts: parts.c little-prof.c tsc.h ../tui.c ../little.h
 selftest speed batch kernels: %: %.c tsc.h $(LITTLE)
 	$(CC) $(CFLAGS) -o $@ $< ../tui.c -lm
 
+letters: letters.c $(LITTLE)
+	$(CC) $(CFLAGS) -o $@ letters.c -lm
+
 libm-exp mem-lines mem-mmx mem-stores mem-cache: %: %.c tsc.h
 	$(CC) $(CFLAGS) -o $@ $< -lm
 
-check: little little-dump selftest
+check: little little-dump selftest letters
 	sh check.sh $(MODEL)
 
 compare: little-dump
 	CC="$(CC)" CFLAGS="$(CFLAGS)" PYTHON="$(PYTHON)" sh compare.sh "$(OLD)" $(MODEL)
 
 clean:
-	rm -f little little-dump selftest speed batch $(X86ONLY) little-dump.c little-prof.c
+	rm -f little little-dump selftest speed batch letters $(X86ONLY) little-dump.c little-prof.c
 	rm -rf out
 
 .PHONY: all check compare clean

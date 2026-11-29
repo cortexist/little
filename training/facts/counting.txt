@@ -1,0 +1,27 @@
+# How many parts everyday things have: wheels, legs, hands, wings. Format: question | question | ... => answer | answer | ...
+# Animals' legs are in animals.tsv, fingers and toes in body.txt, a cube's faces in shapes.txt.
+how many wheels does a car have | how many wheels are on a car | a car has how many wheels | how many tires does a car have | how many wheels has a car | how many wheels do cars have => Four. | A car has four wheels.
+how many wheels does a bicycle have | how many wheels are on a bike | a bike has how many wheels | how many wheels does a bike have | how many wheels has a bicycle => Two. | A bicycle has two wheels.
+how many wheels does a tricycle have | how many wheels are on a tricycle | a tricycle has how many wheels | how many wheels has a trike | how many wheels has a tricycle => Three. | A tricycle has three wheels.
+how many wheels does a motorcycle have | how many wheels are on a motorcycle | a motorcycle has how many wheels | how many wheels has a motorbike | how many wheels has a motorcycle => Two. | A motorcycle has two wheels.
+how many wheels does a unicycle have | how many wheels are on a unicycle | a unicycle has how many wheels | how many wheels do unicycles have | how many wheels has a unicycle => One. | A unicycle has just one wheel.
+how many wheels does a skateboard have | how many wheels are on a skateboard | a skateboard has how many wheels | how many wheels do skateboards have | how many wheels has a skateboard => Four. | A skateboard has four small wheels.
+how many wheels does a scooter have | how many wheels are on a kick scooter | a scooter has how many wheels | how many wheels do scooters have | how many wheels has a scooter => Two, sometimes three. | Usually two.
+how many wheels does a big truck have | how many wheels are on a semi truck | how many wheels does an eighteen-wheeler have | how many wheels does a semi have | how many wheels has a big truck => Eighteen, on a big semi truck. | A semi truck has 18 wheels.
+how many wheels does a bus have | how many wheels are on the bus | a bus has how many wheels | how many tires does a bus have | how many wheels has a bus => Six, or four on a small one. | Usually six.
+how many wheels does a wheelbarrow have | how many wheels are on a wheelbarrow | a wheelbarrow has how many wheels | how many wheels do wheelbarrows have | how many wheels has a wheelbarrow => One. | A wheelbarrow has one wheel.
+how many wheels does a wagon have | how many wheels are on a wagon | a wagon has how many wheels | how many wheels do wagons have | how many wheels has a wagon => Four. | A wagon has four wheels.
+how many doors does a car have | how many doors are on a car | a car has how many doors | how many doors do cars have | how many doors has a car => Two or four, and some have a door at the back too. | Usually four.
+how many legs does a chair have | how many legs are on a chair | a chair has how many legs | how many legs do chairs have | how many legs has a chair => Four. | A chair has four legs.
+how many legs does a table have | how many legs are on a table | a table has how many legs | how many legs do tables have | how many legs has a table => Usually four. | Most tables have four legs.
+how many legs does a stool have | how many legs are on a stool | a stool has how many legs | how many legs do stools have | how many legs has a stool => Three, or four. | Often three.
+how many hands does a clock have | how many hands are on a clock | a clock has how many hands | how many hands does a watch have | how many hands has a clock => Two, or three with the second hand. | Two: an hour hand and a minute hand.
+how many sides does a die have | how many sides are on a die | a die has how many sides | how many faces does a die have | how many sides does a dice have => Six, with one to six dots. | A die has six sides.
+how many cards are in a deck | how many cards are in a pack of cards | a deck of cards has how many cards | how many playing cards are there | how many cards does a deck have => 52, or 54 with the jokers. | 52 cards.
+how many wings does an airplane have | how many wings are on a plane | a plane has how many wings | how many wings do airplanes have | how many wings has an airplane => Two. | An airplane has two wings.
+how many wings does a bird have | how many wings are on a bird | a bird has how many wings | how many wings do birds have | how many wings has a bird => Two. | A bird has two wings.
+how many wings does a butterfly have | how many wings are on a butterfly | a butterfly has how many wings | how many wings do butterflies have | how many wings has a butterfly => Four. | A butterfly has four wings.
+how many eyes do we have | how many eyes does a person have | how many eyes do people have | a person has how many eyes | how many eyes has a person => Two. | People have two eyes.
+how many legs do we have | how many legs does a person have | how many legs do people have | a person has how many legs | how many legs has a person => Two. | People have two legs.
+how many arms do we have | how many arms does a person have | how many arms do people have | a person has how many arms | how many arms has a person => Two. | People have two arms.
+how many strings does a ukulele have | how many strings are on a ukulele | a ukulele has how many strings | how many strings do ukuleles have | how many strings has a ukulele => Four. | A ukulele has four strings.

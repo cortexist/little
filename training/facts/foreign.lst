@@ -1,0 +1,285 @@
+# What people may say to Little in another language (since v10). Little only speaks English, so
+# it says so: "Sorry, I only speak English." It names the language only where the letters say it
+# for sure (kana Japanese, hangul Korean, Greek, Hebrew, Thai), and greets back where a sentence
+# starts with one of the greetings it knows (mix._FOREIGN). The last three lines of each language
+# are kept for testing. language<TAB>text
+French	Bonjour, comment ça va ?
+French	Comment tu t'appelles ?
+French	Je ne parle pas anglais.
+French	Quelle heure est-il ?
+French	Merci beaucoup !
+French	Tu parles français ?
+French	Où est la gare ?
+French	Je m'appelle Marie.
+French	Qu'est-ce que c'est ?
+French	Bonne nuit !
+French	Salut, ça va ?
+French	Je t'aime.
+French	Quel temps fait-il aujourd'hui ?
+French	Bonjour, je suis Pierre. Et toi ?
+French	Pouvez-vous m'aider, s'il vous plaît ?
+French	Excusez-moi, je ne comprends pas.
+Spanish	Hola, ¿cómo estás?
+Spanish	¿Cómo te llamas?
+Spanish	¿Qué hora es?
+Spanish	Muchas gracias.
+Spanish	¿Hablas español?
+Spanish	¿Dónde está el baño?
+Spanish	Me llamo Carlos.
+Spanish	Buenos días, ¿qué tal?
+Spanish	No entiendo.
+Spanish	¡Feliz cumpleaños!
+Spanish	¿Cuántos años tienes?
+Spanish	Te quiero mucho.
+Spanish	¿Qué es esto?
+Spanish	Hola, soy Ana. ¿Y tú?
+Spanish	¿Puedes ayudarme, por favor?
+Spanish	Buenas noches, hasta mañana.
+German	Hallo, wie geht's?
+German	Wie heißt du?
+German	Wie spät ist es?
+German	Danke schön!
+German	Sprichst du Deutsch?
+German	Wo ist der Bahnhof?
+German	Ich heiße Jürgen.
+German	Guten Morgen! Wie geht es Ihnen?
+German	Ich verstehe das nicht.
+German	Was ist das?
+German	Ich liebe dich.
+German	Gute Nacht!
+German	Wie alt bist du?
+German	Guten Tag, ich bin Anna.
+German	Können Sie mir bitte helfen?
+German	Entschuldigung, wo ist die Toilette?
+Italian	Ciao, come stai?
+Italian	Come ti chiami?
+Italian	Che ore sono?
+Italian	Grazie mille!
+Italian	Parli italiano?
+Italian	Dov'è la stazione?
+Italian	Mi chiamo Luca.
+Italian	Buongiorno, come va?
+Italian	Non capisco.
+Italian	Ti amo.
+Italian	Buonanotte!
+Italian	Che cos'è questo?
+Italian	Quanti anni hai?
+Italian	Mi puoi aiutare, per favore?
+Portuguese	Olá, tudo bem?
+Portuguese	Como você se chama?
+Portuguese	Que horas são?
+Portuguese	Muito obrigado!
+Portuguese	Você fala português?
+Portuguese	Onde fica o banheiro?
+Portuguese	Meu nome é João.
+Portuguese	Bom dia! Como vai?
+Portuguese	Eu não entendo.
+Portuguese	Eu te amo.
+Portuguese	Boa noite!
+Portuguese	O que é isso?
+Portuguese	Você pode me ajudar?
+Portuguese	Quantos anos você tem?
+Dutch	Hallo, hoe gaat het?
+Dutch	Hoe heet je?
+Dutch	Hoe laat is het?
+Dutch	Dank je wel!
+Dutch	Spreek je Nederlands?
+Dutch	Waar is het station?
+Dutch	Ik heet Jan.
+Dutch	Goedemorgen!
+Dutch	Ik begrijp het niet.
+Dutch	Wat is dat?
+Dutch	Kun je me helpen?
+Dutch	Hoe oud ben je?
+Swedish	Hej, hur mår du?
+Swedish	Vad heter du?
+Swedish	Vad är klockan?
+Swedish	Tack så mycket!
+Swedish	Talar du svenska?
+Swedish	Jag förstår inte.
+Swedish	God morgon!
+Swedish	Var är toaletten?
+Swedish	Jag heter Erik.
+Swedish	Kan du hjälpa mig?
+Polish	Cześć, jak się masz?
+Polish	Jak masz na imię?
+Polish	Która jest godzina?
+Polish	Dziękuję bardzo!
+Polish	Mówisz po polsku?
+Polish	Nie rozumiem.
+Polish	Dzień dobry!
+Polish	Gdzie jest dworzec?
+Polish	Mam na imię Kasia.
+Polish	Czy możesz mi pomóc?
+Turkish	Merhaba, nasılsın?
+Turkish	Adın ne?
+Turkish	Saat kaç?
+Turkish	Çok teşekkür ederim!
+Turkish	Türkçe biliyor musun?
+Turkish	Anlamıyorum.
+Turkish	Günaydın!
+Turkish	Tuvalet nerede?
+Turkish	Benim adım Ali.
+Turkish	Bana yardım eder misin?
+Indonesian	Halo, apa kabar?
+Indonesian	Siapa namamu?
+Indonesian	Jam berapa sekarang?
+Indonesian	Terima kasih banyak!
+Indonesian	Bisa bahasa Indonesia?
+Indonesian	Saya tidak mengerti.
+Indonesian	Selamat pagi!
+Indonesian	Di mana kamar mandi?
+Indonesian	Nama saya Budi.
+Indonesian	Bisakah kamu membantu saya?
+Vietnamese	Xin chào, bạn khỏe không?
+Vietnamese	Bạn tên là gì?
+Vietnamese	Mấy giờ rồi?
+Vietnamese	Cảm ơn bạn nhiều!
+Vietnamese	Bạn có nói tiếng Việt không?
+Vietnamese	Tôi không hiểu.
+Vietnamese	Chào buổi sáng!
+Vietnamese	Nhà vệ sinh ở đâu?
+Vietnamese	Tôi tên là Lan.
+Vietnamese	Bạn có thể giúp tôi không?
+Czech	Ahoj, jak se máš?
+Czech	Jak se jmenuješ?
+Czech	Kolik je hodin?
+Czech	Děkuji mockrát!
+Czech	Mluvíš česky?
+Czech	Nerozumím.
+Czech	Dobré ráno!
+Czech	Kde je nádraží?
+Czech	Jmenuji se Petr.
+Czech	Můžeš mi pomoct?
+Chinese	你好！
+Chinese	你好，你叫什么名字？
+Chinese	现在几点了？
+Chinese	谢谢你！
+Chinese	你会说中文吗？
+Chinese	我不明白。
+Chinese	早上好！
+Chinese	洗手间在哪里？
+Chinese	我叫小明。
+Chinese	你能帮我吗？
+Chinese	你好吗？
+Chinese	今天天气怎么样？
+Chinese	我爱你。
+Chinese	你是谁？
+Chinese	这是什么？
+Chinese	你好，我是王伟，你呢？
+Japanese	こんにちは！
+Japanese	元気ですか？
+Japanese	お名前は何ですか？
+Japanese	今何時ですか？
+Japanese	ありがとうございます！
+Japanese	日本語を話せますか？
+Japanese	わかりません。
+Japanese	おはようございます。
+Japanese	トイレはどこですか？
+Japanese	私の名前は田中です。
+Japanese	手伝ってくれますか？
+Japanese	これは何ですか？
+Japanese	こんばんは。
+Japanese	おやすみなさい。
+Japanese	はじめまして、佐藤です。
+Japanese	あなたは誰ですか？
+Korean	안녕하세요!
+Korean	잘 지내요?
+Korean	이름이 뭐예요?
+Korean	지금 몇 시예요?
+Korean	감사합니다!
+Korean	한국어 할 줄 알아요?
+Korean	모르겠어요.
+Korean	화장실이 어디예요?
+Korean	제 이름은 민수예요.
+Korean	도와주실 수 있어요?
+Korean	사랑해요.
+Korean	이게 뭐예요?
+Korean	안녕, 반가워!
+Korean	누구세요?
+Russian	Привет!
+Russian	Привет, как дела?
+Russian	Как тебя зовут?
+Russian	Который час?
+Russian	Спасибо большое!
+Russian	Ты говоришь по-русски?
+Russian	Я не понимаю.
+Russian	Доброе утро!
+Russian	Где туалет?
+Russian	Меня зовут Иван.
+Russian	Ты можешь мне помочь?
+Russian	Что это?
+Russian	Я тебя люблю.
+Russian	Здравствуйте, я Ольга.
+Ukrainian	Привіт, як справи?
+Ukrainian	Як тебе звати?
+Ukrainian	Дякую!
+Ukrainian	Я не розумію.
+Ukrainian	Добрий ранок!
+Ukrainian	Котра година?
+Ukrainian	Мене звати Оксана.
+Ukrainian	Що це?
+Greek	Γειά σου!
+Greek	Τι κάνεις;
+Greek	Πώς σε λένε;
+Greek	Τι ώρα είναι;
+Greek	Ευχαριστώ πολύ!
+Greek	Μιλάς ελληνικά;
+Greek	Δεν καταλαβαίνω.
+Greek	Καλημέρα!
+Greek	Με λένε Νίκο.
+Greek	Μπορείς να με βοηθήσεις;
+Greek	Τι είναι αυτό;
+Greek	Καληνύχτα!
+Arabic	مرحبا!
+Arabic	كيف حالك؟
+Arabic	ما اسمك؟
+Arabic	كم الساعة؟
+Arabic	شكرا جزيلا!
+Arabic	هل تتكلم العربية؟
+Arabic	لا أفهم.
+Arabic	صباح الخير!
+Arabic	اسمي أحمد.
+Arabic	هل يمكنك مساعدتي؟
+Arabic	السلام عليكم
+Arabic	ما هذا؟
+Hebrew	שלום!
+Hebrew	מה שלומך?
+Hebrew	איך קוראים לך?
+Hebrew	מה השעה?
+Hebrew	תודה רבה!
+Hebrew	אתה מדבר עברית?
+Hebrew	אני לא מבין.
+Hebrew	בוקר טוב!
+Hebrew	קוראים לי דוד.
+Hebrew	אתה יכול לעזור לי?
+Hebrew	מה זה?
+Hebrew	לילה טוב!
+Thai	สวัสดีครับ
+Thai	สบายดีไหม?
+Thai	คุณชื่ออะไร?
+Thai	กี่โมงแล้ว?
+Thai	ขอบคุณมาก!
+Thai	พูดภาษาไทยได้ไหม?
+Thai	ไม่เข้าใจ
+Thai	ห้องน้ำอยู่ที่ไหน?
+Thai	ผมชื่อสมชาย
+Thai	ช่วยฉันได้ไหม?
+Thai	สวัสดีค่ะ ยินดีที่ได้รู้จัก
+Hindi	नमस्ते!
+Hindi	आप कैसे हैं?
+Hindi	आपका नाम क्या है?
+Hindi	कितने बजे हैं?
+Hindi	बहुत धन्यवाद!
+Hindi	क्या आप हिंदी बोलते हैं?
+Hindi	मुझे समझ नहीं आया।
+Hindi	सुप्रभात!
+Hindi	मेरा नाम राज है।
+Hindi	क्या आप मेरी मदद कर सकते हैं?
+Hindi	यह क्या है?
+Persian	سلام، حالت چطوره؟
+Persian	اسمت چیه؟
+Persian	ساعت چنده؟
+Persian	خیلی ممنون!
+Persian	نمی‌فهمم.
+Persian	صبح بخیر!

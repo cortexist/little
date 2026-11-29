@@ -491,7 +491,6 @@ what_is	Tom Hanks	American actor of Forrest Gump and Toy Story
 what_is	Dolly Parton	American country singer and songwriter
 what_is	Michael Jackson	American singer known as the King of Pop
 what_is	Elvis Presley	American singer known as the King of Rock and Roll
-what_is	The Beatles	British band from Liverpool in the 1960s
 what_is	Taylor Swift	American singer and songwriter
 what_is	Oprah Winfrey	American television host
 what_is	Walt Disney	American animator who created Mickey Mouse and Disneyland
@@ -1861,3 +1860,275 @@ makes	Iomega	Zip drives
 makes	Seagate	hard drives
 makes	Commodore	home computers, like the Commodore 64 and the Amiga
 makes	Tandy	home computers, like the TRS-80
+band	The Beatles	English band from Liverpool, the most famous band of the 1960s
+band	The Rolling Stones	English rock band from London, formed in 1962
+band	Queen	British rock band with the singer Freddie Mercury
+band	ABBA	Swedish pop group of the 1970s
+band	The Beach Boys	American band from California, famous for surf songs
+band	Led Zeppelin	English hard rock band of the 1970s
+band	Pink Floyd	English rock band known for The Dark Side of the Moon
+band	The Who	English rock band of the 1960s
+band	The Doors	American rock band with the singer Jim Morrison
+band	Fleetwood Mac	British and American rock band of the 1970s
+band	The Bee Gees	band of three brothers, famous for disco songs
+band	The Jackson 5	American family band with a young Michael Jackson
+band	The Supremes	American girl group of the 1960s with Diana Ross
+band	Simon and Garfunkel	American folk duo of the 1960s
+band	The Eagles	American rock band known for Hotel California
+band	AC/DC	Australian hard rock band
+band	U2	Irish rock band from Dublin
+band	Nirvana	American grunge band from Seattle
+band	Metallica	American heavy metal band
+band	Guns N' Roses	American hard rock band of the late 1980s
+band	Bon Jovi	American rock band from New Jersey
+band	Aerosmith	American rock band from Boston
+band	The Police	English rock band with the singer Sting
+band	The Spice Girls	British girl group of the 1990s
+band	The Backstreet Boys	American boy band of the 1990s
+band	The Carpenters	American brother and sister duo of the 1970s
+band	Wham!	British pop duo with George Michael
+who_was	John Lennon	English musician, a founder of the Beatles
+who_was	Chuck Berry	American rock and roll singer and guitarist
+who_is	Diana Ross	American singer of the Supremes
+who_is	Sting	English singer of the Police
+sang	Yesterday	The Beatles
+sang	Hey Jude	The Beatles
+sang	Let It Be	The Beatles
+sang	Yellow Submarine	The Beatles
+sang	Help!	The Beatles
+sang	Here Comes the Sun	The Beatles
+sang	All You Need Is Love	The Beatles
+sang	I Want to Hold Your Hand	The Beatles
+sang	Love Me Do	The Beatles
+sang	Hound Dog	Elvis Presley
+sang	Jailhouse Rock	Elvis Presley
+sang	Love Me Tender	Elvis Presley
+sang	Heartbreak Hotel	Elvis Presley
+sang	Thriller	Michael Jackson
+sang	Billie Jean	Michael Jackson
+sang	Beat It	Michael Jackson
+sang	Smooth Criminal	Michael Jackson
+sang	Bohemian Rhapsody	Queen
+sang	We Will Rock You	Queen
+sang	We Are the Champions	Queen
+sang	Don't Stop Me Now	Queen
+sang	Dancing Queen	ABBA
+sang	Mamma Mia	ABBA
+sang	Waterloo	ABBA
+sang	Satisfaction	The Rolling Stones
+sang	Paint It Black	The Rolling Stones
+sang	Imagine	John Lennon
+sang	Material Girl	Madonna
+sang	Vogue	Madonna
+sang	One Love	Bob Marley
+sang	Three Little Birds	Bob Marley
+sang	Buffalo Soldier	Bob Marley
+sang	Superstition	Stevie Wonder
+sang	Isn't She Lovely	Stevie Wonder
+sang	Rocket Man	Elton John
+sang	Your Song	Elton John
+sang	Tiny Dancer	Elton John
+sang	Surfin' USA	The Beach Boys
+sang	Good Vibrations	The Beach Boys
+sang	Stairway to Heaven	Led Zeppelin
+sang	Another Brick in the Wall	Pink Floyd
+sang	Hotel California	The Eagles
+sang	Smells Like Teen Spirit	Nirvana
+sang	Stayin' Alive	The Bee Gees
+sang	How Deep Is Your Love	The Bee Gees
+sang	ABC	The Jackson 5
+sang	I Want You Back	The Jackson 5
+sang	The Sound of Silence	Simon and Garfunkel
+sang	Mrs. Robinson	Simon and Garfunkel
+sang	Bridge over Troubled Water	Simon and Garfunkel
+sang	My Heart Will Go On	Celine Dion
+sang	Wannabe	The Spice Girls
+sang	I Want It That Way	The Backstreet Boys
+sang	Livin' on a Prayer	Bon Jovi
+sang	Sweet Child o' Mine	Guns N' Roses
+sang	Highway to Hell	AC/DC
+sang	Back in Black	AC/DC
+sang	With or Without You	U2
+sang	Every Breath You Take	The Police
+sang	Roxanne	The Police
+sang	My Way	Frank Sinatra
+sang	What a Wonderful World	Louis Armstrong
+sang	White Christmas	Bing Crosby
+sang	Ring of Fire	Johnny Cash
+sang	I Walk the Line	Johnny Cash
+sang	Johnny B. Goode	Chuck Berry
+sang	Respect	Aretha Franklin
+sang	Hit the Road Jack	Ray Charles
+sang	Jolene	Dolly Parton
+sang	9 to 5	Dolly Parton
+sang	Top of the World	The Carpenters
+sang	Born in the U.S.A.	Bruce Springsteen
+sang	Purple Rain	Prince
+sang	Space Oddity	David Bowie
+sang	All I Want for Christmas Is You	Mariah Carey
+sang	Last Christmas	Wham!
+sang	Baby Love	The Supremes
+sang	I Wanna Dance with Somebody	Whitney Houston
+sang	What's Love Got to Do with It	Tina Turner
+who_is	Michael Jordan	American basketball star of the Chicago Bulls
+born	Michael Jordan	1963
+pronoun	Michael Jordan	he
+who_was	Babe Ruth	American home run hitter for the Yankees
+born	Babe Ruth	1895
+died	Babe Ruth	1948
+pronoun	Babe Ruth	he
+who_is	Wayne Gretzky	Canadian hockey player called the Great One
+born	Wayne Gretzky	1961
+pronoun	Wayne Gretzky	he
+who_is	Magic Johnson	American basketball point guard of the Lakers
+born	Magic Johnson	1959
+pronoun	Magic Johnson	he
+who_is	Larry Bird	American basketball star of the Celtics
+born	Larry Bird	1956
+pronoun	Larry Bird	he
+who_is	Kareem Abdul-Jabbar	American basketball center with the skyhook
+born	Kareem Abdul-Jabbar	1947
+pronoun	Kareem Abdul-Jabbar	he
+who_is	Shaquille O'Neal	American basketball center called Shaq
+born	Shaquille O'Neal	1972
+pronoun	Shaquille O'Neal	he
+who_was	Kobe Bryant	American basketball star of the Lakers
+born	Kobe Bryant	1978
+died	Kobe Bryant	2020
+pronoun	Kobe Bryant	he
+who_is	Scottie Pippen	Michael Jordan's teammate on the Bulls
+born	Scottie Pippen	1965
+pronoun	Scottie Pippen	he
+who_is	Tiger Woods	American golfer who won 15 major titles
+born	Tiger Woods	1975
+pronoun	Tiger Woods	he
+who_is	Jack Nicklaus	American golfer called the Golden Bear
+born	Jack Nicklaus	1940
+pronoun	Jack Nicklaus	he
+who_was	Jackie Robinson	first Black player in Major League Baseball
+born	Jackie Robinson	1919
+died	Jackie Robinson	1972
+pronoun	Jackie Robinson	he
+who_was	Hank Aaron	American baseball home run king
+born	Hank Aaron	1934
+died	Hank Aaron	2021
+pronoun	Hank Aaron	he
+who_was	Lou Gehrig	American first baseman of the Yankees
+born	Lou Gehrig	1903
+died	Lou Gehrig	1941
+pronoun	Lou Gehrig	he
+who_was	Joe DiMaggio	American center fielder of the Yankees
+born	Joe DiMaggio	1914
+died	Joe DiMaggio	1999
+pronoun	Joe DiMaggio	he
+who_is	Derek Jeter	American shortstop of the New York Yankees
+born	Derek Jeter	1974
+pronoun	Derek Jeter	he
+who_is	Joe Montana	American quarterback of the 49ers
+born	Joe Montana	1956
+pronoun	Joe Montana	he
+who_is	Tom Brady	American quarterback, seven Super Bowl wins
+born	Tom Brady	1977
+pronoun	Tom Brady	he
+who_was	Walter Payton	American running back of the Chicago Bears
+born	Walter Payton	1954
+died	Walter Payton	1999
+pronoun	Walter Payton	he
+who_was	Jesse Owens	American runner who won four golds in 1936
+born	Jesse Owens	1913
+died	Jesse Owens	1980
+pronoun	Jesse Owens	he
+who_is	Carl Lewis	American sprinter and long jumper
+born	Carl Lewis	1961
+pronoun	Carl Lewis	he
+who_is	Mark Spitz	American swimmer, seven golds in 1972
+born	Mark Spitz	1950
+pronoun	Mark Spitz	he
+who_is	Nadia Comaneci	Romanian gymnast, the first perfect 10
+born	Nadia Comaneci	1961
+pronoun	Nadia Comaneci	she
+who_is	Mary Lou Retton	American gymnast of the 1984 Olympics
+born	Mary Lou Retton	1968
+pronoun	Mary Lou Retton	she
+who_is	Billie Jean King	American tennis champion of the 1970s
+born	Billie Jean King	1943
+pronoun	Billie Jean King	she
+who_is	Pete Sampras	American tennis champion of the 1990s
+born	Pete Sampras	1971
+pronoun	Pete Sampras	he
+who_is	Andre Agassi	American tennis player of the 1990s
+born	Andre Agassi	1970
+pronoun	Andre Agassi	he
+who_was	Dale Earnhardt	American NASCAR race car driver
+born	Dale Earnhardt	1951
+died	Dale Earnhardt	2001
+pronoun	Dale Earnhardt	he
+who_was	Hulk Hogan	American pro wrestler
+born	Hulk Hogan	1953
+died	Hulk Hogan	2025
+pronoun	Hulk Hogan	he
+who_is	Mia Hamm	American soccer star of the 1990s
+born	Mia Hamm	1972
+pronoun	Mia Hamm	she
+team	Chicago Bulls	basketball team from Chicago, where Michael Jordan played
+team	Bulls	basketball team from Chicago, where Michael Jordan played
+team	Los Angeles Lakers	basketball team from Los Angeles
+team	Lakers	basketball team from Los Angeles
+team	Boston Celtics	basketball team from Boston
+team	Celtics	basketball team from Boston
+team	New York Knicks	basketball team from New York
+team	Knicks	basketball team from New York
+team	Chicago Cubs	baseball team from Chicago that plays at Wrigley Field
+team	Cubs	baseball team from Chicago that plays at Wrigley Field
+team	Chicago White Sox	baseball team from the south side of Chicago
+team	White Sox	baseball team from the south side of Chicago
+team	New York Yankees	baseball team from New York
+team	Yankees	baseball team from New York
+team	Boston Red Sox	baseball team from Boston
+team	Red Sox	baseball team from Boston
+team	Los Angeles Dodgers	baseball team from Los Angeles
+team	Dodgers	baseball team from Los Angeles
+team	Chicago Bears	football team from Chicago
+team	Bears	football team from Chicago
+team	Dallas Cowboys	football team from Dallas
+team	Cowboys	football team from Dallas
+team	Green Bay Packers	football team from Green Bay, Wisconsin
+team	Packers	football team from Green Bay, Wisconsin
+team	Pittsburgh Steelers	football team from Pittsburgh
+team	Steelers	football team from Pittsburgh
+team	San Francisco 49ers	football team from San Francisco
+team	49ers	football team from San Francisco
+team	New England Patriots	football team from near Boston
+team	Patriots	football team from near Boston
+team	Chicago Blackhawks	hockey team from Chicago
+team	Blackhawks	hockey team from Chicago
+team	Detroit Red Wings	hockey team from Detroit
+team	Red Wings	hockey team from Detroit
+team	Harlem Globetrotters	basketball team famous for its tricks
+team	Globetrotters	basketball team famous for its tricks
+what_is	NVIDIA	American maker of graphics cards and chips, known for the RIVA TNT and GeForce
+what_is	RIVA 128	NVIDIA's first popular 3D graphics chip, from 1997
+what_is	RIVA TNT	NVIDIA's 3D graphics chip from 1998
+what_is	RIVA TNT2	NVIDIA's faster TNT graphics chip from 1999
+what_is	GeForce 256	NVIDIA's graphics chip from 1999, the first it called a GPU
+what_is	GeForce2	NVIDIA's graphics chip from 2000
+what_is	GPU	graphics processing unit, the chip on a graphics card that draws the picture
+what_is	Voodoo3	3dfx's graphics card from 1999 with fast 2D and 3D on one card
+what_is	Voodoo3 2000	3dfx's Voodoo3 card from 1999, running at 143 MHz
+what_is	Voodoo3 3000	3dfx's Voodoo3 card from 1999, running at 166 MHz
+what_is	Voodoo Banshee	3dfx's 2D and 3D graphics card from 1998
+what_is	Voodoo5	3dfx's last graphics card, from 2000
+what_is	Glide	3dfx's way for games to draw 3D graphics on Voodoo cards
+what_is	ATI Rage Pro	ATI's 3D graphics chip from 1997, found in many PCs
+what_is	ATI Rage 128	ATI's 3D graphics chip from 1999
+what_is	Radeon	ATI's graphics chip family, from 2000
+what_is	Matrox Millennium	Matrox's graphics card from 1994, known for sharp 2D pictures
+what_is	Matrox G400	Matrox's 3D graphics card from 1999
+used_for	Voodoo3	for fast 2D and 3D graphics in games
+used_for	RIVA TNT	for fast 3D graphics in games
+used_for	GeForce 256	for fast 3D graphics in games
+used_for	GPU	for drawing the picture, and 3D graphics in games
+makes	NVIDIA	graphics chips like the RIVA TNT and GeForce
+makes	ATI	graphics chips like the Rage and Radeon
+makes	3dfx	the Voodoo graphics cards
+makes	Matrox	graphics cards like the Millennium and G400

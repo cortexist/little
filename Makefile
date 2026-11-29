@@ -12,7 +12,7 @@ else
 CFLAGS  = -Wall -O2
 endif
 
-little: little.c tui.c little.h
+little: little.c tui.c little.h letters.h
 	$(CC) $(CFLAGS) -o $@ little.c tui.c -lm
 
 clean:

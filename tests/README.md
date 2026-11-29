@@ -15,28 +15,37 @@ make M32=1 ...          a 32-bit x86 build on a 64-bit PC, with the MMX code
 `../little.bin`). On a 32-bit x86 PC everything is built; elsewhere the
 cycle-counting tools are left out, as is the MMX code. Python 2.4 or later
 makes the test copies of `little.c`; the 8-bit check and the chat screen
-check need Python 3 and are skipped without it.
+checks need Python 3 and are skipped without it.
 
 ## Checks
 
 `make check` runs `check.sh`:
 
-1. `selftest`: every MMX loop against its plain C version on random
+1. `letters`: every line of `letters.txt` (typed text: UTF-8 with every
+   accented letter, sign and alphabet `little.c` knows, some Latin-1 and
+   broken bytes) through `little_clean()`, against `letters.out`, which
+   `make_letters.py` wrote with `training/letters.py`: the program and the
+   training must turn typed text into the same letters.
+2. `selftest`: every MMX loop against its plain C version on random
    numbers, 400 rounds. They must give exactly the same whole numbers.
-2. The whole network with MMX and with plain C (`LITTLE_MMX=0`) on the
+3. The whole network with MMX and with plain C (`LITTLE_MMX=0`) on the
    first 4 questions of `conv.txt`: the scores of every letter must be the
    same to the bit. Plain C is about 19 times slower; on a Pentium MMX at
    233 MHz this takes about two minutes.
-3. The network written again with 8-bit tables (`to8.py`, the same
+4. The network written again with 8-bit tables (`to8.py`, the same
    weights), against the 4-bit file on all of `conv.txt`: the same scores,
    though the 8-bit tables go through other loops and the hidden layer is
    not done by columns.
-4. The chat screen in a pseudo-terminal (`chat_smoke.py`): three questions,
+5. The chat screen in a pseudo-terminal (`chat_smoke.py`): three questions,
    whose answers from `little -b` must appear on the screen, and `/quit`.
+6. The chat screen with Chinese, Russian and accented letters
+   (`chat_wide.py`), drawn into a small terminal of the test's own where
+   East Asian letters take two columns: the input line and its box,
+   Backspace on wide letters, a long line wrapped in its bubble.
 
 Scores are compared with `little-dump`, the program with two additions
-(`make_dump.py`): `DUMP=FILE` writes the 97 scores of every letter written
-to FILE, and `FRESH=1` starts every question in a conversation of its own.
+(`make_dump.py`): `DUMP=FILE` writes the scores of every letter written
+(one per token, 148 since v10, 97 before) to FILE, and `FRESH=1` starts every question in a conversation of its own.
 `cmpdump.py A.dump B.dump` shows where two dumps part and how close the
 best two letters were there.
 

@@ -28,19 +28,22 @@ import torch.nn.functional as F
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mix  # noqa: E402
+import letters  # noqa: E402
 import questions  # noqa: E402
 import weights  # noqa: E402
 
-VOCAB = 97
+VOCAB = letters.VOCAB                       # 97 until v9, 148 since v10 (letters.py)
 DEV = 'cuda' if torch.cuda.is_available() else 'cpu'
 
 
 def encode(s):
-    return [1 if c == '\n' else ord(c) - 30 for c in s]
+    if s.isascii():
+        return [1 if c == '\n' else ord(c) - 30 for c in s]
+    return letters.encode(s)
 
 
 def decode(ids):
-    return ''.join('\n' if i == 1 else chr(i + 30) for i in ids if i > 0)
+    return letters.decode(ids)
 
 
 STOP = set('a an the it is are was of in on and to its it\'s they there people speak use money capital city '
@@ -88,6 +91,12 @@ def says_unknown(gen):
 
 
 def correct(q, gen, refs, kind=None):
+    if kind == 'lang':                           # v10: only speaks English; names no wrong language
+        return mix.lang_ok(q, gen)
+    if kind == 'accent':                         # v10: right, and the names with their accents
+        return mix.accent_ok(q, gen, refs) and correct(q, gen, refs, 'modern')
+    if not (q + gen + ''.join(refs)).isascii():  # the other kinds: right with or without accents
+        q, gen, refs = letters.plain(q), letters.plain(gen), [letters.plain(r) for r in refs]
     if kind in ('names', 'isthere'):             # "I don't know X", with the name (or asked place) repeated
         return says_unknown(gen) and all(w in words_of(gen) for w in words_of(refs[-1]))
     if kind == 'detail':                         # it owns up to the detail it has no fact for
@@ -127,6 +136,8 @@ def correct(q, gen, refs, kind=None):
         if r.startswith(('yes', "that's right")) and (q.lower().split()[:2] != ['do', 'you']):
             return g.startswith(('yes', "that's right"))
         return True if not r.startswith('no') else all(w in words_of(gen) for w in words_of(refs[0])[-3:])
+    if kind == 'fan':                            # likes what it knows; asked for a band, singer, player or team, names one
+        return mix.fan_ok(q, gen)
     if kind == 'place':
         return mix.place_ok(q, gen, refs[0])
     if kind == 'body':
@@ -333,7 +344,7 @@ def evaluate(model, show=0):
     if show:
         random.Random(0).shuffle(bad)
         for b in bad[:show]:
-            print('   x [%s] %s -> %s   (want: %s)' % b)
+            print('   x [%s] %s -> %s   (want: %s)' % tuple(letters.shown(x) for x in b))
     return tot, '  '.join('%s %d%%' % (k, 100 * v[0] / v[1]) for k, v in by.items()) + \
         '  taught facts answered "I don\'t know" %.1f%%' % (100 * shy[0] / max(1, shy[1])) + \
         '  reading %.2f bits/letter' % read_loss(model)
@@ -342,7 +353,18 @@ def evaluate(model, show=0):
 # ---------------------------------------------------------------- files
 def save_model(m, path, samples=None):
     """samples: how many training samples the weights have seen (for the fit report)"""
-    torch.save(dict(cfg=vars(m.c), sd=m.state_dict(), samples=samples), path)
+    torch.save(dict(cfg=vars(m.c), sd=m.state_dict(), samples=samples, born=int(time.time())), path)
+
+
+def grow_letters(emb):
+    """the letters table of a 97-letter network grown to VOCAB: an accented letter starts as its plain
+    letter, a little weaker (the output reads this table too, so it scores below the plain one at
+    first), an alphabet's sign small and random"""
+    new = torch.randn(VOCAB - emb.shape[0], emb.shape[1], generator=torch.Generator().manual_seed(10)) * 0.05
+    for i, c in enumerate(letters.EXTRA):
+        base = letters.plain(c)[0]
+        new[i] = emb[ord(base) - 30] * 0.7
+    return torch.cat([emb, new.to(emb.dtype)], 0)
 
 
 def load_model(path, ctx=None):
@@ -355,8 +377,12 @@ def load_model(path, ctx=None):
         c.CTX = ctx
         pos = ck['sd']['pos']
         ck['sd']['pos'] = torch.cat([pos, pos[:ctx - old]], 0)
+    emb = ck['sd']['emb']
+    if emb.shape[0] < VOCAB:                     # a network from before v10: the new letters added
+        ck['sd']['emb'] = grow_letters(emb)
     m = Model(c)
     m.load_state_dict(ck['sd'])
+    m.born = ck.get('born') or int(os.path.getmtime(path))   # when it was saved; before v9c the file's time
     return m.to(DEV)
 
 
@@ -381,7 +407,7 @@ def export(model, path):
         blocks += [table(sd[p + n + '.weight'], c.BITS) for n in 'qkvo']
         blocks += [gains(sd[p + 'n2.g']), table(sd[p + 'f1.weight'], c.BITS), table(sd[p + 'f2.weight'], c.BITS)]
     blocks.append(gains(sd['nf.g']))
-    weights.write(path, c.D, c.L, c.H, c.HID, c.CTX, blocks, c.BITS)
+    weights.write(path, c.D, c.L, c.H, c.HID, c.CTX, blocks, c.BITS, model.born, vocab=sd['emb'].shape[0])
     return os.path.getsize(path)
 
 

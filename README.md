@@ -59,6 +59,35 @@ evening or night), `{tomorrow}`, `{yesterday}` and `{season}` (by the
 month, as in the northern half of the world). If the PC's clock is wrong,
 so is Little.
 
+Little's birthday is the moment its training finished, which the export
+writes into the weight file. "How old are you?" gets "I am {age} old.", with
+the time since by the same clock: 29 seconds, 5 minutes, 20 hours and 40
+minutes, 5 days. `{birthday}` is that date, November 28, 2026.
+
+Little keeps your name only when it is sure of it: a very common first name
+right after "my name is", "I'm", "call me" or "this is", at the start of the
+line or after a greeting, with nothing after it but punctuation ("Hi! I'm
+Bob."). "I'm sick" or "I'm Bob and ..." leave it out. "What is my name?" gets
+`{yourname}`: "Your name is Bob." or "I don't know your name yet. What is it?",
+and a greeting sometimes uses `{name}`, or "friend" when there is none. /clear
+forgets it.
+
+Little reads any text you type, in UTF-8 or Latin-1, and speaks only
+English. Accented letters that the PC's text screen also has (é, ü, ñ, ç, ß
+and 36 more) are letters of their own, so it reads and writes Pelé, Molière
+and Zürich, and knows them typed without the accents too. Other accented
+letters lose the accent (ř to r, ã to a). Text in another alphabet reaches
+the network as one sign per run of letters: Chinese characters, kana,
+hangul, Cyrillic, Greek, Arabic, Hebrew, Thai or Devanagari. 你好，元気ですか？
+is three signs and two commas. So "Bonjour, ça va ?" and 你好！ get "Sorry, I
+only speak English.", or "Bonjour!" first. It says "I don't speak Japanese"
+(or Korean, Greek, Hebrew or Thai) only where the letters tell it for sure.
+The chat screen shows what you typed as you typed it: on a UTF-8 terminal
+with such a font (fbterm, or an X terminal) Chinese and Japanese take two
+columns each, and on the plain Linux console they show as `?`. Weight files
+from before v10, with 97 letters, still run: they read accented letters
+without the accent and other alphabets as `?`.
+
 On 32-bit x86 `make` builds one program for any PC from the 486 up, tuned
 for the Pentium MMX. It uses MMX only if the CPU has it;
 `LITTLE_MMX=0 ./little` turns MMX off for comparison: the same answers,
@@ -220,25 +249,27 @@ python3 -m venv .venv && .venv/bin/pip install torch numpy   # a CUDA build of t
 python3 build_facts.py fetch && python3 build_facts.py build  # facts/*.tsv from Wikidata
 python3 books.py select && python3 books.py fetch && python3 books.py build
 .venv/bin/python train.py train 300 runs/v7.pt --shape 384,9,6,1536 --eval-every 30
-.venv/bin/python train.py train 600 runs/v9.pt --resume runs/v7.pt --context 512 --lr 5e-4 --eval-every 120
-.venv/bin/python train.py export runs/v9.pt ../little.bin
+.venv/bin/python train.py train 600 runs/v10.pt --resume runs/v7.pt --context 512 --lr 5e-4 --eval-every 120
+.venv/bin/python train.py export runs/v10.pt ../little.bin
 ```
 
 The released network was trained like that: 5 hours with 256 letters of
 context, then 10 hours grown to 512, 15 hours on an RTX PRO 4500 in all.
-On the 2,280 questions held back for testing:
+On the 2,460 questions held back for testing:
 
 | Questions held back for testing   | Right |
 |-----------------------------------|-------|
-| everything below together         | 72.4% |
-| modern facts, new phrasings        | 92%   |
-| "what did X write / invent"        | 48%   |
-| tables (capitals, animals, words)  | 80%   |
-| numbers, letters, "I don't know"   | 78 to 93% |
-| one-off hand-written facts         | 50%   |
+| everything below together         | 73.0% |
+| modern facts, new phrasings        | 93%   |
+| "what did X write / invent"        | 58%   |
+| tables (capitals, animals, words)  | 83%   |
+| numbers, letters, "I don't know"   | 71 to 98% |
+| one-off hand-written facts         | 56%   |
 | date and time, its tools           | 100%  |
-| greetings                          | 63 to 90% |
+| greetings                          | 58 to 90% |
 | Linux commands                     | 53%   |
+| accented names, typed either way   | 61%   |
+| other languages ("I only speak English") | 75% |
 
 It reads children's books it never saw at 1.44 bits per letter. It still
 mixes up names it half knows and knows nothing after its data.
@@ -253,11 +284,11 @@ GPT-1's:
 
 | Machine | Speed (peak) | At peak | Realistic |
 |---|---|---|---|
-| Pentium MMX 233 (x87), the PC Little runs on | 0.23 GFLOPS | ~242 years | ~482 years |
-| Pentium II 450 (x87, no SSE yet) | 0.45 GFLOPS | ~125 years | ~250 years |
-| DEC Alpha 21264, 600 MHz | 1.20 GFLOPS | ~47 years | ~94 years |
+| Pentium MMX 233 (x87), the PC Little runs on | 0.23 GFLOPS | ~240 years | ~478 years |
+| Pentium II 450 (x87, no SSE yet) | 0.45 GFLOPS | ~124 years | ~249 years |
+| DEC Alpha 21264, 600 MHz | 1.20 GFLOPS | ~47 years | ~93 years |
 | ASCI Red, fastest supercomputer of 1998 | 1.83 TFLOPS | ~11 days | ~15 days |
-| GPT-1's machine, 2018: 8 GPUs of 12 TFLOPS | 96 TFLOPS | ~5 hours | ~16 hours |
+| GPT-1's machine, 2018: 8 GPUs of 12 TFLOPS | 96 TFLOPS | ~5 hours | ~15 hours |
 
 The realistic column assumes half the peak for the desktop CPUs, about what
 tuned matrix code reached on them, and the LINPACK rate (1.34 TFLOPS) for
@@ -276,7 +307,7 @@ The realistic column uses OpenAI's own 33%. GPT-1's training was about
 would do it in about two weeks at OpenAI's 33%, or in about a month at
 the rate Little's small model kept it busy.
 
-The figures come from `training/cost.py runs/v7.log runs/v9.log`. How the amount of training text compares with the size of
+The figures come from `training/cost.py runs/v7.log runs/v10.log`. How the amount of training text compares with the size of
 the network, and with well-known language models, is in
 [DATA_SCALE.md](DATA_SCALE.md).
 

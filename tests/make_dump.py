@@ -3,7 +3,7 @@
   python3 make_dump.py little.c little-dump.c
 
 The copy is the same program with two additions, set in the environment:
-  DUMP=FILE  the 97 scores (float32) of every letter written go to FILE,
+  DUMP=FILE  the scores (float32, one per token: 97 or 148) of every letter written go to FILE,
              so two builds can be compared letter by letter
   FRESH=1    every question starts a new conversation, so that one
              changed answer does not change the ones after it
@@ -26,7 +26,7 @@ old = '''int little_next(void)
     float t, sum = 0.0f, r;
 '''
 rep(old, old + '''    { static FILE *df; if (!df && getenv("DUMP")) df = fopen(getenv("DUMP"), "wb");
-      if (df) { fwrite(score, sizeof(float), LITTLE_VOCAB, df); fflush(df); } }
+      if (df) { fwrite(score, sizeof(float), little_vocab, df); fflush(df); } }
 ''')
 rep('''void little_end(int finished)
 {

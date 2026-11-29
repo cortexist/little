@@ -37,6 +37,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import letters  # noqa: E402
 import questions  # noqa: E402
 from questions import art, cap, pick_q, style  # noqa: E402
 
@@ -148,7 +149,7 @@ def desc_art(d):
     if d.startswith(('a ', 'an ', 'the ')):
         return d
     # "Video Graphics Array, an IBM standard ..." and "Sony's brand of ..." start with a name, not a noun
-    if re.match(r"^[A-Z][\w.-]*(?: [A-Z][\w.-]*)*, (a|an|the) ", d) or re.match(r"^[A-Z][\w.-]*(?: (?:the )?[A-Z][\w.-]*)*'s? ", d):
+    if re.match(r"^[A-Z][\w.-]*(?: [A-Z][\w.-]*)*, (a|an|the) ", d) or re.match(r"^[A-Z0-9][\w.-]*(?: (?:the )?[A-Z][\w.-]*)*'s? ", d):
         return d
     if d[:1].isdigit() or THE_DESC.match(d) or re.match(r'^(Emperor|King|Queen|Pope|President) of', d):
         return 'the ' + d
@@ -275,6 +276,16 @@ MODERN_T = {
     'painted': (['who painted {s}', 'who made the painting {s}', 'who is the painter of {s}',
                  'which artist painted {s}', 'who was {s} painted by'],
                 ['{A}.', '{S} was painted by {a}.']),
+    # bands and songs, by hand in everyday.tsv (user 2026-11-28: the Beatles must not be left out)
+    'band': (['who are {s}', 'who were {s}', 'tell me about {s}', 'what is {s}', 'do you know {s}',
+              'what do you know about {s}', 'what kind of band is {s}', 'who is {s}'],
+             ['{D}.', '{S}? {D}.', 'Oh, {S}! {D}.']),
+    'team': (['who are the {s}', 'what are the {s}', 'tell me about the {s}', 'do you know the {s}',
+              'what do you know about the {s}', 'what sport do the {s} play', 'where are the {s} from', 'what is the {s}'],
+             ['{D}.', 'The {S}? {D}.', 'The {S}! {D}.']),
+    'sang': (['who sang {s}', 'who sings {s}', 'whose song is {s}', 'who recorded {s}', 'who sang the song {s}',
+              'which band sang {s}', 'who is the singer of {s}', 'who made the song {s}'],
+             ['{A}.', "It's a song by {a}.", '{S} is a song by {a}.', "That's {a}! A classic."]),
     'directed': (['who directed {s}', 'who made the film {s}', 'who is the director of {s}',
                   'who directed the movie {s}', 'who was the director of {s}', 'who made the movie {s}',
                   'who directed the film {s}', 'which director made {s}'],
@@ -392,7 +403,7 @@ def modern_qa(r, s, a, rng, test):
         t_ans = rng.choice(['I cannot taste, but {S} is {d}.', 'I have no taste buds. {S} is {d}.'])
     if r in STATE_LISTS and q.startswith('is there '):     # a state: yes, and what is there
         t_ans = rng.choice(['Yes, try {a}.', 'Yes! You can visit {a}.', 'Yes, {a}.'])
-    a2 = t_ans.format(**f).replace('..', '.')
+    a2 = t_ans.format(**f).replace('..', '.').replace('!.', '!')
     return q, a2[0].upper() + a2[1:]
 
 
@@ -1133,6 +1144,17 @@ CLOCK = [
     (2, ['is the clock right', 'is that the right time', 'are you sure about the time', 'is your clock right',
          'is that really the time'],
      ["I read this computer's clock. If it is set wrong, I am wrong too.", "It is what the computer's clock says: {time}."]),
+    # Little's age and birthday (user 2026-11-28): its birthday is when the training finished, which export
+    # writes into the weight file; {age} is the time since, by this clock: 29 seconds, 20 hours and 40 minutes, 5 days.
+    (3, ['how old are you', 'what is your age', 'how old are you now', 'how old is little', 'what age are you',
+         'how long have you been alive', 'are you old', 'how young are you', 'how long have you existed', 'tell me your age'],
+     ['I am {age} old.', '{age} old. My training finished on {birthday}.', 'I am {age} old. Younger than this computer!',
+      'I finished training {age} ago, on {birthday}.']),
+    (3, ['when is your birthday', 'when were you born', 'when were you made', 'what is your birthday', "when is little's birthday",
+         'what day were you born', 'when did you finish training', 'what is your date of birth', 'when did you come to life',
+         'what day is your birthday'],
+     ['My birthday is {birthday}, the day my training finished.', 'On {birthday}. I am {age} old now.',
+      '{birthday}, when my training finished.']),
 ]
 CLOCK_W = [c[0] for c in CLOCK]
 
@@ -1477,10 +1499,20 @@ _PARTS = [('hard drive', 'hard drives'), ('graphics card', 'graphics cards'), ('
           ('memory module', 'memory modules'), ('mice', 'mice'), ('BIOS', 'BIOS chips'), ('television', 'televisions'),
           ('computer', 'computers'), ('synthesizer', 'synthesizers')]
 _MAKERS_T = {t: [(s, d, next(pl for one, pl in _PARTS if one in d or pl in d)) for s, d in _OPINE_T[t]
-                 if re.search(r'maker|company|made', d) and any(one in d or pl in d for one, pl in _PARTS)]
+                 if re.search(r'maker|company', d) and any(one in d or pl in d for one, pl in _PARTS)]
              for t in (False, True)}
 _MAKER_Q = ['does {s} make good {p}', 'are {s} {p} any good', 'are {s} {p} good', 'should i buy {s} {p}',
             'is {s} a good brand for {p}', 'what do you think of {s} {p}']
+# two makers of the same part (user 2026-11-28: "Do you recommend NVidia or ATI for video cards?")
+_VERSUS_Q = ['do you recommend {a} or {b} for {p}', 'which is better, {a} or {b}', 'should i get {a} or {b} {p}',
+             '{a} or {b}, which is better', 'which makes better {p}, {a} or {b}', 'is {a} or {b} better for {p}',
+             'what is better for {p}, {a} or {b}']
+_VERSUS_A = ['Both are good. {A} is {da}, and {B} is {db}.', 'Either one! {A} is {da}, and {B} is {db}.',
+             'Tough choice! {A} is {da}, and {B} is {db}.', 'It depends on what you need. {A} is {da}, and {B} is {db}.']
+_MAKER_A = ['{S} is {d}. Lots of people liked them!', '{S} is {d}. Sounds like a good pick!',
+            "{S} is {d}. If you like that, go for it!", "I don't have opinions, but I know {S} is {d}."]
+_MAKER_MAKES_A = ['Many people liked them! {S} makes {m}.', '{S} makes {m}. A good pick!']
+_SAID_AS = {'graphics cards': ['video cards', 'graphics cards'], 'graphics chips': ['video chips', 'graphics chips']}
 
 # "I got a new TV, it's a Magnavox." Until v8 only described goods had a remark ("my brother got
 # a Game Boy"), so a brand with a kind of thing was answered with the nearest description in
@@ -1496,7 +1528,8 @@ _THINGS = [(r'\btvs\b|televisions', ['TV', 'television']), (r'\bvcrs', ['VCR']),
            (r'cameras', ['camera']), (r'modems', ['modem']), (r'sound cards', ['sound card']), (r'hard drives', ['hard drive']),
            (r'zip drives', ['Zip drive']), (r'\bmice\b', ['mouse']), (r'\bkeyboards', ['keyboard']), (r'consoles', ['game console']),
            (r'microwave', ['microwave']), (r'shavers', ['shaver']), (r'monitors', ['monitor']), (r'copiers', ['copier']),
-           (r'network cards', ['network card']), (r'processors', ['processor'])]
+           (r'network cards', ['network card']), (r'processors', ['processor']),
+           (r'graphics (?:cards|chips)|voodoo', ['graphics card', 'video card'])]
 _BRANDS = [(b, [c for rx, cs in _THINGS if re.search(rx, m.lower()) for c in cs], m) for b, m in sorted(_MAKES.items())]
 _BRANDS_T = {t: [x for x in _BRANDS if x[1] and _held(x[0]) == t] for t in (False, True)}
 _BRAND_Q = ["i got a new {c}, it's {ab}", "i just got a new {c}. it's {ab}", 'i bought {ab} {c}', 'my new {c} is {ab}',
@@ -1571,7 +1604,19 @@ def g_remark(rng, test):
         return _jstyle(pick_q(_OPINE_Q, rng, test).format(s=s), rng, test), _fill(rng.choice(a), s, d), 'remark'
     if r < 0.376:                                      # does Seagate make good hard drives?
         s, d, p = rng.choice(_MAKERS_T[test])
-        return _jstyle(pick_q(_MAKER_Q, rng, test).format(s=s, p=p), rng, test), _fill(rng.choice(_GOODS_A), s, d), 'remark'
+        said = rng.choice(_SAID_AS.get(p, [p]))
+        rivals = [x for x in _MAKERS_T[test] if x[2] == p and x[0] != s] or \
+                 [x for x in _MAKERS_T[False] + _MAKERS_T[True] if x[2] == p and x[0] != s]
+        if rivals and rng.random() < 0.3:              # NVIDIA or ATI?
+            s2, d2, _ = rng.choice(rivals)
+            q = pick_q(_VERSUS_Q, rng, test).format(a=s, b=s2, p=said)
+            a = rng.choice(_VERSUS_A).format(A=s, B=s2, da=desc_art(d), db=desc_art(d2))
+            return _jstyle(q, rng, test), a, 'remark'
+        if s in _MAKES and not test and rng.random() < 0.35:   # what it made (the tests check the description)
+            a = rng.choice(_MAKER_MAKES_A).format(S=cap(s), m=_MAKES[s])
+        else:
+            a = _fill(rng.choice(_MAKER_A), s, d)
+        return _jstyle(pick_q(_MAKER_Q, rng, test).format(s=s, p=said), rng, test), a, 'remark'
     if r < 0.481:                                      # should I get X?
         s, d = rng.choice(_GOODS_T[test])
         return _jstyle(pick_q(_GET_Q, rng, test).format(s=_with_a(s, d)), rng, test), _fill(rng.choice(_GOODS_A), _name(s), d), 'remark'
@@ -1952,11 +1997,16 @@ _THINGS = ('mermaid beach castle airport subway museum lake river bridge tower s
            'library hospital volcano desert mountain forest island lighthouse palace church temple stadium '
            'dragon giant unicorn dinosaur bear wolf penguin kangaroo camel monkey robot ghost pirate '
            'king queen cowboy train station skyscraper waterfall cave farm windmill canal market').split()
+# kinds of shops, so "are there book stores in Crystal Lake?" is not taken for a chain's "are there any
+# Walmart stores in ...": v9 answered "I don't know if there is a Book Stores in Crystal Lake."
+_SHOP_KINDS = ('book store', 'bookstore', 'grocery store', 'toy store', 'pet store', 'shoe store', 'hardware store',
+               'coffee shop', 'ice cream shop', 'pizza place', 'bakery', 'gas station', 'pharmacy', 'supermarket',
+               'shopping mall', 'movie theater', 'post office', 'restaurant')
 
 
 def _isthere_thing(rng, test):
-    t = rng.choice(_THINGS)
-    w = rng.random()
+    t = rng.choice(_SHOP_KINDS if rng.random() < 0.3 else _THINGS)
+    w = 0 if t in _SHOP_KINDS else rng.random()   # a town may have no book store; a state or country has
     x = rng.choice(_CITIES)[0] if w < 0.5 else rng.choice(_STATES) if w < 0.75 else country(rng.choice(_COUNTRIES))
     many = rng.random() < 0.25
     pl = questions.plural_of(t)
@@ -1977,7 +2027,7 @@ def _isthere_thing(rng, test):
 
 
 def g_isthere(rng, test):
-    if rng.random() < 0.2:
+    if rng.random() < 0.28:
         return _isthere_thing(rng, test)
     if rng.random() < 0.65:
         e = rng.choice(_SHOPS_T[test] or _SHOPS_T[False])
@@ -2078,6 +2128,122 @@ def _who(rng, test, kind):
     return rng.choice(held or pool)
 
 
+# ---------------------------------------------------------------- music and sport
+# "Do you like the Beatles?", "Do you know any band?", "Do you like the Bulls?", "What do you think
+# about Michael Jordan?" (user 2026-11-28: it said "I don't know anything about The Beatles" and "I
+# don't know Michael Jordan"): "do you like X" was trained only with unknown names. Little likes the
+# singers, bands, players and teams it knows (a playful answer, as a person would give) and names
+# one when asked; the Beatles, Michael Jordan and the Bulls come up first more often. A person counts
+# when the first job named is music (or sport): "singer and actor" yes, "actor and musician" no.
+_SINGS = re.compile(r'\b(singer|rapper|songwriter|vocalist)\b', re.I)
+_PLAYS = re.compile(r'\b(musician|guitarist|drummer|trumpeter|band)\b', re.I)
+_SPORT = re.compile(r'\b(basketball|baseball|football|footballer|soccer|hockey|golfer|boxer|tennis|swimmer|sprinter|'
+                    r'runner|gymnast|athletics|quarterback|shortstop|baseman|fielder|running back|wrestler|NASCAR|'
+                    r'skater|cyclist|athlete)\b', re.I)
+_OTHER = r'actor|actress|philosopher|writer|poet|novelist|politician|painter|scientist|physicist|director|producer|' \
+         r'comedian|presenter|model|dancer|youtuber|businessman|businesswoman|personality|organist|theologian|' \
+         r'mathematician|astronomer|physician'
+_NOT_MUSIC = re.compile(r'\b(%s|athlete|wrestler)\b' % _OTHER, re.I)
+_NOT_SPORT = re.compile(r'\b(%s|singer|musician|rapper)\b' % _OTHER, re.I)
+
+
+def _first(rx, other, d):
+    m, o = rx.search(d), other.search(d)
+    return m is not None and (o is None or m.start() < o.start())
+
+
+_SINGERS = [x for x in _PEOPLE if _first(_SINGS, _NOT_MUSIC, x[1])]
+_MUSICIANS = _SINGERS + [x for x in _PEOPLE if _first(_PLAYS, _NOT_MUSIC, x[1]) and x not in _SINGERS]
+_COMPOSERS = [x for x in _PEOPLE if _first(re.compile(r'\bcomposer\b'), _NOT_MUSIC, x[1]) and x not in _SINGERS]
+_ATHLETES = [x for x in _PEOPLE if _first(_SPORT, _NOT_SPORT, x[1])]
+_BANDS = [(s, a, None) for s, a in HAND.get('band', [])]
+_TEAMS = [('the ' + s, a, None) for s, a in HAND.get('team', [])]
+_FAN = {  # kind: (weight, words for "do you know any ...", pool, first choice, music or sport)
+    'band': (4, ['band', 'music band', 'famous band', 'old band', 'music group'], _BANDS, 'The Beatles', 'music'),
+    'singer': (3, ['singer', 'famous singer', 'great singer'], _SINGERS, None, 'music'),
+    'musician': (1, ['musician', 'famous musician'], _MUSICIANS, None, 'music'),
+    'composer': (1, ['composer', 'famous composer', 'classical composer'], _COMPOSERS, None, 'music'),
+    'athlete': (3, ['athlete', 'sports star', 'famous athlete', 'sports player', 'famous player'], _ATHLETES,
+                'Michael Jordan', 'sport'),
+    'team': (3, ['sports team', 'team', 'famous team', 'ball team'], _TEAMS, 'the Chicago Bulls', 'sport')}
+_LIKE_Q = {'music': ['do you like {n}', 'do you listen to {n}', 'are you a fan of {n}', 'what do you think of {n}',
+                     'do you like the music of {n}', 'do you like the songs of {n}', 'have you heard of {n}',
+                     'what do you think about {n}', 'is {n} good', 'do you enjoy {n}', 'do you love {n}'],
+           'sport': ['do you like {n}', 'are you a fan of {n}', 'what do you think of {n}', 'do you watch {n}',
+                     'do you cheer for {n}', 'have you heard of {n}', 'what do you think about {n}', 'is {n} good',
+                     'do you root for {n}', 'do you love {n}']}
+_CANT = {'music': "I can't hear music, but I know {N}. {A}", 'sport': "I can't watch games, but I know {N}. {A}"}
+# a little colour (user 2026-11-28: "weave the knowledge into more colorful language"): a song the
+# singer or band sang, a cheer with the team's short name, a word about the player; short, as always
+_TEAM_SHORT = {}
+for _s, _a in HAND.get('team', []):
+    if len(_s.split()) <= 2 and not _s.startswith(('Chicago', 'Boston', 'New', 'Los', 'Green', 'San', 'Dallas',
+                                                      'Pittsburgh', 'Detroit', 'Harlem')):
+        _TEAM_SHORT.setdefault(_a, _s)
+_SONG_SAY = ['I love {x}!', '{x} is a great song!', 'Have you heard {x}?', 'My favorite is {x}.']
+_PLAYER_SAY = ['What a player!', 'A real legend!', 'So good to watch!']
+_MUSIC_SAY = ['Great songs!', 'What a voice!', 'A real classic!']
+
+
+def _colour(rng, n, d, k):
+    if k in ('band', 'singer', 'musician') and BY['sang'].get(n):
+        return rng.choice(_SONG_SAY).format(x=rng.choice(BY['sang'][n]))
+    if k == 'team' and d in _TEAM_SHORT:
+        return 'Go %s!' % _TEAM_SHORT[d]
+    return rng.choice(_PLAYER_SAY if k == 'athlete' else _MUSIC_SAY)
+_GREAT = {'music': 'Great music! {A}', 'sport': 'A great one! {A}'}
+FAN_NAMES = sorted(set(x[0].lower().replace('the ', '') for k in _FAN for x in _FAN[k][2]))
+
+
+def _fan_pick(rng, test, pool, first):
+    if first and rng.random() < 0.25:
+        return next(x for x in pool if x[0] == first)
+    held = [x for x in pool if _held(x[0]) == test]
+    return rng.choice(held or pool)
+
+
+def _asked(n, rng):
+    return 'the ' + n[4:] if n.startswith('The ') and rng.random() < 0.7 else n
+
+
+def g_fan(rng, test):
+    k = rng.choices(list(_FAN), weights=[_FAN[x][0] for x in _FAN])[0]
+    _, words, pool, first, field = _FAN[k]
+    n, d, be = _fan_pick(rng, test, pool, first)
+    about = cap(desc_art(d)) + '.' if be is None else '%s %s %s.' % (n, be, desc_art(d))
+    if rng.random() < 0.4 and k != 'composer':   # do you know any band?
+        w = rng.choice(words)
+        aw = ('an ' if w[0] in 'aeiou' else 'a ') + w
+        qs = ['do you know any %s' % w, 'do you know %s' % aw, 'can you name %s' % aw, 'name %s' % aw,
+              'tell me %s' % aw, 'who is %s you know' % aw, 'do you know a good %s' % w]
+        q = pick_q(qs, rng, test)
+        a = rng.choice(['{N}! {A}', 'Sure. {N}. {A}', 'How about {N}? {A}', 'I like {N}. {A}'] +
+                       (['Yes! {N}. {A}', 'Yes, {N}. {A}'] if q.startswith('do you') else []))
+    else:                                         # do you like the Beatles?
+        q = pick_q(_LIKE_Q[field], rng, test)
+        if q.startswith('what do you think'):
+            a = rng.choice(['I like {N}! {A}', _GREAT[field]])
+        elif q.startswith('is '):
+            a = rng.choice(['Yes, I like {N}! {A}', 'I think so! {A}'])
+        else:
+            a = rng.choice(['Yes! {A}', 'Yes, I like {N}! {A}', 'Sure! {A}', _CANT[field]])
+        q = q.format(n=_asked(n, rng))
+    if rng.random() < 0.6:
+        a += ' ' + _colour(rng, n, d, k)
+    a = a.replace('{N}', n).replace('{A}', about).replace('!.', '!').replace('..', '.').replace('!!', '!')
+    end = ['.', ''] if q.startswith(('name', 'tell')) else ['?', '', '?']
+    return cap(q) + rng.choice(end), a[0].upper() + a[1:], 'fan'
+
+
+def fan_ok(q, gen):
+    """a liked singer, band, player or team is liked, not unknown; asked to name one, it names one it knows"""
+    g = gen.lower()
+    if q.lower().startswith(('do you know a', 'can you name', 'name a', 'tell me a', 'who is a')) and \
+            not q.lower().startswith(('do you know about', 'do you know anything')):
+        return any(n in g for n in FAN_NAMES)
+    return not any(x in g for x in ("don't know", 'never heard', 'do not know'))
+
+
 def g_know(rng, test):
     w = rng.random()
     kind = rng.choice(['person', 'character', 'character'])
@@ -2119,7 +2285,7 @@ def g_know(rng, test):
 
 # reverse: what did X write / invent / direct / paint
 BY = collections.defaultdict(lambda: collections.defaultdict(list))
-for _r in ('wrote', 'invented', 'directed', 'painted', 'discovered'):
+for _r in ('wrote', 'invented', 'directed', 'painted', 'discovered', 'sang'):
     for _s, _a in REL.get(_r, []):
         if ' and ' not in _a:
             BY[_r][_a].append(_s)
@@ -2134,6 +2300,8 @@ REV_T = {
                  'what is a famous painting by {p}'], ['{P} painted {x}.', '{X}.']),
     'discovered': (['what did {p} discover', 'what was discovered by {p}', 'name a discovery of {p}',
                     'what is {p} known for discovering'], ['{P} discovered {x}.', '{X}.']),
+    'sang': (['what songs did {p} sing', 'name a song by {p}', 'what is a famous song by {p}', 'which songs did {p} sing',
+              'what are some songs by {p}', 'what is a good song by {p}'], ['{P} sang {x}.', '{X}.']),
 }
 
 
@@ -2148,7 +2316,7 @@ def g_modern_rev(rng, test):
     x = questions.list_and(things)
     qs, ans = REV_T[r]
     q = pick_q(qs, rng, test).format(p=typed(p, rng))
-    a = rng.choice(ans).format(p=p, P=cap(p), x=x, X=cap(x))
+    a = rng.choice(ans).format(p=p, P=cap(p), x=x, X=cap(x)).replace('..', '.').replace('!.', '!')
     return q, a, 'modern'
 
 
@@ -2272,10 +2440,19 @@ _ME = ["i'm {n}", 'i am {n}', 'my name is {n}', "my name's {n}", 'this is {n}', 
        "it's {n}", 'you can call me {n}']
 _ME_FORMAL = ['my name is {n}', 'i am {n}', 'allow me to introduce myself, i am {n}', 'let me introduce myself, my name is {n}',
               'may i introduce myself? i am {n}']
-_ME_A = ['Nice to meet you, {n}!', 'Hi, {n}! Nice to meet you.', "Hello, {n}! I'm Little.", "Nice to meet you, {n}! I'm Little.",
-         'Hi, {n}! What would you like to know?']
-_ME_A_FORMAL = ['Pleased to meet you, {n}.', 'It is a pleasure to meet you, {n}.', 'How do you do, {n}? I am Little.',
-                'Pleased to meet you, {n}. How may I help you?']
+# The name itself is the program's (little_hear in little.c, user 2026-11-28): it keeps a very common
+# first name it is sure of and shows it for {name} ("friend" if none); "what is my name?" is
+# {yourname}, which says the name or that Little does not know it. So the network never copies a
+# name from the question ("I'm sick" -> "Hello, sick!"), and only now and then greets with {name}.
+_ME_A = ['Nice to meet you, {name}!', 'Hi, {name}! Nice to meet you.', "Hello, {name}! I'm Little."]
+_ME_A_PLAIN = ['Nice to meet you!', "Nice to meet you! I'm Little.", 'Hi! Nice to meet you. What would you like to know?',
+               "Hello! I'm Little."]
+_ME_A_FORMAL = ['Pleased to meet you.', 'It is a pleasure to meet you.', 'How do you do? I am Little.',
+                'Pleased to meet you. How may I help you?']
+
+
+def _met(rng, formal):
+    return rng.choice(_ME_A_FORMAL if formal else _ME_A if rng.random() < 0.4 else _ME_A_PLAIN)
 _ME_REST = ['Nice to meet you.', "I'm Little.", 'What would you like to know?', "Nice to meet you. I'm Little."]
 _ME_REST_FORMAL = ['It is a pleasure to meet you.', 'Pleased to meet you.', 'How may I help you?']
 _NICE = [(['nice to meet you', 'nice meeting you', 'good to meet you', 'glad to meet you', "it's nice to meet you",
@@ -2296,7 +2473,7 @@ _THERE = (['are you there', 'anyone there', 'is anybody there', 'hello, are you 
 _AGAIN = (['hello again', 'hi again', "i'm back", 'i am back', "it's me again", 'back again', 'long time no see',
            'nice to see you again', 'good to see you', 'nice to see you', 'good to see you again', 'we meet again'],
           ['Welcome back!', 'Nice to see you again!', 'Welcome back! What would you like to know?', 'Good to see you too!'])
-_REMEMBER = (['do you remember me', 'remember me', 'have we met before', 'do you know who i am'],
+_REMEMBER = (['do you remember me', 'remember me', 'have we met before', 'do you remember me from before'],
              ["I don't remember earlier chats, but it's nice to see you!", "I forget everything when I'm switched off, but hello!"])
 _BYE = [  # wordings, replies, weight
     (['bye', 'bye bye', 'bye-bye', 'bye now', 'see you', 'see ya', 'see you later', 'see you soon', 'later', 'catch you later',
@@ -2404,10 +2581,9 @@ for _w in _FOREIGN:
 _WORLD = (['hello world', 'hello, world'], ['Hello, world! Every first program says that.',
                                             'Hello, world! That is what a first program prints.'])
 _MYNAME = ['what is my name', "what's my name", 'do you remember my name', 'who am i', 'do you know my name', 'say my name',
+           'what is my name again', "what's my name again", 'do you know who i am', 'tell me my name', 'what was my name again',
            'what did i say my name was']
-_MYNAME_A = ['Your name is {n}.', "You're {n}!", 'You told me your name is {n}.', 'You are {n}.']
-_NONAME_A = ["I don't know your name yet. What is it?", "You haven't told me your name. What is it?",
-             "I don't know it yet. What's your name?"]
+_MYNAME_A = ['{yourname}', '{yourname}', 'Let me see. {yourname}']     # the program says the name, or that it has none
 GREET_INFO = {}       # (question, answer) -> (what kind of turn, a word the reply must say), for eval_set
 _INTROS = set()       # the answers to introductions, which must not stand before "I don't know your name"
 
@@ -2482,10 +2658,11 @@ def g_greet(rng, test):
             a = back + '! ' + ans + rng.choice((_ASK_BACK_FORMAL if f else _ASK_BACK) + _AFTER)
             q, cat = _gstyle(g + _sep(rng) + h, rng, test, '?'), 'how'
         elif w < 0.75:
-            need, me = _intro(rng, test, f and rng.random() < 0.7)
-            rest = _ME_REST_FORMAL if ' ' in need else _ME_REST
-            a = back.split(',')[0] + ', ' + need + ('. ' if ' ' in need else '! ') + rng.choice(rest)
-            q, cat = _gstyle(g + _sep(rng) + me, rng, test, '.', need), 'intro'
+            who, me = _intro(rng, test, f and rng.random() < 0.7)
+            formal = ' ' in who
+            a = back.split(',')[0] + ('. ' if formal else ', {name}! ' if rng.random() < 0.4 else '! ') + \
+                rng.choice(_ME_REST_FORMAL if formal else _ME_REST)
+            q, cat = _gstyle(g + _sep(rng) + me, rng, test, '.', who), 'intro'
             _INTROS.add(a)
         elif w < 0.88:
             forms, ans = _NICE[f]
@@ -2502,9 +2679,9 @@ def g_greet(rng, test):
         elif w < 0.4:
             q, a, cat = _gstyle(_last(_HOW_DO[0], rng, test), rng, test, '?'), rng.choice(_HOW_DO[1]), 'how'
         elif w < 0.62:
-            need, q = _intro(rng, test, rng.random() < 0.3)
-            a = rng.choice(_ME_A_FORMAL if ' ' in need else _ME_A).format(n=need)
-            q, cat = _gstyle(q, rng, test, '.', need), 'intro'
+            who, q = _intro(rng, test, rng.random() < 0.3)
+            a = _met(rng, ' ' in who)
+            q, cat = _gstyle(q, rng, test, '.', who), 'intro'
             _INTROS.add(a)
         elif w < 0.72:
             forms, ans = rng.choice(_NICE)
@@ -2587,15 +2764,13 @@ def g_greet2(rng, test):
         forms, ans, _ = rng.choices(_FEEL, weights=[x[2] for x in _FEEL])[0]
         q, a, cat = _gstyle(_last(forms, rng, test), rng, test, '.'), rng.choice(ans), 'feel'
     elif r < 0.85:
-        need, q1 = _intro(rng, test, False)
-        intro = (_gstyle(q1, rng, test, '.', need), rng.choice(_ME_A).format(n=need))
+        who, q1 = _intro(rng, test, False)
+        intro = (_gstyle(q1, rng, test, '.', who), _met(rng, False))
         prev = [intro] + [_side(rng, test) for _ in range(rng.choice([0, 0, 1, 2]))]
-        q, a, cat = _gstyle(_last(_MYNAME, rng, test), rng, test, '?'), rng.choice(_MYNAME_A).format(n=need), 'myname'
-        if len(_turns(prev)) + len(q) + len(a) + 2 > MULTI_LEN:
-            prev = [intro]                                 # the name must stay in the context
+        q, a, cat = _gstyle(_last(_MYNAME, rng, test), rng, test, '?'), rng.choice(_MYNAME_A), 'myname'
     else:
         prev = [s for s in (_side(rng, test) for _ in range(rng.choice([0, 1, 1, 2]))) if s[1] not in _INTROS]
-        q, a, cat = _gstyle(_last(_MYNAME, rng, test), rng, test, '?'), rng.choice(_NONAME_A), 'noname'
+        q, a, cat = _gstyle(_last(_MYNAME, rng, test), rng, test, '?'), rng.choice(_MYNAME_A), 'myname'
     q, a = _fit(prev, q, a, rng)
     if test:
         GREET_INFO[(q, a)] = (cat, need)
@@ -2618,9 +2793,8 @@ _GREET_WORDS = {   # for the tests: a reply of each kind says one of these
     'sorry': ('all right', 'alright', 'no problem', 'no worries', "don't worry", 'no apology', 'no need', 'okay', "it's ok",
               'not at all', 'yes?', 'how can i help', 'what is it', 'what would you like'),
     'feel': ('glad', 'good', 'great', 'sorry', 'hope', 'rest', 'better', 'joke', 'riddle', 'story', 'wonderful',
-             'happy for you', 'hang in'),
+             'happy for you', 'hang in', 'get well'),
     'world': ('world',),
-    'noname': ("don't know", "haven't told", 'not know'),
 }
 
 
@@ -2633,7 +2807,9 @@ def greet_ok(q, gen, refs):
         return False
     if need and need.lower() not in g:
         return False
-    if cat in ('wish', 'foreign', 'myname'):
+    if cat == 'myname':                                   # the program says the name, or that it has none
+        return '{yourname}' in g
+    if cat in ('wish', 'foreign'):
         return True
     words = _GREET_WORDS[cat] + (_GREET_WORDS['greet'] if cat == 'intro' else ())
     if cat == 'greet':
@@ -2851,7 +3027,7 @@ _WHO_D = dict(REL.get('who_was', []) + REL.get('who_is', []))
 _WAS = set(s for s, _ in REL.get('who_was', []))
 _HIM = {'he': 'him', 'she': 'her'}
 _ELSE = {'wrote': ('write', 'wrote'), 'invented': ('invent', 'invented'), 'directed': ('direct', 'directed'),
-         'painted': ('paint', 'painted'), 'discovered': ('discover', 'discovered')}
+         'painted': ('paint', 'painted'), 'discovered': ('discover', 'discovered'), 'sang': ('sing', 'sang')}
 _ELSE_Q = ['what else did {he} {v}', 'did {he} {v} anything else', 'what other things did {he} {v}',
            'and what else did {he} {v}', 'anything else {he} {v2}']
 _BORN_Q = ['when was {he} born', 'what year was {he} born', 'and when was {he} born', 'when was {he} born again',
@@ -3125,6 +3301,153 @@ def g_dialog(rng, test):
 
 
 
+# ---------------------------------------------------------------- other languages and accents (v10)
+# Since v10 Little reads any text (letters.py): the accented letters the PC's text screen has
+# (é, ü, ñ ...) are letters of their own, and a run of another alphabet's letters is one sign. Little
+# only speaks English, so text in another language gets "Sorry, I only speak English." It names the
+# language only where the sign says it for sure (kana Japanese, hangul Korean, Greek, Hebrew, Thai),
+# and greets back when the text starts with a greeting it knows (_FOREIGN). The facts are built in
+# ASCII; names whose English spelling has accents the screen can show are written with them
+# (facts/accents.lst, by accents.py), and asked about with or without them.
+ACCENT = {}
+for _line in open(os.path.join(questions.FACTS, 'accents.lst'), encoding='utf-8'):
+    _p, _a = _line.rstrip('\n').split('\t')
+    ACCENT[_p] = _a
+_ACC_FIRST = collections.defaultdict(list)
+for _p in sorted(ACCENT, key=len, reverse=True):
+    _ACC_FIRST[_p.split()[0]].append(_p)
+_CAPWORD = re.compile(r"[A-Z][A-Za-z-]*")
+
+
+def accent(s):
+    """every name in s with its accented spelling: 'Pele scored' -> 'Pelé scored'"""
+    for w in set(_CAPWORD.findall(s)) & _ACC_FIRST.keys():
+        for p in _ACC_FIRST[w]:
+            if p in s:
+                s = re.sub(r'(?<![A-Za-z])%s(?![A-Za-z])' % re.escape(p), ACCENT[p], s)
+    return s
+
+
+ACC_FACTS = [(_r, _s, _a) for _r in sorted(MODERN_T) for _s, _a in REL.get(_r, [])
+             if accent(_s) != _s or accent(_a) != _a]
+
+
+def g_accent(rng, test):
+    """a fact about a name with accents (the answer gets them in sample())"""
+    r, s, a = rng.choice(ACC_FACTS)
+    q, a2 = modern_qa(r, s, a, rng, test)
+    return q, a2, 'accent'
+
+
+def accent_ok(q, gen, refs):
+    """every accented name of the answer written with its accents"""
+    names = [v for v in ACCENT.values() if v in refs[0]]
+    return all(v in gen for v in names)
+
+
+FOREIGN_TEXT = collections.defaultdict(list)
+for _line in open(os.path.join(questions.FACTS, 'foreign.lst'), encoding='utf-8'):
+    if _line.strip() and not _line.startswith('#'):
+        _l, _t = _line.rstrip('\n').split('\t')
+        FOREIGN_TEXT[_l].append(_t)
+LANGS = sorted(FOREIGN_TEXT)
+_SIGN = dict(zip(letters.MARK, letters.SCRIPTS))
+_SURE = {'kana': 'Japanese', 'Hangul': 'Korean', 'Greek': 'Greek', 'Hebrew': 'Hebrew', 'Thai': 'Thai'}
+_LATIN_LANGS = [l for l in LANGS if not any(c in letters.MARK for c in letters.inner(FOREIGN_TEXT[l][0]))]
+_SCRIPT_LANGS = [l for l in LANGS if l not in _LATIN_LANGS]
+_ONLY = ['Sorry, I only speak English.', 'Sorry, I only speak English.', "I'm sorry, I only speak English.",
+         'Sorry, I only speak English. Can you ask me in English?']
+_NAMED = ["Sorry, I don't speak {l}. I only speak English.", "I'm sorry, I don't speak {l}. I only speak English."]
+_WRAP_Q = ['what does {x} mean', 'what is {x} in english', 'can you read this: {x}', 'translate {x}',
+           'what does this say: {x}', 'what language is {x}', 'what does {x} mean in english']
+_WRAP_A = ["Sorry, I only speak English, so I don't know what that means.", "I don't know. I only speak English.",
+           "Sorry, I can't read that. I only speak English."]
+_WHICH_A = ['That looks like {l}. Sorry, I only speak English.', "It's {l}, I think. I don't speak it, I only speak English."]
+_SPEAK_Q = ['do you speak {l}', 'can you speak {l}', 'do you know {l}', 'can you talk in {l}', 'do you understand {l}',
+            'are you able to speak {l}']
+_SPEAK_YES = ['Yes! English is the only language I speak.', 'Yes, I speak English. It is the only language I know.']
+_SPEAK_NO = ['No, sorry. I only speak English.', "No, I don't speak {l}. I only speak English."]
+_MANY_Q = ['what languages do you speak', 'how many languages do you speak', 'what language do you speak',
+           'do you speak other languages', 'which languages do you know']
+_MANY_A = ['I only speak English.', 'Just English.', 'Only English. One language is plenty for a little computer!']
+_GREET_AT = sorted(_FOREIGN, key=lambda x: -len(x[0]))
+
+
+def sure_language(text, latin=False):
+    """the language that text in other letters is in for sure, or None; latin: Latin letters
+    around it may be English ("what does ... mean")"""
+    i = letters.inner(text)
+    signs = set(_SIGN[c] for c in i if c in letters.MARK)
+    if not signs or (not latin and re.search(r'[A-Za-z]', i)):
+        return None
+    if 'kana' in signs and signs <= {'kana', 'Han'}:
+        return 'Japanese'
+    return _SURE.get(signs.pop()) if len(signs) == 1 else None
+
+
+def _greeted(text):
+    """the greeting a Latin text starts with, as written there ('Buenos días'), or None"""
+    p = letters.plain(letters.inner(text)).lower()
+    for w, _, _, _ in _GREET_AT:
+        if p.startswith(w) and not p[len(w):len(w) + 1].isalpha():
+            return text[:len(w)][:1].upper() + text[1:len(w)]
+    return None
+
+
+def g_lang(rng, test):
+    r = rng.random()
+    if r < 0.6:                                           # Bonjour, comment ça va ? / 你好！
+        l = rng.choice(LANGS)
+        texts = FOREIGN_TEXT[l]
+        t = rng.choice(texts[-3:] if test else texts[:-3])
+        if not test and rng.random() < 0.1:               # two languages at once
+            l2 = rng.choice([x for x in LANGS if x != l])
+            t = t + ' ' + rng.choice(FOREIGN_TEXT[l2][:-3])
+        lang, hi = sure_language(t), _greeted(t)
+        if lang and rng.random() < 0.5:
+            a = rng.choice(_NAMED).format(l=lang)
+        elif hi and rng.random() < 0.6:
+            a = '%s! %s' % (hi, rng.choice(_ONLY))
+        else:
+            a = rng.choice(_ONLY)
+        if not test and rng.random() < 0.2:
+            t = t.rstrip('.!?？！。 ')
+        return t, a, 'lang'
+    if r < 0.8:                                           # what does 谢谢 mean?
+        l = rng.choice(_SCRIPT_LANGS)
+        texts = FOREIGN_TEXT[l]
+        x = rng.choice(texts[-3:] if test else texts[:-3]).rstrip('.!?？！。؟ ')
+        form = _last(_WRAP_Q, rng, test)
+        lang = sure_language(x)
+        if 'language' in form:
+            a = rng.choice(_WHICH_A).format(l=lang) if lang else "I'm not sure. I only speak English."
+        else:
+            a = rng.choice(_WRAP_A)
+        return _gstyle(form.format(x=x), rng, test, '?'), a, 'lang'
+    if r < 0.95:                                          # do you speak French?
+        l = rng.choice(LANGS + ['English'] * 4)
+        q = _gstyle(_last(_SPEAK_Q, rng, test).format(l=l), rng, test, '?', l)
+        return q, rng.choice(_SPEAK_YES if l == 'English' else _SPEAK_NO).format(l=l), 'lang'
+    return _gstyle(_last(_MANY_Q, rng, test), rng, test, '?'), rng.choice(_MANY_A), 'lang'
+
+
+_LANG_WORDS = set(LANGS + [x[2] for x in _FOREIGN])
+
+
+def lang_ok(q, gen):
+    """says it only speaks English (yes to English); names no language but the one it is sure of
+    or was asked about"""
+    g, ql = gen.lower(), q.lower()
+    words = set(re.findall(r'[a-z]+', ql))
+    if re.search(r'(speak|know|understand|talk in) english', ql):
+        return g.startswith('yes') and 'english' in g
+    if re.search(r'languages|language do you', ql):
+        return 'english' in g and not g.startswith('yes')
+    allowed = set(l for l in _LANG_WORDS if l.lower() in words) | {sure_language(q, True), 'English'}
+    named = set(l for l in _LANG_WORDS if l in gen)
+    return 'english' in g and ('only' in g or 'just' in g) and named <= allowed and not g.startswith('yes')
+
+
 # ---------------------------------------------------------------- mixture
 GENS = [  # name, function, share of the samples
     ('old', None, 0.429),           # everything questions.py makes, in its proportions (one-off facts cut 2026-11-25)
@@ -3146,6 +3469,9 @@ GENS = [  # name, function, share of the samples
     ('place', g_place, 0.02),
     ('isthere', g_isthere, 0.01),    # is there a Barnes and Noble (or a castle) in Chicago? the asked place said again
     ('know', g_know, 0.0095),
+    ('fan', g_fan, 0.005),
+    ('accent', g_accent, 0.004),     # v10: who was Pelé? -> the name with its accents (asked with or without)
+    ('lang', g_lang, 0.006),         # v10: 你好！ / Bonjour, ça va ? / do you speak French? -> Sorry, I only speak English.
     ('mine', g_mine, 0.004),         # Little's own imaginary 1990s things: a Magnavox TV from Best Buy
     ('faith', g_faith, 0.002),       # religious figures: anything past who they are
     ('modern_rev', g_modern_rev, 0.03),
@@ -3156,7 +3482,7 @@ GENS = [  # name, function, share of the samples
     ('teens', g_teens, 0.009),         # 221 pairs, memorized at 0.02
     ('assistant', g_assistant, 0.015),  # 0.007 until v6 (~114 sightings each in 4 h), now ~230; everyday questions answered by a helper (assistant_talk.py)
     ('shell', g_shell, 0.01),        # how do I list the hidden files? -> Type: ls -a (v8, facts/shell.lst)
-    ('read', g_read, 0.09),          # 0.12 until v6, 0.11 until v7, 0.10 until v8; the jokes', the greetings', then shell's share came from here
+    ('read', g_read, 0.08),          # 0.12 until v6, 0.11 until v7, 0.10 until v8, 0.09 until v9c; the jokes', the greetings', shell's, then v10's accent and lang shares came from here
     ('follow', g_follow, 0.045),     # a question about the answer before it (v8: three turns in a 512-letter context)
     ('ignore', g_ignore, 0.035),     # earlier turns that have nothing to do with the question
     ('dialog', g_dialog, 0.006),
@@ -3178,19 +3504,34 @@ def sample(rng, test=False, kind=None):
         q, a, k = fn(rng, test)
         if q is None:
             return q, a, k
+        if name not in BOOKISH:
+            a = accent(a)
         if name in MULTI_KINDS:                  # turns before the question: checked by _fit()
+            turns = q.split('\n')               # q1, a1, q2, a2, ..., the question: Little's answers accented
+            q = '\n'.join(accent(t) if i % 2 else t for i, t in enumerate(turns))
             last = q.rsplit('\n', 1)[-1]
-            if len(last) <= MAXQ and all(32 <= ord(c) <= 126 for c in q.replace('\n', '') + a):
+            if len(last) <= MAXQ and inside(q.replace('\n', '') + a):
                 return q, a, k
             continue
-        if not test and name not in questions.NO_MISSPELL + ('greet', 'shell') and rng.random() < questions.MISSPELL:
+        if not test and name not in questions.NO_MISSPELL + ('greet', 'shell', 'lang') and rng.random() < questions.MISSPELL:
             q = questions.misspell(q, rng)
         if name in ('modern', 'modern_rev', 'who_rev', 'hand', 'names', 'detail', 'inplace', 'place', 'isthere', 'mine'):
             q = style(q, rng, test)
         elif name in ('cantknow', 'clock', 'tools', 'notool', 'body', 'chat', 'faith', 'assistant', 'shell'):
             q = style(q, rng, test, typos=False)
-        if len(q) <= MAXQ and len(q) + len(a) + 2 <= CTX and all(32 <= ord(c) <= 126 for c in q + a):
+        if not test and rng.random() < 0.4:      # names typed with their accents, or (as most do) without
+            q = accent(q)
+        q = letters.inner(q)
+        if len(q) <= MAXQ and len(q) + len(a) + 2 <= CTX and inside(q + a):
             return q, a, k
+
+
+BOOKISH = ('story', 'talk', 'read')
+
+
+def inside(s):
+    """only letters the network has (no line ends)"""
+    return all(c in letters.TOKEN and c != '\n' for c in s)
 
 
 def _echoed(a, q):
@@ -3210,7 +3551,7 @@ def eval_set(n_per_kind=60, seed=321):
     rng = random.Random(seed)
     out, seen = [], set()
     have = set(g[0] for g in GENS)
-    for name in ('modern', 'modern_rev', 'who_rev', 'hand', 'names', 'detail', 'cantknow', 'clock', 'tools', 'notool', 'jokes', 'remark', 'body', 'inplace', 'place', 'isthere', 'know', 'faith', 'follow', 'ignore', 'greet', 'greet2', 'shell'):
+    for name in ('modern', 'modern_rev', 'who_rev', 'hand', 'names', 'detail', 'cantknow', 'clock', 'tools', 'notool', 'jokes', 'remark', 'body', 'inplace', 'place', 'isthere', 'know', 'fan', 'faith', 'follow', 'ignore', 'greet', 'greet2', 'shell', 'accent', 'lang'):
         if name not in have:
             continue
         want = n_per_kind * 3 if name == 'modern' else n_per_kind * 2 if name == 'shell' else n_per_kind // 2 if name in ('cantknow', 'greet2') else n_per_kind

@@ -2,15 +2,17 @@
 (Python 2.4 or later).
 
   python3 cmpdump.py A.dump B.dump [C.dump ...]
+  VOCAB=97 python3 cmpdump.py ...     for a network from before v10 (148 tokens since)
 
 For each file after the first: for how many letters the best letter is the
 same as in A, the largest score difference until then, and where they part,
 how close the best two letters of A were there.
 """
+import os
 import sys
 import array
 
-VOCAB = 97
+VOCAB = int(os.environ.get('VOCAB', '148'))
 
 
 def load(name):

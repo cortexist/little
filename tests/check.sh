@@ -15,11 +15,19 @@ fail() {
 
 same_scores() {         # same_scores A.dump B.dump WHAT
     if [ -s "$1" ] && cmp -s "$1" "$2"; then
-        echo "the same scores for all $(($(wc -c < "$1") / 388)) letters"
+        echo "the same scores, $(wc -c < "$1") bytes of them"
     else
         fail "$3 differ"
     fi
 }
+
+echo "== typed text as the network's letters, against training/letters.py"
+./letters < letters.txt > out/letters.txt
+if cmp -s out/letters.txt letters.out; then
+    echo "the same letters for all $(wc -l < letters.out) lines"
+else
+    fail "letters differ from letters.out"
+fi
 
 echo "== MMX loops against plain C, on random numbers"
 ./selftest > out/selftest.txt || fail "selftest"
@@ -54,6 +62,13 @@ else
     head -n 3 conv.txt > out/chat-q.txt
     ./little -b -m "$MODEL" 0 < out/chat-q.txt > out/chat-a.txt
     "$PYTHON3" chat_smoke.py out/chat-q.txt out/chat-a.txt ./little -m "$MODEL" 0 || fail "chat screen"
+fi
+
+echo "== the chat screen with wide and accented letters"
+if ! command -v "$PYTHON3" > /dev/null 2>&1; then
+    echo "(needs Python 3, skipped)"
+else
+    "$PYTHON3" chat_wide.py ./little -m "$MODEL" 0 || fail "wide letters on the chat screen"
 fi
 
 if [ $failed -eq 0 ]; then

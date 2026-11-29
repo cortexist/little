@@ -15,7 +15,7 @@ src, dst = sys.argv[1], sys.argv[2]
 b = open(src, 'rb').read()
 if b[:4] != b'LTL1':
     sys.exit('%s is not a Little weight file' % src)
-D, L, H, HID, CTX, VOCAB, bits, _ = struct.unpack('<8H', b[4:20])
+D, L, H, HID, CTX, VOCAB, bits, _, born = struct.unpack('<8HI', b[4:24])
 if bits != 4:
     sys.exit('%s has %d-bit layer weights already' % (src, bits))
 at = 24
@@ -29,7 +29,7 @@ def take(n):
 
 
 blocks = []
-for kind, *shape in weights.layout(D, L, HID, CTX):
+for kind, *shape in weights.layout(D, L, HID, CTX, VOCAB):
     if kind == 'g':
         blocks.append(take(D * 4))
         continue
@@ -49,4 +49,4 @@ for kind, *shape in weights.layout(D, L, HID, CTX):
     blocks.append((scales, bytes(out)))
 if at != len(b):
     sys.exit('%s has the wrong size' % src)
-weights.write(dst, D, L, H, HID, CTX, blocks, bits=8)
+weights.write(dst, D, L, H, HID, CTX, blocks, bits=8, born=born, vocab=VOCAB)

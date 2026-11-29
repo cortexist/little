@@ -41,7 +41,7 @@ int main(int argc, char **argv)
         if (c == '\n')
             tok[n++] = LITTLE_END;
         else if (c >= 32 && c < 127)
-            tok[n++] = LITTLE_TOKEN(c);
+            tok[n++] = little_token(c);
     fclose(f);
     if (n < LETTERS || little_ctx < LETTERS) {
         fprintf(stderr, "the text or the context is shorter than %d letters\n", LETTERS);

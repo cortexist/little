@@ -3,8 +3,9 @@
   python3 weights.py info FILE      show a file's network shape
 
 "LTL1", then eight little-endian 16-bit numbers: width D, layers L, heads
-H, hidden HID, context CTX, vocabulary, bits per layer weight (4 or 8), 0,
-then four zero bytes. Then, each block padded to 8 bytes so the program
+H, hidden HID, context CTX, vocabulary (97 ASCII letters, since v10 148: see
+letters.py), bits per layer weight (4 or 8), 0, then when the training
+finished (32 bits, seconds since 1970, 0 if not known). Then, each block padded to 8 bytes so the program
 can use the weights in place:
   letters table (VOCAB x D), positions table (CTX x D),
   for each layer: gains, q, k, v, o (D x D), gains, f1 (HID x D), f2 (D x HID),
@@ -17,16 +18,16 @@ stored plus 8 (see pack4). Gains are D float32."""
 import struct
 import sys
 
-VOCAB = 97
+VOCAB = 148                 # since v10 (letters.VOCAB); files before have 97
 
 
 def _pad(b):
     return b + b'\0' * (-len(b) % 8)
 
 
-def layout(D, L, HID, CTX):
+def layout(D, L, HID, CTX, vocab=VOCAB):
     """The blocks of a file in order: ('t', rows, cols, layer?) or ('g',)."""
-    out = [('t', VOCAB, D, False), ('t', CTX, D, False)]
+    out = [('t', vocab, D, False), ('t', CTX, D, False)]
     for _ in range(L):
         out += [('g',)] + [('t', D, D, True)] * 4 + [('g',), ('t', HID, D, True), ('t', D, HID, True)]
     return out + [('g',)]
@@ -41,10 +42,11 @@ def pack4(q):
     return words.astype('<u2').tobytes()
 
 
-def write(path, D, L, H, HID, CTX, blocks, bits=8):
+def write(path, D, L, H, HID, CTX, blocks, bits=8, born=0, vocab=VOCAB):
     """blocks follow layout(): (scales, weights) byte strings for a table,
-    float32 bytes for gains. Layer weights are already packed for bits."""
-    want = layout(D, L, HID, CTX)
+    float32 bytes for gains. Layer weights are already packed for bits.
+    born: when the training finished, in seconds since 1970 (0: not known)."""
+    want = layout(D, L, HID, CTX, vocab)
     if len(blocks) != len(want):
         raise ValueError('expected %d blocks, got %d' % (len(want), len(blocks)))
     step = 16 if bits == 4 else 8
@@ -52,7 +54,7 @@ def write(path, D, L, H, HID, CTX, blocks, bits=8):
         raise ValueError('bits must be 4 or 8; width per head and context multiples of 8; '
                          'width and hidden multiples of %d' % step)
     with open(path, 'wb') as f:
-        f.write(b'LTL1' + struct.pack('<8H', D, L, H, HID, CTX, VOCAB, bits, 0) + b'\0' * 4)
+        f.write(b'LTL1' + struct.pack('<8HI', D, L, H, HID, CTX, vocab, bits, 0, born))
         for (kind, *shape), b in zip(want, blocks):
             if kind == 't':
                 rows, cols, layer = shape

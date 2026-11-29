@@ -53,7 +53,7 @@ int main(int argc, char **argv)
         if (c == '\n')
             tok[n++] = LITTLE_END;
         else if (c >= 32 && c < 127)
-            tok[n++] = LITTLE_TOKEN(c);
+            tok[n++] = little_token(c);
     fclose(f);
     if (n < little_ctx) {
         fprintf(stderr, "the text has %d letters; this network needs %d\n", n, little_ctx);
