@@ -1,0 +1,3 @@
+# The user's places that are not one place in a town (the rest come from sources/past-places.txt, places.py).
+# Format: question | question | ... => answer | answer | ...
+did motorola have an office in libertyville | where was motorola in illinois | what big company was in libertyville | was motorola in libertyville => Motorola had a big office in Libertyville, Illinois.

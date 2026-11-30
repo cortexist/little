@@ -1,0 +1,8 @@
+# More wordings for the questions in ../talk.txt, for training only (the last question there
+# stays the test wording). Written by hand (2026-11-29), after v10 missed "Got a name?" and
+# "What's your name, buddy?". The wordings the user typed are not here: they are in
+# ../../asked.txt, which scores how well the network carries these over to new ones.
+what is your name => what do I call you | have you got a name | may I know your name | tell me what your name is | what are you named | what is your name again | can you tell me your name | how do I call you | what do your friends call you | your name | name please | and your name | what's your name again | who is this | do you have a name or what | is your name little
+who are you => who are you exactly | what exactly are you | so who are you | what are you exactly | tell me who you are | say who you are | what is little | who is little | what am I talking to | describe yourself | what is this program | are you a computer program | what kind of thing are you | are you a language model
+are you a large language model => are you a large language model too | are you an llm too | are you one of the big ones | are you chatgpt | are you gpt | are you a big model | are you like the big ais | are you smart like chatgpt
+what is a large language model => what's an llm | what is a big language model | what are llms | explain large language models | what's a large language model | what is a language model | llm means what

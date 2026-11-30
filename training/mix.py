@@ -38,6 +38,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import letters  # noqa: E402
+import places  # noqa: E402
 import questions  # noqa: E402
 from questions import art, cap, pick_q, style  # noqa: E402
 
@@ -60,6 +61,19 @@ for _file in ('everyday.tsv', 'modern.tsv'):
             _hand.add((_r, _s.lower()))
             if _file == 'everyday.tsv':
                 HAND[_r].append((_s, _a))
+# the user's places (places.py, since v11): where each is and its state, as hand facts; a chain
+# or a kind of store ("Woodman's Market", "Travel Center") is asked "where is there one" (one_in)
+for _p, _t, _st in places.read():
+    for _n in ([_p] + places.ALIASES.get(_p, [])) if _p and _p not in places.COMPANIES else []:
+        if _n in places.CHAINS:
+            _rows = [('one_in', places.CHAINS[_n], '%s, %s' % (_t, _st))]
+        else:
+            _rows = [('place_town', _n, '%s, %s' % (_t, _st)), ('place_state', _n, _st)]
+        for _r, _s, _a in _rows:
+            if (_r, _s.lower()) not in _hand or _r == 'one_in':
+                REL[_r].append((_s, _a))
+                HAND[_r].append((_s, _a))
+                _hand.add((_r, _s.lower()))
 HAND_SET = set((_r, _s) for _r in HAND for _s, _ in HAND[_r])
 # religious figures: one short answer each (relation faith, everyday.tsv) and nothing else, so no
 # birth years, no "who wrote the Torah", no Hindu gods filed as story characters (g_faith says the rest)
@@ -371,6 +385,11 @@ MODERN_T.update({
     'place_state': (['which state is {s} in', 'where is {s}', 'in which state is {s}', 'what state is {s} in',
                      'in what state is {s}'],
                     ['{A}.', '{S} is in {a}.']),
+    'place_town': (['where is {s}', 'what town is {s} in', 'which town is {s} in', 'where can I find {s}',
+                    'in what town is {s}'],
+                   ['In {a}.', '{S} is in {a}.', 'It is in {a}.']),
+    'one_in': (['where is there {an}{s}', 'where can I find {an}{s}', 'do you know {an}{s}', 'where is {an}{s}'],
+               ['There is one in {a}.', 'There is {an}{s} in {a}.']),
     'volcano_country': (['which country is {s} in', 'where is {s}', 'in which country is the volcano {s}',
                          'what country is {s} in'],
                         ['{A}.', '{S} is in {a}.']),
@@ -385,7 +404,8 @@ def modern_qa(r, s, a, rng, test):
         a = short(a)
     f = dict(s=s, S=cap(s), t=t, T=cap(t) if t else '', a=a, A=cap(a), d=desc_art(a), D=cap(desc_art(a)),
              w=water(a), y=year_of(s) or '',
-             ar=('an ' if s[0].lower() in 'aeiou' else 'a ') if t else '')
+             ar=('an ' if s[0].lower() in 'aeiou' else 'a ') if t else '',
+             an='an ' if s[0].lower() in 'aeiou' else 'a ')
     qs, ans = MODERN_T[r]
     if r == 'world_cup' and 'Women' in s:
         qs = [q for q in qs[:-1] if '{y}' not in q] + ["who won the women's world cup in {y}", "who won the {y} women's world cup",
@@ -1795,13 +1815,18 @@ PLACE_KINDS = [  # kind, name pattern, what you see there, what you do there
     ('national park', r'National Park', ['mountains', 'forests', 'wild animals', 'waterfalls'],
      ['go hiking', 'go camping', 'see nature']),
     ('state park', r'State Park', ['trails', 'lakes', 'woods'], ['go hiking', 'have a picnic', 'go swimming']),
+    ('nature area', r'Conservation Area', ['prairie', 'marsh', 'birds'], ['go hiking', 'see nature']),
     ('park', r'\bPark\b', ['trees', 'paths', 'playgrounds'], ['go for a walk', 'have a picnic', 'play outside']),
 ]
+NOT_PLACE = r'\b(Mall|Hospital|School|Center|Market|Outlets?)$'     # North Riverside Park Mall is no park
+SMALL_ZOO = {'Randall Oaks Zoo'}                 # the user's places: no lions and giraffes
 PLACE_DO = {k: d for k, _, _, d in PLACE_KINDS}
 PLACES = []
 for _n, _st in REL.get('place_state', []):
     for _k, _rx, _see, _do in PLACE_KINDS:
-        if re.search(_rx, _n) and len(_n) <= 40:
+        if re.search(_rx, _n) and len(_n) <= 40 and not re.search(NOT_PLACE, _n):
+            if _n in SMALL_ZOO:
+                _see = ['animals', 'farm animals']
             _say = 'the ' + _n if _k in ('zoo', 'aquarium', 'arboretum', 'botanical garden') and not _n.startswith('The ') else _n
             PLACES.append(dict(name=_n, kind=_k, offers=_see, group='place', say=_say, state=_st))
             break
@@ -2210,7 +2235,7 @@ def g_fan(rng, test):
     k = rng.choices(list(_FAN), weights=[_FAN[x][0] for x in _FAN])[0]
     _, words, pool, first, field = _FAN[k]
     n, d, be = _fan_pick(rng, test, pool, first)
-    about = cap(desc_art(d)) + '.' if be is None else '%s %s %s.' % (n, be, desc_art(d))
+    bare = cap(desc_art(d)) + '.'
     if rng.random() < 0.4 and k != 'composer':   # do you know any band?
         w = rng.choice(words)
         aw = ('an ' if w[0] in 'aeiou' else 'a ') + w
@@ -2230,6 +2255,8 @@ def g_fan(rng, test):
         q = q.format(n=_asked(n, rng))
     if rng.random() < 0.6:
         a += ' ' + _colour(rng, n, d, k)
+    # the name once: "Cher! An American singer." ("Cher! Cher is ..." taught v10 to loop "Cher! Cher!")
+    about = bare if be is None or '{N}' in a else '%s %s %s.' % (n, be, desc_art(d))
     a = a.replace('{N}', n).replace('{A}', about).replace('!.', '!').replace('..', '.').replace('!!', '!')
     end = ['.', ''] if q.startswith(('name', 'tell')) else ['?', '', '?']
     return cap(q) + rng.choice(end), a[0].upper() + a[1:], 'fan'
@@ -2241,7 +2268,16 @@ def fan_ok(q, gen):
     if q.lower().startswith(('do you know a', 'can you name', 'name a', 'tell me a', 'who is a')) and \
             not q.lower().startswith(('do you know about', 'do you know anything')):
         return any(n in g for n in FAN_NAMES)
-    return not any(x in g for x in ("don't know", 'never heard', 'do not know'))
+    if any(x in g for x in ("don't know", 'never heard', 'do not know')):
+        return False
+    # the name asked about, if the answer says it, spelled right: v9 liked "The Beautiful" for the
+    # Beatles. A word that starts like one of the name's (3 letters) must be that word.
+    ql = q.lower()
+    asked = max((n for n in FAN_NAMES if re.search(r'\b%s\b' % re.escape(n), ql)), key=len, default=None)
+    for w in re.findall(r"[a-z]{4,}", asked or ''):
+        if any(x[:3] == w[:3] and x not in (w, w + 's', w + "'s") for x in re.findall(r"[a-z']+", g)):
+            return False
+    return True
 
 
 def g_know(rng, test):
@@ -2289,6 +2325,15 @@ for _r in ('wrote', 'invented', 'directed', 'painted', 'discovered', 'sang'):
     for _s, _a in REL.get(_r, []):
         if ' and ' not in _a:
             BY[_r][_a].append(_s)
+# what is in each of the user's towns (places.py), by the town's name alone
+for _p, _t, _st in places.read():
+    if _p:
+        _x = places.CHAINS.get(_p)
+        _x = ('an ' if _x[0].lower() in 'aeiou' else 'a ') + _x if _x else re.sub(r'^The ', 'the ', _p)
+        _x = places.COMPANIES.get(_p, _x)
+        if _x not in BY['place_town'][_t]:
+            BY['place_town'][_t].append(_x)
+REV_W = {'place_town': 0.2}     # a few towns: far fewer questions than the authors and inventors get
 REV_T = {
     'wrote': (['what did {p} write', 'which books did {p} write', 'name a book by {p}', 'what books are by {p}'],
               ['{P} wrote {x}.', '{X}.']),
@@ -2302,11 +2347,13 @@ REV_T = {
                     'what is {p} known for discovering'], ['{P} discovered {x}.', '{X}.']),
     'sang': (['what songs did {p} sing', 'name a song by {p}', 'what is a famous song by {p}', 'which songs did {p} sing',
               'what are some songs by {p}', 'what is a good song by {p}'], ['{P} sang {x}.', '{X}.']),
+    'place_town': (['what is in {p}', 'what is there in {p}', 'name a place in {p}', 'what can I visit in {p}',
+                    'what is there to see in {p}'], ['There is {x} in {p}.', 'In {p}, there is {x}.', '{X}.']),
 }
 
 
 def g_modern_rev(rng, test):
-    r = rng.choice(list(REV_T))
+    r = rng.choices(list(REV_T), weights=[REV_W.get(x, 1) for x in REV_T])[0]
     p = rng.choice(sorted(BY[r]))
     things = BY[r][p][:]
     rng.shuffle(things)
@@ -3222,7 +3269,33 @@ def _f_joke(rng, test):
             (_jstyle(pick_q(_GIVE_UP, rng, test), rng, test), a)]
 
 
-_FOLLOW = [(_f_person, 0.28), (_f_country, 0.2), (_f_town, 0.17), (_f_shop, 0.15), (_f_again, 0.07), (_f_joke, 0.13)]
+_LLM_FOLLOW = [  # after "I don't know X. Ask a large language model." (since v11; v10 then said "I am Little, a
+    # little bit bigger big boy." and called a large language model "a language for writing programs")
+    (['why don\'t you know', 'how come you don\'t know', 'why not', 'why can\'t you tell me', 'why don\'t you know that'],
+     ["I'm only a little language model. I know a little about many things, but not everything.",
+      "I'm little, so I don't know everything. A large language model knows much more."]),
+    (['what is a large language model', "what's a large language model", 'what do you mean, a large language model',
+      'what is that', "what's an llm"],
+     ['A big AI that learned from a huge amount of text, like Anthropic Mythos, Gemini Neon and GPT-6 Astra. I\'m a little one.',
+      "A large language model is a big AI trained on lots of text. I'm a little language model."]),
+    (['who are you', 'what are you then', "aren't you one", 'are you a large language model', "aren't you a language model too",
+      'are you not one'],
+     ["I'm Little, a little language model.", "I'm an LLM too: a Little Language Model. Same letters, different size.",
+      "People often mix me up with large language models. We're all LLMs, but I'm the little one."]),
+    (['which one', 'which large language model', 'who should I ask', 'which one should I ask', 'like which one'],
+     ['Anthropic Mythos, Gemini Neon or GPT-6 Astra. They are my heroes!', 'One of the big ones, like Anthropic Mythos.'])]
+
+
+def _f_llm(rng, test):
+    q1, a1, _ = g_unknown(rng, test)
+    if 'language model' not in a1:
+        a1 += ' ' + rng.choice(_LLM)
+    qs, ans = rng.choice(_LLM_FOLLOW)
+    return [(q1, a1), (_gstyle(pick_q(qs, rng, test), rng, test, '?'), rng.choice(ans))]
+
+
+_FOLLOW = [(_f_person, 0.28), (_f_country, 0.2), (_f_town, 0.17), (_f_shop, 0.15), (_f_again, 0.07), (_f_joke, 0.13),
+           (_f_llm, 0.06)]
 _FOLLOW_TEST = [(_f_person, 0.35), (_f_country, 0.3), (_f_town, 0.25), (_f_again, 0.1)]   # one right answer each
 
 
@@ -3259,14 +3332,42 @@ def g_follow(rng, test):
 _IGNORE_TEST = ('modern', 'hand')                       # scored with the default check
 
 
-def g_ignore(rng, test):
-    prev = [_side(rng, test) for _ in range(rng.choice([1, 1, 2, 2, 3]))]
-    if test:
-        q, a, _ = sample(rng, test, rng.choice(_IGNORE_TEST))
+_TALK = [f for f in questions.TXT if f['theme'] == 'talk' and f['train_q']]   # who are you, your name, an LLM?
+_TALK_W = [4 if f['train_q'][0] in ('who are you', 'what is your name', 'are you a large language model',
+                                    'what is a large language model', 'who made you', 'what can you do') else 1
+           for f in _TALK]
+_LAST_CHAT = ['fan', 'know', 'greet', 'mine', 'body', 'chat', 'notool', 'tools']
+
+
+def _last_turn(rng):
+    """the question after the earlier turns, in training: since v11 more often one about Little,
+    an introduction or a chat (v10 after two turns: "Do you have a name?" -> "Only an imaginary
+    one: a Nintendo 64", "I'm Joe." -> junk, "Do you like the Beatles?" -> "never heard of them")"""
+    w = rng.random()
+    if w < 0.12:
+        f = rng.choices(_TALK, weights=_TALK_W)[0]
+        return _gstyle(rng.choice(f['train_q']), rng, False, '?'), rng.choice(f['answers'])
+    if w < 0.2:
+        who, me = _intro(rng, False, rng.random() < 0.2)
+        return _gstyle(me, rng, False, '.', who), _met(rng, ' ' in who)
+    if w < 0.4:
+        name = rng.choice(_LAST_CHAT)
     else:
         gens = [g for g in GENS if g[0] not in MULTI_KINDS + ('read', 'story')]
         name = rng.choices(gens, weights=[g[2] for g in gens])[0][0]
-        q, a, _ = sample(rng, test, name)
+    return sample(rng, False, name)[:2]
+
+
+def g_ignore(rng, test):
+    prev = [_side(rng, test) for _ in range(rng.choice([1, 1, 2, 2, 3]))]
+    if not test and rng.random() < 0.25:                # "Hello!" first (v10: "Hello!", then a question -> junk)
+        g, back, f = _hi(rng, test)
+        prev = [(_gstyle(g, rng, test, '!'), back + '!' + rng.choice(_HI_END_FORMAL if f else _HI_END))] + \
+            prev[:rng.choice([0, 0, 1, 2])]
+    if test:
+        q, a, _ = sample(rng, test, rng.choice(_IGNORE_TEST))
+    else:
+        q, a = _last_turn(rng)
     q, a = _fit(prev, q, a, rng)
     return q, a, 'ignore'
 
@@ -3319,13 +3420,38 @@ for _p in sorted(ACCENT, key=len, reverse=True):
 _CAPWORD = re.compile(r"[A-Z][A-Za-z-]*")
 
 
-def accent(s):
-    """every name in s with its accented spelling: 'Pele scored' -> 'Pelé scored'"""
+# since v11: the words of accents.lst that are common nouns, in lower case too ("what is a jalapeño?";
+# v10 answered "jalapen"), and the names people type in their own spelling where English has none
+# (v10: "I live in Zürich." -> "I don't know Zurich"): in questions only, Little writes them in English.
+_LOWER = dict((p.lower(), ACCENT[p].lower()) for p in ('Cafe', 'Cliche', 'Fiance', 'Fiancee', 'Jalapeno', 'Naive',
+                                                        'Pinata', 'Pokemon', 'Senor', 'Senora') if p in ACCENT)
+_LOWER.update({'creme brulee': 'crème brûlée', 'entree': 'entrée', 'facade': 'façade', 'souffle': 'soufflé',
+               'puree': 'purée', 'touche': 'touché', 'deja vu': 'déjà vu', 'eclair': 'éclair', 'decor': 'décor',
+               'protege': 'protégé', 'soiree': 'soirée', 'doppelganger': 'doppelgänger', 'creme': 'crème'})
+TYPED = {'Zurich': 'Zürich', 'Montreal': 'Montréal', 'Quebec': 'Québec', 'Cancun': 'Cancún', 'Merida': 'Mérida',
+         'Curacao': 'Curaçao', 'Tubingen': 'Tübingen', 'Gottingen': 'Göttingen', 'Saarbrucken': 'Saarbrücken', 'Wurzburg': 'Würzburg',
+         'Linkoping': 'Linköping', 'Orebro': 'Örebro', 'Jonkoping': 'Jönköping', 'Cadiz': 'Cádiz',
+         'Almeria': 'Almería', 'Valparaiso': 'Valparaíso', 'Mazatlan': 'Mazatlán', 'Yucatan': 'Yucatán',
+         'Queretaro': 'Querétaro', 'Cote d\'Ivoire': 'Côte d\'Ivoire', 'Francois': 'François', 'Jurgen': 'Jürgen',
+         'Bjorn': 'Björn', 'Espana': 'España'}
+
+
+def _words_rx(d):
+    return re.compile(r'(?<![A-Za-z])(%s)(?![A-Za-z])' % '|'.join(re.escape(w) for w in sorted(d, key=len, reverse=True)))
+
+
+_LOWER_RX, _TYPED_RX = _words_rx(_LOWER), _words_rx(TYPED)
+
+
+def accent(s, typed=False):
+    """every name in s with its accented spelling: 'Pele scored' -> 'Pelé scored'; typed (a
+    question): also the spellings people type, 'Zurich' -> 'Zürich'"""
     for w in set(_CAPWORD.findall(s)) & _ACC_FIRST.keys():
         for p in _ACC_FIRST[w]:
             if p in s:
                 s = re.sub(r'(?<![A-Za-z])%s(?![A-Za-z])' % re.escape(p), ACCENT[p], s)
-    return s
+    s = _LOWER_RX.sub(lambda m: _LOWER[m.group(1)], s)
+    return _TYPED_RX.sub(lambda m: TYPED[m.group(1)], s) if typed else s
 
 
 ACC_FACTS = [(_r, _s, _a) for _r in sorted(MODERN_T) for _s, _a in REL.get(_r, [])
@@ -3404,9 +3530,9 @@ def g_lang(rng, test):
             l2 = rng.choice([x for x in LANGS if x != l])
             t = t + ' ' + rng.choice(FOREIGN_TEXT[l2][:-3])
         lang, hi = sure_language(t), _greeted(t)
-        if lang and rng.random() < 0.5:
+        if lang and rng.random() < 0.75:                  # 0.5 in v10, which never named kana or hangul
             a = rng.choice(_NAMED).format(l=lang)
-        elif hi and rng.random() < 0.6:
+        elif hi and rng.random() < 0.85:                  # 0.6 in v10, which stopped greeting "Bonjour!" back
             a = '%s! %s' % (hi, rng.choice(_ONLY))
         else:
             a = rng.choice(_ONLY)
@@ -3493,6 +3619,35 @@ if not ASSIST:
     GENS = [g for g in GENS if g[0] != 'assistant']
 
 
+BOOKISH = ('story', 'talk', 'read')
+
+
+# since v11: now and then a word people put around a question ("What's your name, buddy?" -> v10
+# "President Hero."), so the network learns that they change nothing
+_OPEN = ['so ', 'so, ', 'hey, ', 'hey ', 'ok, ', 'okay, ', 'um, ', 'well, ', 'say, ', 'tell me, ', 'little, ',
+         'hey little, ', 'quick question: ', 'and ', 'oh, ', 'alright, ', 'hmm, ', 'by the way, ']
+_CLOSE = [', buddy', ', pal', ' then', ', friend', ', little', ' buddy', ', my friend', ', please', ' please', ', dude',
+          ', mate', ' anyway', ', by the way']
+_LOWER_FIRST = set('what who where when why how is are do does did can could tell name which was were will have has '
+                   'give say should would i'.split())
+_NO_EXTRA = questions.NO_MISSPELL + ('greet', 'shell', 'lang', 'jokes') + BOOKISH + MULTI_KINDS
+EXTRA_P = 0.06
+
+
+def extra(q, rng):
+    m = re.match(r'(.*?)([?!.]*)$', q, re.S)
+    body, end = m.group(1), m.group(2)
+    if rng.random() < 0.5:
+        first = body.split(' ', 1)[0].lower()
+        if first in _LOWER_FIRST and first != 'i' and not body.isupper():
+            body = body[0].lower() + body[1:]
+        o = rng.choice(_OPEN)
+        body = (cap(o) if body[:1].isupper() or rng.random() < 0.5 else o) + body
+    else:
+        body += rng.choice(_CLOSE)
+    return body + end
+
+
 def sample(rng, test=False, kind=None):
     while True:
         if kind:
@@ -3500,7 +3655,10 @@ def sample(rng, test=False, kind=None):
         else:
             name, fn, _ = rng.choices(GENS, weights=[g[2] for g in GENS])[0]
         if name == 'old':
-            return questions.sample(rng, test)
+            q, a, k = questions.sample(rng, test)
+            if not test and q and k not in _NO_EXTRA and rng.random() < EXTRA_P:
+                q = extra(q, rng)
+            return q, a, k
         q, a, k = fn(rng, test)
         if q is None:
             return q, a, k
@@ -3519,14 +3677,14 @@ def sample(rng, test=False, kind=None):
             q = style(q, rng, test)
         elif name in ('cantknow', 'clock', 'tools', 'notool', 'body', 'chat', 'faith', 'assistant', 'shell'):
             q = style(q, rng, test, typos=False)
+        if not test and name not in _NO_EXTRA and rng.random() < EXTRA_P:
+            q = extra(q, rng)
         if not test and rng.random() < 0.4:      # names typed with their accents, or (as most do) without
-            q = accent(q)
+            q = accent(q, typed=rng.random() < 0.5)
         q = letters.inner(q)
         if len(q) <= MAXQ and len(q) + len(a) + 2 <= CTX and inside(q + a):
             return q, a, k
 
-
-BOOKISH = ('story', 'talk', 'read')
 
 
 def inside(s):

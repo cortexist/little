@@ -249,8 +249,8 @@ python3 -m venv .venv && .venv/bin/pip install torch numpy   # a CUDA build of t
 python3 build_facts.py fetch && python3 build_facts.py build  # facts/*.tsv from Wikidata
 python3 books.py select && python3 books.py fetch && python3 books.py build
 .venv/bin/python train.py train 300 runs/v7.pt --shape 384,9,6,1536 --eval-every 30
-.venv/bin/python train.py train 600 runs/v10.pt --resume runs/v7.pt --context 512 --lr 5e-4 --eval-every 120
-.venv/bin/python train.py export runs/v10.pt ../little.bin
+.venv/bin/python train.py train 600 runs/v11.pt --resume runs/v7.pt --context 512 --lr 5e-4 --eval-every 120
+.venv/bin/python train.py export runs/v11.pt ../little.bin
 ```
 
 The released network was trained like that: 5 hours with 256 letters of
@@ -261,15 +261,18 @@ On the 2,460 questions held back for testing:
 |-----------------------------------|-------|
 | everything below together         | 73.0% |
 | modern facts, new phrasings        | 93%   |
-| "what did X write / invent"        | 58%   |
-| tables (capitals, animals, words)  | 83%   |
+| "what did X write / invent"        | 61%   |
+| tables (capitals, animals, words)  | 85%   |
 | numbers, letters, "I don't know"   | 71 to 98% |
-| one-off hand-written facts         | 56%   |
+| one-off hand-written facts         | 57%   |
 | date and time, its tools           | 100%  |
-| greetings                          | 58 to 90% |
-| Linux commands                     | 53%   |
-| accented names, typed either way   | 61%   |
-| other languages ("I only speak English") | 75% |
+| greetings                          | 66 to 100% |
+| Linux commands                     | 57%   |
+| accented names, typed either way   | 60%   |
+| other languages ("I only speak English") | 73% |
+
+Apart from those, 17 questions as people typed them, some after other
+turns (`training/asked.txt`): 13 right.
 
 It reads children's books it never saw at 1.44 bits per letter. It still
 mixes up names it half knows and knows nothing after its data.
@@ -284,11 +287,11 @@ GPT-1's:
 
 | Machine | Speed (peak) | At peak | Realistic |
 |---|---|---|---|
-| Pentium MMX 233 (x87), the PC Little runs on | 0.23 GFLOPS | ~240 years | ~478 years |
-| Pentium II 450 (x87, no SSE yet) | 0.45 GFLOPS | ~124 years | ~249 years |
+| Pentium MMX 233 (x87), the PC Little runs on | 0.23 GFLOPS | ~241 years | ~479 years |
+| Pentium II 450 (x87, no SSE yet) | 0.45 GFLOPS | ~125 years | ~249 years |
 | DEC Alpha 21264, 600 MHz | 1.20 GFLOPS | ~47 years | ~93 years |
 | ASCI Red, fastest supercomputer of 1998 | 1.83 TFLOPS | ~11 days | ~15 days |
-| GPT-1's machine, 2018: 8 GPUs of 12 TFLOPS | 96 TFLOPS | ~5 hours | ~15 hours |
+| GPT-1's machine, 2018: 8 GPUs of 12 TFLOPS | 96 TFLOPS | ~5 hours | ~16 hours |
 
 The realistic column assumes half the peak for the desktop CPUs, about what
 tuned matrix code reached on them, and the LINPACK rate (1.34 TFLOPS) for
@@ -307,7 +310,7 @@ The realistic column uses OpenAI's own 33%. GPT-1's training was about
 would do it in about two weeks at OpenAI's 33%, or in about a month at
 the rate Little's small model kept it busy.
 
-The figures come from `training/cost.py runs/v7.log runs/v10.log`. How the amount of training text compares with the size of
+The figures come from `training/cost.py runs/v7.log runs/v11.log`. How the amount of training text compares with the size of
 the network, and with well-known language models, is in
 [DATA_SCALE.md](DATA_SCALE.md).
 

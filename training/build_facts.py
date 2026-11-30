@@ -40,6 +40,7 @@ import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dbf  # noqa: E402
+import places  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'sources')
@@ -404,7 +405,7 @@ TOWN_NAME = {'San Buenaventura (Ventura)': 'Ventura', 'Athens-Clarke County': 'A
 # states whose towns and townships are governments people name like cities (Greenwich, Edison, Hempstead)
 TOWNSHIP_STATES = {'Connecticut', 'Maine', 'Massachusetts', 'New Hampshire', 'Rhode Island', 'Vermont',
                    'New Jersey', 'Pennsylvania', 'New York', 'Michigan'}
-US_MIN, US_CAP = 40000, 50
+US_MIN, US_CAP = 30000, 50       # 40,000 until v10
 # two towns said as one name, either way round; the first state where they straddle two
 TWIN_CITIES = [('Champaign-Urbana', 'Illinois'), ('Bloomington-Normal', 'Illinois'), ('Minneapolis-Saint Paul', 'Minnesota'),
                ('Dallas-Fort Worth', 'Texas'), ('Raleigh-Durham', 'North Carolina'), ('Tampa-St. Petersburg', 'Florida'),
@@ -483,9 +484,13 @@ def us_cities(world):
                 c = county_words(parts[r['STATE'], r['PLACE']] if r['SUMLEV'] == '162' else
                                  [(cname[r['STATE'], r['COUNTY']], n)])
                 county[name, st] = '' if c is None else c
+    mine = set(places.towns())                          # the user's towns, whatever their size
     for (name, st) in list(pop):
-        if pop[name, st] < US_MIN:
+        if pop[name, st] < US_MIN and (name, st) not in mine:
             del pop[name, st]
+    missing = [t for t in mine if t not in pop]
+    if missing:
+        sys.exit('%s: not in the census: %s' % (places.PATH, missing))
     states = set(st for _, st in pop)
     cdp_county = collections.defaultdict(set)
     for r in rows('us_cdps'):
@@ -505,6 +510,8 @@ def us_cities(world):
         if name not in states:                          # not "Washington" (a New Jersey township)
             by[st].append((name, abs(n)))
     ranked = {st: sorted(ts, key=lambda t: (t[0].lower() in world, -t[1]))[:US_CAP] for st, ts in by.items()}
+    for st, ts in by.items():
+        ranked[st] += [t for t in ts if (t[0], st) in mine and t not in ranked[st]]
     return ranked, county
 
 
@@ -622,7 +629,7 @@ def build_modern(cq, out):
         if r['c'] in cq and popular('cities', r) and not (ascii(r['xLabel'] or '') in state_caps and cq[r['c']] != 'United States'):
             add('city_country', r['xLabel'], cq[r['c']])      # not Santa Fe, Argentina: it is New Mexico's capital
 
-    # cities of the U.S. states: 40,000 people or more, at most 50 a state (us_cities() ranks them);
+    # cities of the U.S. states: 30,000 people or more, at most 50 a state, and the user's towns (us_cities() ranks them);
     # one state per name, the biggest town's; city_also lists the other states that have a town of
     # that name (Springfield: Missouri, then Illinois, Massachusetts ...), so a yes/no question
     # about one of them is not answered "no". A name that is also a big city abroad or a country

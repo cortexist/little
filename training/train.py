@@ -81,6 +81,29 @@ def eval_set(n_per_kind=60, seed=123):
     return out
 
 
+def asked_set(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'asked.txt')):
+    """the user's own wordings (asked.txt): (question, [answers], 'asked'), and the kind each is scored as"""
+    out, kinds = [], {}
+    trained = set(q.lower() for f in questions.TXT for q in f['train_q'])
+    for line in open(path, encoding='utf-8'):
+        if not line.strip() or line.startswith('#'):
+            continue
+        qs, ans = line.split('=>')
+        kind = None
+        if qs.startswith('['):
+            kind, qs = qs[1:].split(']', 1)
+        turns = [t.strip() for t in qs.split('//')]
+        if len(turns) == 1 and turns[0].lower().rstrip('?!. ') in trained:
+            raise SystemExit('asked.txt: %r is a training wording' % turns[0])
+        q = '\n'.join(turns)
+        out.append((q, [a.strip() for a in ans.split('|')], 'asked'))
+        kinds[q] = kind
+    return out, kinds
+
+
+ASKED, ASKED_KIND = asked_set()
+
+
 UNKNOWN_START = ('i do not', 'i have never', 'sorry', 'hmm')
 DONT_KNOW = ("don't know", 'do not know', 'never heard', "can't know", 'cannot know')
 SLOT = re.compile(r'\{\w+\}')
@@ -91,6 +114,8 @@ def says_unknown(gen):
 
 
 def correct(q, gen, refs, kind=None):
+    if kind == 'asked':                          # the user's wordings: as the kind asked.txt names, or plain
+        return correct(q, gen, refs, ASKED_KIND[q])
     if kind == 'lang':                           # v10: only speaks English; names no wrong language
         return mix.lang_ok(q, gen)
     if kind == 'accent':                         # v10: right, and the names with their accents
@@ -327,7 +352,7 @@ NOT_KNOWN = ('unknown', 'names', 'detail', 'cantknow', 'clock', 'body', 'remark'
 
 
 def evaluate(model, show=0):
-    es = eval_set() + mix.eval_set()
+    es = eval_set() + mix.eval_set() + ASKED
     ans = answer_many(model, [e[0] for e in es])
     by, bad, shy = {}, [], [0, 0]
     for q, refs, kind in es:
@@ -340,7 +365,8 @@ def evaluate(model, show=0):
             shy[1] += 1
         if not ok:
             bad.append((kind, q, ans[q], refs[0]))
-    tot = sum(v[0] for v in by.values()) / sum(v[1] for v in by.values())
+    main = [v for k, v in by.items() if k != 'asked']   # the user's wordings are shown, not counted (v10's 73.0% had none)
+    tot = sum(v[0] for v in main) / sum(v[1] for v in main)
     if show:
         random.Random(0).shuffle(bad)
         for b in bad[:show]:

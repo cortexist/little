@@ -8629,6 +8629,7 @@ city_county	Islip	Suffolk County
 city_state	Orlando	Florida
 city_county	Orlando	Orange County
 city_state	Lexington	Kentucky
+city_also	Lexington	Massachusetts
 city_county	Lexington	Fayette County
 city_state	Stockton	California
 city_county	Stockton	San Joaquin County
@@ -8639,7 +8640,7 @@ city_county	Irvine	Orange County
 city_state	Corpus Christi	Texas
 city_county	Corpus Christi	Nueces County
 city_state	Newark	New Jersey
-city_also	Newark	Ohio
+city_also	Newark	Ohio|Delaware
 city_county	Newark	Essex County
 city_state	Santa Ana	California
 city_county	Santa Ana	Orange County
@@ -8714,6 +8715,7 @@ city_county	Hialeah	Miami-Dade County
 city_state	Frisco	Texas
 city_county	Frisco	Collin and Denton counties
 city_state	Richmond	Virginia
+city_also	Richmond	Kentucky|Indiana
 city_nocounty	Richmond	Virginia
 city_state	Cape Coral	Florida
 city_county	Cape Coral	Lee County
@@ -8748,6 +8750,7 @@ city_county	Spring Valley	Clark County
 city_state	Moreno Valley	California
 city_county	Moreno Valley	Riverside County
 city_state	Des Moines	Iowa
+city_also	Des Moines	Washington
 city_county	Des Moines	Polk County
 city_state	Worcester	Massachusetts
 city_county	Worcester	Worcester County
@@ -8761,7 +8764,7 @@ city_county	Sioux Falls	Minnehaha and Lincoln counties
 city_state	Grand Prairie	Texas
 city_county	Grand Prairie	Dallas and Tarrant counties
 city_state	Rochester	New York
-city_also	Rochester	Minnesota
+city_also	Rochester	Minnesota|New Hampshire
 city_county	Rochester	Monroe County
 city_state	Sunrise Manor	Nevada
 city_county	Sunrise Manor	Clark County
@@ -8825,7 +8828,7 @@ city_county	Elk Grove	Sacramento County
 city_state	Cary	North Carolina
 city_county	Cary	Wake County
 city_state	Salem	Oregon
-city_also	Salem	Massachusetts
+city_also	Salem	Massachusetts|New Hampshire
 city_county	Salem	Marion and Polk counties
 city_state	Pembroke Pines	Florida
 city_county	Pembroke Pines	Broward County
@@ -8856,7 +8859,7 @@ city_county	Lancaster	Los Angeles County
 city_state	Denton	Texas
 city_county	Denton	Denton County
 city_state	Roseville	California
-city_also	Roseville	Michigan
+city_also	Roseville	Michigan|Minnesota
 city_county	Roseville	Placer County
 city_state	Palmdale	California
 city_county	Palmdale	Los Angeles County
@@ -8924,6 +8927,7 @@ city_county	Waco	McLennan County
 city_state	Visalia	California
 city_county	Visalia	Tulare County
 city_state	Syracuse	New York
+city_also	Syracuse	Utah
 city_county	Syracuse	Onondaga County
 city_state	Columbia	South Carolina
 city_also	Columbia	Missouri|Maryland|Tennessee
@@ -8949,7 +8953,7 @@ city_county	Elizabeth	Union County
 city_state	Fullerton	California
 city_county	Fullerton	Orange County
 city_state	Meridian	Idaho
-city_also	Meridian	Michigan
+city_also	Meridian	Michigan|Mississippi
 city_county	Meridian	Ada County
 city_state	Torrance	California
 city_county	Torrance	Los Angeles County
@@ -8962,6 +8966,7 @@ city_county	Orange	Orange County
 city_state	Cedar Rapids	Iowa
 city_county	Cedar Rapids	Linn County
 city_state	Warren	Michigan
+city_also	Warren	Ohio
 city_county	Warren	Macomb County
 city_state	Hampton	Virginia
 city_nocounty	Hampton	Virginia
@@ -8993,11 +8998,13 @@ city_county	Abilene	Taylor County
 city_state	Pearland	Texas
 city_county	Pearland	Brazoria County
 city_state	Athens	Georgia
+city_also	Athens	Alabama
 city_world	Athens	Georgia
 city_county	Athens	Clarke County
 city_state	College Station	Texas
 city_county	College Station	Brazos County
 city_state	Clovis	California
+city_also	Clovis	New Mexico
 city_county	Clovis	Fresno County
 city_state	West Palm Beach	Florida
 city_county	West Palm Beach	Palm Beach County
@@ -9026,13 +9033,14 @@ city_county	Ann Arbor	Washtenaw County
 city_state	Broken Arrow	Oklahoma
 city_county	Broken Arrow	Tulsa and Wagoner counties
 city_state	Lafayette	Louisiana
-city_also	Lafayette	Indiana
+city_also	Lafayette	Indiana|Colorado
 city_county	Lafayette	Lafayette Parish
 city_state	Hartford	Connecticut
 city_county	Hartford	Hartford County
 city_state	Arvada	Colorado
 city_county	Arvada	Jefferson County
 city_state	Independence	Missouri
+city_also	Independence	Michigan|Kentucky
 city_county	Independence	Jackson County
 city_state	Billings	Montana
 city_county	Billings	Yellowstone County
@@ -9168,6 +9176,7 @@ city_county	Lynn	Essex County
 city_state	Highlands Ranch	Colorado
 city_county	Highlands Ranch	Douglas County
 city_state	Quincy	Massachusetts
+city_also	Quincy	Illinois
 city_county	Quincy	Norfolk County
 city_state	Suffolk	Virginia
 city_nocounty	Suffolk	Virginia
@@ -9201,7 +9210,7 @@ city_county	Toms River	Ocean County
 city_state	Longmont	Colorado
 city_county	Longmont	Boulder County
 city_state	Canton	Michigan
-city_also	Canton	Ohio
+city_also	Canton	Ohio|Georgia
 city_county	Canton	Wayne County
 city_state	Kenosha	Wisconsin
 city_county	Kenosha	Kenosha County
@@ -9256,6 +9265,7 @@ city_county	Livonia	Wayne County
 city_state	Hoover	Alabama
 city_county	Hoover	Jefferson and Shelby counties
 city_state	Erie	Pennsylvania
+city_also	Erie	Colorado
 city_county	Erie	Erie County
 city_state	North Port	Florida
 city_county	North Port	Sarasota County
@@ -9297,7 +9307,7 @@ city_state	Troy	Michigan
 city_also	Troy	New York
 city_county	Troy	Oakland County
 city_state	Franklin	Tennessee
-city_also	Franklin	New Jersey
+city_also	Franklin	New Jersey|Wisconsin
 city_county	Franklin	Williamson County
 city_state	Danbury	Connecticut
 city_county	Danbury	Fairfield County
@@ -9315,6 +9325,7 @@ city_county	Bloomington	Hennepin County
 city_state	Atascocita	Texas
 city_county	Atascocita	Harris County
 city_state	Duluth	Minnesota
+city_also	Duluth	Georgia
 city_county	Duluth	St. Louis County
 city_state	Clarkstown	New York
 city_county	Clarkstown	Rockland County
@@ -9379,6 +9390,7 @@ city_county	Jonesboro	Craighead County
 city_state	Largo	Florida
 city_county	Largo	Pinellas County
 city_state	Redmond	Washington
+city_also	Redmond	Oregon
 city_county	Redmond	King County
 city_state	Somerville	Massachusetts
 city_county	Somerville	Middlesex County
@@ -9413,11 +9425,11 @@ city_county	Bethlehem	Northampton and Lehigh counties
 city_state	Parma	Ohio
 city_county	Parma	Cuyahoga County
 city_state	Bowling Green	Kentucky
+city_also	Bowling Green	Ohio
 city_county	Bowling Green	Warren County
 city_state	Cherry Hill	New Jersey
 city_county	Cherry Hill	Camden County
 city_state	Plymouth	Minnesota
-city_also	Plymouth	Massachusetts
 city_world	Plymouth	Minnesota
 city_county	Plymouth	Hennepin County
 city_state	Rochester Hills	Michigan
@@ -9512,6 +9524,7 @@ city_county	St. Cloud	Stearns and Sherburne counties
 city_state	Dale City	Virginia
 city_county	Dale City	Prince William County
 city_state	Mount Vernon	New York
+city_also	Mount Vernon	Washington
 city_county	Mount Vernon	Westchester County
 city_state	East Orange	New Jersey
 city_county	East Orange	Essex County
@@ -9546,6 +9559,7 @@ city_county	Commerce City	Adams County
 city_state	Delray Beach	Florida
 city_county	Delray Beach	Palm Beach County
 city_state	Shawnee	Kansas
+city_also	Shawnee	Oklahoma
 city_county	Shawnee	Johnson County
 city_state	Idaho Falls	Idaho
 city_county	Idaho Falls	Bonneville County
@@ -9811,20 +9825,17 @@ city_county	Bartlett	Shelby County
 city_state	Oak Lawn	Illinois
 city_county	Oak Lawn	Cook County
 city_state	Plainfield	New Jersey
-city_also	Plainfield	Illinois
+city_also	Plainfield	Illinois|Indiana|Michigan
 city_county	Plainfield	Union County
 city_state	Olympia	Washington
 city_county	Olympia	Thurston County
 city_state	Anderson	Indiana
+city_also	Anderson	South Carolina
 city_county	Anderson	Madison County
 city_state	Valdosta	Georgia
 city_county	Valdosta	Lowndes County
 city_state	Twin Falls	Idaho
 city_county	Twin Falls	Twin Falls County
-city_state	Georgetown	Michigan
-city_also	Georgetown	Kentucky
-city_world	Georgetown	Michigan
-city_county	Georgetown	Ottawa County
 city_state	Lower Paxton	Pennsylvania
 city_county	Lower Paxton	Dauphin County
 city_state	Mount Prospect	Illinois
@@ -9959,6 +9970,7 @@ city_county	Stillwater	Payne County
 city_state	North Bethesda	Maryland
 city_county	North Bethesda	Montgomery County
 city_state	Portage	Michigan
+city_also	Portage	Indiana
 city_county	Portage	Kalamazoo County
 city_state	St. Louis Park	Minnesota
 city_county	St. Louis Park	Hennepin County
@@ -10199,7 +10211,7 @@ city_county	Cottage Grove	Washington County
 city_state	Altoona	Pennsylvania
 city_county	Altoona	Blair County
 city_state	Florence	Alabama
-city_also	Florence	South Carolina
+city_also	Florence	South Carolina|Kentucky
 city_world	Florence	Alabama
 city_county	Florence	Lauderdale County
 city_state	East Hill-Meridian	Washington
@@ -10211,6 +10223,7 @@ city_county	Jefferson City	Cole County
 city_state	Puyallup	Washington
 city_county	Puyallup	Pierce County
 city_state	Marion	Iowa
+city_also	Marion	Ohio
 city_county	Marion	Linn County
 city_state	Moline	Illinois
 city_county	Moline	Rock Island County
@@ -10219,6 +10232,7 @@ city_county	Burke	Fairfax County
 city_state	Marlborough	Massachusetts
 city_county	Marlborough	Middlesex County
 city_state	Fitchburg	Massachusetts
+city_also	Fitchburg	Wisconsin
 city_county	Fitchburg	Worcester County
 city_state	Danville	Virginia
 city_nocounty	Danville	Virginia
@@ -10248,6 +10262,7 @@ city_county	Lake Stevens	Snohomish County
 city_state	American Fork	Utah
 city_county	American Fork	Utah County
 city_state	Brookfield	Wisconsin
+city_also	Brookfield	Illinois
 city_county	Brookfield	Waukesha County
 city_state	State College	Pennsylvania
 city_county	State College	Centre County
@@ -10281,6 +10296,9 @@ city_state	Myrtle Beach	South Carolina
 city_county	Myrtle Beach	Horry County
 city_state	Holland	Michigan
 city_county	Holland	Ottawa County
+city_state	Georgetown	Kentucky
+city_world	Georgetown	Kentucky
+city_county	Georgetown	Scott County
 city_state	Kailua	Hawaii
 city_county	Kailua	Honolulu County
 city_state	Essex	Maryland
@@ -10298,6 +10316,7 @@ city_county	Wausau	Marathon County
 city_state	Chelsea	Massachusetts
 city_county	Chelsea	Suffolk County
 city_state	Dover	Delaware
+city_also	Dover	New Hampshire
 city_county	Dover	Kent County
 city_state	Maplewood	Minnesota
 city_county	Maplewood	Ramsey County
@@ -10311,14 +10330,469 @@ city_state	Grand Blanc	Michigan
 city_county	Grand Blanc	Genesee County
 city_state	Lake Oswego	Oregon
 city_county	Lake Oswego	Clackamas County
+city_state	Norwich	Connecticut
+city_county	Norwich	New London County
+city_state	Urbana	Illinois
+city_county	Urbana	Champaign County
+city_state	Issaquah	Washington
+city_county	Issaquah	King County
+city_state	Penn Hills	Pennsylvania
+city_county	Penn Hills	Allegheny County
+city_state	Shrewsbury	Massachusetts
+city_county	Shrewsbury	Worcester County
+city_state	Spartanburg	South Carolina
+city_county	Spartanburg	Spartanburg County
+city_state	Hutchinson	Kansas
+city_county	Hutchinson	Reno County
+city_state	Carol Stream	Illinois
+city_county	Carol Stream	DuPage County
+city_state	Grants Pass	Oregon
+city_county	Grants Pass	Josephine County
+city_state	Kearns metro	Utah
+city_county	Kearns metro	Salt Lake County
+city_state	Woodstock	Georgia
+city_also	Woodstock	Illinois
+city_county	Woodstock	Cherokee County
+city_state	Garner	North Carolina
+city_county	Garner	Wake County
+city_state	Sun Prairie	Wisconsin
+city_county	Sun Prairie	Dane County
+city_state	Keizer	Oregon
+city_county	Keizer	Marion County
+city_state	Braintree	Massachusetts
+city_county	Braintree	Norfolk County
+city_state	Orion	Michigan
+city_county	Orion	Oakland County
+city_state	Cheltenham	Pennsylvania
+city_county	Cheltenham	Montgomery County
+city_state	Hilliard	Ohio
+city_county	Hilliard	Franklin County
+city_state	Pine Bluff	Arkansas
+city_county	Pine Bluff	Jefferson County
+city_state	Oswego	Illinois
+city_county	Oswego	Kendall County
+city_state	Lincoln Park	Michigan
+city_county	Lincoln Park	Wayne County
+city_state	Lewiston	Maine
+city_also	Lewiston	Idaho
+city_county	Lewiston	Androscoggin County
+city_state	Groton	Connecticut
+city_county	Groton	New London County
+city_state	Rome	Georgia
+city_world	Rome	Georgia
+city_county	Rome	Floyd County
+city_state	Roy	Utah
+city_county	Roy	Weber County
+city_state	Westerville	Ohio
+city_county	Westerville	Franklin and Delaware counties
+city_state	Phenix City	Alabama
+city_county	Phenix City	Russell and Lee counties
+city_state	Park Ridge	Illinois
+city_county	Park Ridge	Cook County
+city_state	Oak Creek	Wisconsin
+city_county	Oak Creek	Milwaukee County
+city_state	Streamwood	Illinois
+city_county	Streamwood	Cook County
+city_state	Bartlesville	Oklahoma
+city_county	Bartlesville	Washington County
+city_state	Wheeling	Illinois
+city_county	Wheeling	Cook County
+city_state	Oregon City	Oregon
+city_county	Oregon City	Clackamas County
+city_state	Longview	Washington
+city_county	Longview	Cowlitz County
+city_state	Northglenn	Colorado
+city_county	Northglenn	Adams County
+city_state	East Point	Georgia
+city_county	East Point	Fulton County
+city_state	Hilton Head Island	South Carolina
+city_county	Hilton Head Island	Beaufort County
+city_state	Vestavia Hills	Alabama
+city_county	Vestavia Hills	Jefferson County
+city_state	Pleasant Grove	Utah
+city_county	Pleasant Grove	Utah County
+city_state	Benton	Arkansas
+city_county	Benton	Saline County
+city_state	Trumbull	Connecticut
+city_county	Trumbull	Fairfield County
+city_state	Hot Springs	Arkansas
+city_county	Hot Springs	Garland County
+city_state	Holyoke	Massachusetts
+city_county	Holyoke	Hampden County
+city_state	Tupelo	Mississippi
+city_county	Tupelo	Lee County
+city_state	Kennesaw	Georgia
+city_county	Kennesaw	Cobb County
+city_state	New Albany	Indiana
+city_county	New Albany	Floyd County
+city_state	Cumberland	Rhode Island
+city_county	Cumberland	Providence County
+city_state	North Ridgeville	Ohio
+city_county	North Ridgeville	Lorain County
+city_state	Sahuarita	Arizona
+city_county	Sahuarita	Pima County
+city_state	Leavenworth	Kansas
+city_county	Leavenworth	Leavenworth County
+city_state	Natick	Massachusetts
+city_county	Natick	Middlesex County
+city_state	Muskegon	Michigan
+city_county	Muskegon	Muskegon County
+city_state	Greenfield	Wisconsin
+city_county	Greenfield	Milwaukee County
+city_state	Tucker	Georgia
+city_county	Tucker	DeKalb County
+city_state	Carpentersville	Illinois
+city_county	Carpentersville	Kane County
+city_state	Cookeville	Tennessee
+city_county	Cookeville	Putnam County
+city_state	Merrillville	Indiana
+city_county	Merrillville	Lake County
+city_state	Chelmsford	Massachusetts
+city_county	Chelmsford	Middlesex County
+city_state	Andover	Massachusetts
+city_also	Andover	Minnesota
+city_county	Andover	Essex County
+city_state	Muskogee	Oklahoma
+city_county	Muskogee	Muskogee County
+city_state	Hanover Park	Illinois
+city_county	Hanover Park	Cook and DuPage counties
+city_state	Beloit	Wisconsin
+city_county	Beloit	Rock County
+city_state	Hinesville	Georgia
+city_county	Hinesville	Liberty County
+city_state	Salisbury	North Carolina
+city_also	Salisbury	Maryland
+city_county	Salisbury	Rowan County
+city_state	Richfield	Minnesota
+city_county	Richfield	Hennepin County
+city_state	El Mirage	Arizona
+city_county	El Mirage	Maricopa County
+city_state	Upper Merion	Pennsylvania
+city_county	Upper Merion	Montgomery County
+city_state	Fort Mill	South Carolina
+city_county	Fort Mill	York County
+city_state	Inver Grove Heights	Minnesota
+city_county	Inver Grove Heights	Dakota County
+city_state	Midvale	Utah
+city_county	Midvale	Salt Lake County
+city_state	Bluffton	South Carolina
+city_county	Bluffton	Beaufort County
+city_state	Upper Arlington	Ohio
+city_county	Upper Arlington	Franklin County
+city_state	Coventry	Rhode Island
+city_world	Coventry	Rhode Island
+city_county	Coventry	Kent County
+city_state	Norristown	Pennsylvania
+city_county	Norristown	Montgomery County
+city_state	Mason	Ohio
+city_county	Mason	Warren County
+city_state	Springville	Utah
+city_county	Springville	Utah County
+city_state	Watertown	Massachusetts
+city_county	Watertown	Middlesex County
+city_state	Stockbridge	Georgia
+city_county	Stockbridge	Henry County
+city_state	Torrington	Connecticut
+city_county	Torrington	Litchfield County
+city_state	Glastonbury	Connecticut
+city_county	Glastonbury	Hartford County
+city_state	Gahanna	Ohio
+city_county	Gahanna	Franklin County
+city_state	Butte-Silver Bow (balance)	Montana
+city_county	Butte-Silver Bow (balance)	Silver Bow County
+city_state	Hampden	Pennsylvania
+city_county	Hampden	Cumberland County
+city_state	Wenatchee	Washington
+city_county	Wenatchee	Chelan County
+city_state	Kingman	Arizona
+city_county	Kingman	Mohave County
+city_state	McMinnville	Oregon
+city_county	McMinnville	Yamhill County
+city_state	Englewood	Colorado
+city_county	Englewood	Arapahoe County
+city_state	Statesboro	Georgia
+city_county	Statesboro	Bulloch County
+city_state	Brunswick	Ohio
+city_world	Brunswick	Ohio
+city_county	Brunswick	Medina County
+city_state	University Place	Washington
+city_county	University Place	Pierce County
+city_state	Randolph	Massachusetts
+city_county	Randolph	Norfolk County
+city_state	Fairborn	Ohio
+city_county	Fairborn	Greene County
+city_state	Crown Point	Indiana
+city_county	Crown Point	Lake County
+city_state	Wildwood	Missouri
+city_county	Wildwood	St. Louis County
+city_state	Valparaiso	Indiana
+city_world	Valparaiso	Indiana
+city_county	Valparaiso	Porter County
+city_state	Opelika	Alabama
+city_county	Opelika	Lee County
+city_state	Cranberry	Pennsylvania
+city_county	Cranberry	Butler County
+city_state	Dalton	Georgia
+city_county	Dalton	Whitfield County
+city_state	North Providence	Rhode Island
+city_county	North Providence	Providence County
+city_state	Clearfield	Utah
+city_county	Clearfield	Davis County
+city_state	Kearney	Nebraska
+city_county	Kearney	Buffalo County
+city_state	Helena	Montana
+city_county	Helena	Lewis and Clark County
+city_state	Lima	Ohio
+city_world	Lima	Ohio
+city_county	Lima	Allen County
+city_state	College Park	Maryland
+city_county	College Park	Prince George's County
+city_state	Goldsboro	North Carolina
+city_county	Goldsboro	Wayne County
+city_state	Manitowoc	Wisconsin
+city_county	Manitowoc	Manitowoc County
+city_state	Elizabethtown	Kentucky
+city_county	Elizabethtown	Hardin County
+city_state	Falls	Pennsylvania
+city_county	Falls	Bucks County
+city_state	Alabaster	Alabama
+city_county	Alabaster	Shelby County
+city_state	Goshen	Indiana
+city_county	Goshen	Elkhart County
+city_state	Leland	North Carolina
+city_county	Leland	Brunswick County
+city_state	Waukee	Iowa
+city_county	Waukee	Dallas County
+city_state	Cornelius	North Carolina
+city_county	Cornelius	Mecklenburg County
+city_state	University City	Missouri
+city_county	University City	St. Louis County
+city_state	Westlake	Ohio
+city_county	Westlake	Cuyahoga County
+city_state	New Bern	North Carolina
+city_county	New Bern	Craven County
+city_state	Lower Makefield	Pennsylvania
+city_county	Lower Makefield	Bucks County
+city_state	Dartmouth	Massachusetts
+city_county	Dartmouth	Bristol County
+city_state	Radnor	Pennsylvania
+city_county	Radnor	Delaware County
+city_state	Stow	Ohio
+city_county	Stow	Summit County
+city_state	Derry	New Hampshire
+city_county	Derry	Rockingham County
+city_state	Petersburg	Virginia
+city_nocounty	Petersburg	Virginia
+city_state	Chester	Pennsylvania
+city_county	Chester	Delaware County
+city_state	Oak Ridge	Tennessee
+city_county	Oak Ridge	Anderson and Roane counties
+city_state	SeaTac	Washington
+city_county	SeaTac	King County
+city_state	Leawood	Kansas
+city_county	Leawood	Johnson County
+city_state	Eastpointe	Michigan
+city_county	Eastpointe	Macomb County
+city_state	Walla Walla	Washington
+city_county	Walla Walla	Walla Walla County
+city_state	Gillette	Wyoming
+city_county	Gillette	Campbell County
+city_state	LaGrange	Georgia
+city_county	LaGrange	Troup County
+city_state	Pullman	Washington
+city_county	Pullman	Whitman County
+city_state	Warminster	Pennsylvania
+city_county	Warminster	Bucks County
+city_state	Nicholasville	Kentucky
+city_county	Nicholasville	Jessamine County
+city_state	Eagle	Idaho
+city_county	Eagle	Ada County
+city_state	Brownsburg	Indiana
+city_county	Brownsburg	Hendricks County
+city_state	Sherwood	Arkansas
+city_county	Sherwood	Pulaski County
+city_state	Bella Vista	Arkansas
+city_county	Bella Vista	Benton County
+city_state	Kaysville	Utah
+city_county	Kaysville	Davis County
+city_state	Lower Macungie	Pennsylvania
+city_county	Lower Macungie	Lehigh County
+city_state	Delta	Michigan
+city_county	Delta	Eaton County
+city_state	Zionsville	Indiana
+city_county	Zionsville	Boone County
+city_state	Gadsden	Alabama
+city_county	Gadsden	Etowah County
+city_state	Morristown	Tennessee
+city_county	Morristown	Hamblen County
+city_state	Sanford	North Carolina
+city_county	Sanford	Lee County
+city_state	Laramie	Wyoming
+city_county	Laramie	Albany County
+city_state	Mount Lebanon	Pennsylvania
+city_county	Mount Lebanon	Allegheny County
+city_state	Savage	Minnesota
+city_county	Savage	Scott County
+city_state	McDonough	Georgia
+city_county	McDonough	Henry County
+city_state	Massillon	Ohio
+city_county	Massillon	Stark County
+city_state	Aiken	South Carolina
+city_county	Aiken	Aiken County
+city_state	Mundelein	Illinois
+city_county	Mundelein	Lake County
+city_state	Morrisville	North Carolina
+city_county	Morrisville	Wake County
+city_state	Ross	Pennsylvania
+city_county	Ross	Allegheny County
+city_state	Bangor	Maine
+city_county	Bangor	Penobscot County
+city_state	Cottonwood Heights	Utah
+city_county	Cottonwood Heights	Salt Lake County
+city_state	Bethel Park	Pennsylvania
+city_county	Bethel Park	Allegheny County
+city_state	Maryville	Tennessee
+city_county	Maryville	Blount County
+city_state	Chamblee	Georgia
+city_county	Chamblee	DeKalb County
+city_state	West Bend	Wisconsin
+city_county	West Bend	Washington County
+city_state	Naugatuck	Connecticut
+city_county	Naugatuck	New Haven County
+city_state	South Kingstown	Rhode Island
+city_county	South Kingstown	Washington County
+city_state	Tredyffrin	Pennsylvania
+city_county	Tredyffrin	Chester County
+city_state	Matthews	North Carolina
+city_county	Matthews	Mecklenburg County
+city_state	Wheat Ridge	Colorado
+city_county	Wheat Ridge	Jefferson County
+city_state	Carlsbad	New Mexico
+city_county	Carlsbad	Eddy County
+city_state	Lawrenceville	Georgia
+city_county	Lawrenceville	Gwinnett County
+city_state	North Huntingdon	Pennsylvania
+city_county	North Huntingdon	Westmoreland County
+city_state	Brooklyn Center	Minnesota
+city_county	Brooklyn Center	Hennepin County
+city_state	Fairbanks	Alaska
+city_county	Fairbanks	Fairbanks North Star Borough
+city_state	Clayton	North Carolina
+city_county	Clayton	Johnston County
+city_state	Bixby	Oklahoma
+city_county	Bixby	Tulsa County
+city_state	Statesville	North Carolina
+city_county	Statesville	Iredell County
+city_state	Newington	Connecticut
+city_county	Newington	Hartford County
+city_state	North Olmsted	Ohio
+city_county	North Olmsted	Cuyahoga County
+city_state	Houma	Louisiana
+city_county	Houma	Terrebonne Parish
+city_state	Alamogordo	New Mexico
+city_county	Alamogordo	Otero County
 city_state	Juneau	Alaska
 city_county	Juneau	Juneau City and Borough
+city_state	Northport	Alabama
+city_county	Northport	Tuscaloosa County
+city_state	Michigan City	Indiana
+city_county	Michigan City	LaPorte County
+city_state	Magna metro	Utah
+city_county	Magna metro	Salt Lake County
+city_state	West Warwick	Rhode Island
+city_county	West Warwick	Kent County
+city_state	Kalispell	Montana
+city_county	Kalispell	Flathead County
+city_state	Liberty	Missouri
+city_county	Liberty	Clay County
+city_state	Pooler	Georgia
+city_county	Pooler	Chatham County
+city_state	Ridley	Pennsylvania
+city_county	Ridley	Delaware County
+city_state	Ballwin	Missouri
+city_county	Ballwin	St. Louis County
+city_state	Vernon	Connecticut
+city_county	Vernon	Tolland County
+city_state	North Royalton	Ohio
+city_county	North Royalton	Cuyahoga County
+city_state	Hopkinsville	Kentucky
+city_county	Hopkinsville	Christian County
+city_state	Highland Park	Illinois
+city_county	Highland Park	Lake County
+city_state	Daphne	Alabama
+city_county	Daphne	Baldwin County
+city_state	Enterprise	Alabama
+city_county	Enterprise	Coffee County
+city_state	Paragould	Arkansas
+city_county	Paragould	Greene County
+city_state	Fridley	Minnesota
+city_county	Fridley	Anoka County
+city_state	Cheshire	Connecticut
+city_county	Cheshire	New Haven County
+city_state	Holladay	Utah
+city_county	Holladay	Salt Lake County
+city_state	Rosemount	Minnesota
+city_county	Rosemount	Dakota County
+city_state	Morgantown	West Virginia
+city_county	Morgantown	Monongalia County
+city_state	Woodburn	Oregon
+city_county	Woodburn	Marion County
+city_state	Oakdale	Minnesota
+city_county	Oakdale	Washington County
+city_state	Easton	Pennsylvania
+city_county	Easton	Northampton County
+city_state	Johnston	Rhode Island
+city_county	Johnston	Providence County
+city_state	Hazleton	Pennsylvania
+city_county	Hazleton	Luzerne County
+city_state	Laurel	Maryland
+city_county	Laurel	Prince George's County
+city_state	Chaska	Minnesota
+city_county	Chaska	Carver County
+city_state	Central	Louisiana
+city_county	Central	East Baton Rouge Parish
+city_state	Glen Ellyn	Illinois
+city_county	Glen Ellyn	DuPage County
+city_state	McHenry	Illinois
+city_county	McHenry	McHenry County
+city_state	Huntley	Illinois
+city_county	Huntley	McHenry and Kane counties
+city_state	Vernon Hills	Illinois
+city_county	Vernon Hills	Lake County
+city_state	Zion	Illinois
+city_county	Zion	Lake County
+city_state	Rolling Meadows	Illinois
+city_county	Rolling Meadows	Cook County
+city_state	Bloomingdale	Illinois
+city_county	Bloomingdale	DuPage County
+city_state	Pleasant Prairie	Wisconsin
+city_county	Pleasant Prairie	Kenosha County
+city_state	Libertyville	Illinois
+city_county	Libertyville	Lake County
+city_state	Lemont	Illinois
+city_county	Lemont	Cook County
+city_state	Glencoe	Illinois
+city_county	Glencoe	Cook County
+city_state	Island Lake	Illinois
+city_county	Island Lake	McHenry and Lake counties
+city_state	West Dundee	Illinois
+city_county	West Dundee	Kane County
+city_state	North Riverside	Illinois
+city_county	North Riverside	Cook County
+city_state	Lakemoor	Illinois
+city_county	Lakemoor	Lake and McHenry counties
+city_state	Peotone	Illinois
+city_county	Peotone	Will County
+city_state	Wadsworth	Illinois
+city_county	Wadsworth	Lake County
+city_state	Prairie Grove	Illinois
+city_county	Prairie Grove	McHenry County
+city_state	Ringwood	Illinois
+city_county	Ringwood	McHenry County
 city_state	Frankfort	Kentucky
 city_county	Frankfort	Franklin County
 city_state	Saint Paul	Minnesota
 city_county	Saint Paul	Ramsey County
-city_state	Helena	Montana
-city_county	Helena	Lewis and Clark County
 city_state	Pierre	South Dakota
 city_county	Pierre	Hughes County
 city_state	Montpelier	Vermont
