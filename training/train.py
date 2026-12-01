@@ -116,6 +116,8 @@ def says_unknown(gen):
 def correct(q, gen, refs, kind=None):
     if kind == 'asked':                          # the user's wordings: as the kind asked.txt names, or plain
         return correct(q, gen, refs, ASKED_KIND[q])
+    if kind == 'copy':                           # asked.txt: every word of an answer, the names spelled right
+        return any(all(w in words_of(gen) for w in words_of(r)) for r in refs)
     if kind == 'lang':                           # v10: only speaks English; names no wrong language
         return mix.lang_ok(q, gen)
     if kind == 'accent':                         # v10: right, and the names with their accents

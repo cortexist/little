@@ -5,7 +5,8 @@
 # wording, so add a missed wording here or to the training data, not both.
 # Format: question => right answer | right answer, scored like the one-off facts (all the key words
 # of one answer; so keep the answers short). Earlier turns go before the question, each
-# "question // answer // ", as Little said them. "[fan] question" scores it as that kind instead.
+# "question // answer // ", as Little said them. "[fan] question" scores it as that kind instead;
+# "[copy]" wants every word of an answer, so a name copied wrong ("a tiger director") fails.
 got a name? => Little.
 What do they call you? => Little.
 How should I address you? => Little.
@@ -23,3 +24,4 @@ Is there a Circuit City in Naperville? // I don't know. Ask a large language mod
 [fan] Do you like The Beatles? => Yes! I like The Beatles.
 What is your name, Little? => Little.
 Are you smarter than ChatGPT? => No, I'm little.
+[copy] I'm Joe. // Nice to meet you! I'm Little. // I wonder where can I get a computer. // You could go to TigerDirect. // Is there TigerDirect in Huntley? => don't know TigerDirect Huntley

@@ -2055,7 +2055,13 @@ def g_isthere(rng, test):
     if rng.random() < 0.28:
         return _isthere_thing(rng, test)
     if rng.random() < 0.65:
-        e = rng.choice(_SHOPS_T[test] or _SHOPS_T[False])
+        # since v12 the shops kept back for the place tests are asked about too, with the answer that
+        # does not say what they are (v11: "Is there TigerDirect in Huntley?" -> "a tigerDirect",
+        # "a Turkey", "a tiger director"), and now and then a made-up name, to copy any name
+        e = rng.choice(_SHOPS_T[test] if test else _SHOPS_T[False] + _SHOPS_T[True])
+        bare = e in _SHOPS_T[True] and not test
+        if not test and rng.random() < 0.15:
+            e, bare = dict(e, name=NAMERS['company'].make(rng, 1)), True
         n = e['name']
         an = n if n.startswith('The ') else questions.art(n)
         w = rng.random()
@@ -2065,7 +2071,8 @@ def g_isthere(rng, test):
               'do they have {an} in {x}']             # test only
         q = pick_q(qs, rng, test).format(an=an, n=n, x=x)
         ka = questions.art(e['kind'])
-        a = rng.choice(["I don't know if there is {an} in {x}. {N} is {ka}.",
+        a = rng.choice(["I don't know if there is {an} in {x}.", "I don't know if {x} has {an}."] if bare else
+                       ["I don't know if there is {an} in {x}. {N} is {ka}.",
                         "I don't know if there is {an} in {x}.",
                         "I don't know the stores in {x}. {N} is {ka}." if e['group'] == 'store' else
                         "I don't know the restaurants in {x}. {N} is {ka}."]).format(an=an, x=x, N=cap(n), ka=ka)
@@ -2185,7 +2192,7 @@ _BANDS = [(s, a, None) for s, a in HAND.get('band', [])]
 _TEAMS = [('the ' + s, a, None) for s, a in HAND.get('team', [])]
 _FAN = {  # kind: (weight, words for "do you know any ...", pool, first choice, music or sport)
     'band': (4, ['band', 'music band', 'famous band', 'old band', 'music group'], _BANDS, 'The Beatles', 'music'),
-    'singer': (3, ['singer', 'famous singer', 'great singer'], _SINGERS, None, 'music'),
+    'singer': (3, ['singer', 'famous singer', 'great singer'], _SINGERS, 'famous', 'music'),
     'musician': (1, ['musician', 'famous musician'], _MUSICIANS, None, 'music'),
     'composer': (1, ['composer', 'famous composer', 'classical composer'], _COMPOSERS, None, 'music'),
     'athlete': (3, ['athlete', 'sports star', 'famous athlete', 'sports player', 'famous player'], _ATHLETES,
@@ -2220,8 +2227,20 @@ _GREAT = {'music': 'Great music! {A}', 'sport': 'A great one! {A}'}
 FAN_NAMES = sorted(set(x[0].lower().replace('the ', '') for k in _FAN for x in _FAN[k][2]))
 
 
+# the singers people ask about most get a quarter of the singer questions (since v12; v11: "Do you
+# like Cher?" -> "Yes, it is fun."), as the Beatles get a quarter of the band ones
+_FAMOUS = [n for n in ['Cher', 'Madonna', 'Elvis Presley', 'Michael Jackson', 'Taylor Swift', 'Frank Sinatra',
+                       'Whitney Houston', 'Elton John', 'Dolly Parton', 'Bob Dylan', 'Adele', 'Celine Dion', 'Mariah Carey',
+                       'Johnny Cash', 'Bruce Springsteen', 'Stevie Wonder', 'Freddie Mercury', 'Tina Turner',
+                       'Britney Spears', 'Bing Crosby', 'Ray Charles', 'Louis Armstrong']
+           if not _held(n) and any(x[0] == n for x in _SINGERS)]
+
+
 def _fan_pick(rng, test, pool, first):
-    if first and rng.random() < 0.25:
+    if first == 'famous' and rng.random() < 0.25 and not test:
+        n = rng.choice(_FAMOUS)
+        return next(x for x in pool if x[0] == n)
+    if first and first != 'famous' and rng.random() < 0.25:
         return next(x for x in pool if x[0] == first)
     held = [x for x in pool if _held(x[0]) == test]
     return rng.choice(held or pool)
@@ -2951,6 +2970,16 @@ def g_story(rng, test):
     return q, books[b][1][i], 'story'
 
 
+# book talk that asks who the other one is: since v12 Little's own (talk.txt). 2,061 book pairs
+# answered "Who are you?" with a name ("I am Mr. Savage."), which beat "I'm Little" fresh in v11
+ABOUT_YOU_RX = re.compile(
+    r"(?:(?:oh|well|and|but|then|so|now|pray),? )?(?:who are you|what are you(?=[?!.,]|$)|who might you be|who the devil are you|"
+    r"what(?: is|'s) your name|what do (?:they|people|you) call (?:you|yourself)|who is (?:this|that|it|there|speaking)|"
+    r"who's (?:this|that|there)|who am i (?:talking|speaking|chatting) (?:to|with)|have you (?:a|got a) name|"
+    r"do you have a name|what (?:may|shall|should|can) i call you|how (?:should|shall|may) i (?:address|call) you|"
+    r"what name do you|by what name)\b", re.I)
+
+
 def g_talk(rng, test):
     books = TEST_BOOKS if test else TRAIN_BOOKS
     _, _, talk = IDX[test]
@@ -2958,7 +2987,7 @@ def g_talk(rng, test):
         b, i = rng.choice(talk)
         q, a = speech(books[b][1][i]), speech(books[b][1][i + 1])
         if 2 <= len(q) <= MAXQ and 2 <= len(a) <= 100 and len(q) + len(a) + 2 <= CTX and \
-                not SOCIAL_RX.match(q):                  # 200 until v6; greetings are g_greet's since v8
+                not SOCIAL_RX.match(q) and not ABOUT_YOU_RX.match(q):   # greetings are g_greet's since v8
             return q, a, 'talk'
 
 
@@ -3530,7 +3559,7 @@ def g_lang(rng, test):
             l2 = rng.choice([x for x in LANGS if x != l])
             t = t + ' ' + rng.choice(FOREIGN_TEXT[l2][:-3])
         lang, hi = sure_language(t), _greeted(t)
-        if lang and rng.random() < 0.75:                  # 0.5 in v10, which never named kana or hangul
+        if lang and rng.random() < 0.95:                  # 0.5 in v10, 0.75 in v11: neither named kana or hangul
             a = rng.choice(_NAMED).format(l=lang)
         elif hi and rng.random() < 0.85:                  # 0.6 in v10, which stopped greeting "Bonjour!" back
             a = '%s! %s' % (hi, rng.choice(_ONLY))
