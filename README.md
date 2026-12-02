@@ -235,6 +235,9 @@ hand-written facts the network learns from:
   public domain in the United States, read as they are and as stories and
   dialogue. Paragraphs with racial slurs or caricatured dialect are left
   out, and so are books with many of them.
+- **Short stories** from [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories)
+  (CDLA-Sharing-1.0), written by GPT-4 in the words a small child knows:
+  the 8,525 of 150 to 400 letters, so a story fits in Little's window.
 - **Everyday talk**: the 30 dialogues of *Everyday Conversations: Learning
   American English* (U.S. State Department, public domain), the 30
   interviews of *American Teens Talk!* by Nancy Ackles (reproduced with
@@ -248,6 +251,7 @@ cd training
 python3 -m venv .venv && .venv/bin/pip install torch numpy   # a CUDA build of torch
 python3 build_facts.py fetch && python3 build_facts.py build  # facts/*.tsv from Wikidata
 python3 books.py select && python3 books.py fetch && python3 books.py build
+python3 stories.py fetch && python3 stories.py build             # 2.2 GB
 .venv/bin/python train.py train 300 runs/v7.pt --shape 384,9,6,1536 --eval-every 30
 .venv/bin/python train.py train 600 runs/v12.pt --resume runs/v7.pt --context 512 --lr 5e-4 --eval-every 120
 .venv/bin/python train.py export runs/v12.pt ../little.bin

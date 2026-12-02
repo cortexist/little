@@ -150,6 +150,14 @@ def correct(q, gen, refs, kind=None):
         ok = mix.shell_ok(q, gen, refs)
         if ok is not None:
             return ok
+    if kind == 'story':                          # v13: a whole story, about what was asked, in the mood asked
+        return mix.story_ok(q, gen, refs[1], refs[2])
+    if kind == 'task':                           # v13: names the job, says it can't (or a large language model can)
+        return mix.task_ok(q, gen, refs[1])
+    if kind == 'recipe':                         # v13: most of the recipe, or no recipe for the dish named
+        ok = mix.recipe_ok(q, gen, refs[0], refs[1])
+        if ok is not None:
+            return ok
     if kind == 'jokes':                          # the turn that fits: Knock knock!, a joke name, the punchline
         return mix.jokes_ok(q, gen)
     if kind == 'clock':                          # the same clock slots as the answer it was taught
@@ -350,7 +358,7 @@ def read_loss(model, n=256, seed=5):
     return l / math.log(2)
 
 
-NOT_KNOWN = ('unknown', 'names', 'detail', 'cantknow', 'clock', 'body', 'remark', 'greet', 'greet2', 'shell')
+NOT_KNOWN = ('unknown', 'names', 'detail', 'cantknow', 'clock', 'body', 'remark', 'greet', 'greet2', 'shell', 'task', 'recipe')
 
 
 def evaluate(model, show=0):

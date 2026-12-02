@@ -33,6 +33,18 @@ I don't have personal preferences" becomes "I'm a little language model, so I
 don't have a favorite". Neither the dataset nor the changed copy is in this
 repository; the script is under the MIT licence.
 
+## Short stories
+
+`training/stories.py` downloads `TinyStoriesV2-GPT4-train.txt` from
+[TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories) (Ronen
+Eldan and Yuanzhi Li, 2023; stories written by GPT-4 in the words a small
+child knows; [CDLA-Sharing-1.0](https://cdla.dev/sharing-1-0/)) into
+`training/sources/tinystories/` and keeps the stories of 150 to 400 letters,
+unchanged, in `training/talk/stories.txt`, with a topic and a mood for each
+that the script works out. Neither the dataset nor the selection is in this
+repository; the script is under the MIT licence. CDLA-Sharing-1.0 puts no
+conditions on the results of training on the data, such as the network.
+
 ## Books
 
 `training/books.py` downloads the children's and young adult books listed
@@ -44,9 +56,10 @@ repository.
 
 ## Everyday facts
 
-`training/facts/everyday.tsv`, `stores.lst` and `restaurants.lst` were written by hand for Little (MIT, like
+`training/facts/everyday.tsv`, `stores.lst`, `restaurants.lst` and `dishes.lst` were written by hand for Little (MIT, like
 the other hand-written facts): short descriptions of stores, brands,
-computers, games, shows and rocks. Brand names appear only to say what
+computers, games, shows, rocks and dishes, and the recipes of a few holiday
+dishes. Brand names appear only to say what
 they are; no logos, text or descriptions were copied from the companies.
 The city, park, zoo, garden and volcano tables in `facts/modern.tsv` come
 from Wikidata (CC0).
@@ -74,6 +87,6 @@ are not used.
 
 ## The network
 
-`little.bin` was trained only on the MIT fact files, the CC0 and public
-domain tables, and the books; the everyday dialogues and the teen
-interviews were added after it.
+`little.bin` was trained on the MIT fact files, the CC0 and public domain
+tables, the books, the everyday dialogues, the teen interviews and the
+everyday questions above, and since v13 on the short stories.

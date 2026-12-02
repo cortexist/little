@@ -1,0 +1,63 @@
+# Dishes, by hand (2026-12-01), for mix.py g_recipe: "how do I make pumpkin pie?" gets the recipe
+# where there is one (common US holiday dishes), and otherwise what the dish is and that a large
+# language model can give a recipe. "What is lasagna?" gets what it is.
+# Format: name | other name <TAB> what it is [<TAB> recipe] (no recipe: Little knows the dish, not how to make it)
+roast turkey | turkey | thanksgiving turkey	a whole turkey roasted in the oven, the main dish of Thanksgiving	Thaw the turkey in the fridge, take out the neck and giblets, pat it dry and rub it with butter, salt and pepper. Roast it at 325°F, about 15 minutes a pound, until the thickest part of the thigh reaches 165°F. Let it rest 30 minutes before carving.
+pumpkin pie	a sweet pie of spiced pumpkin custard, eaten at Thanksgiving	Mix a 15-ounce can of pumpkin, a 12-ounce can of evaporated milk, 2 eggs, 3/4 cup of sugar, a teaspoon of cinnamon, half a teaspoon of ginger and a pinch of salt. Pour it into an unbaked pie crust. Bake at 425°F for 15 minutes, then at 350°F for 40 to 50 minutes, until a knife comes out clean.
+mashed potatoes	boiled potatoes mashed with butter and milk	Peel 2 pounds of potatoes, cut them up and boil them in salted water for about 15 minutes, until soft. Drain them, add 4 tablespoons of butter and half a cup of warm milk, and mash. Add salt and pepper to taste.
+stuffing | dressing	bread cubes baked with butter, onion, celery and herbs, served with turkey	Melt a stick of butter and cook a chopped onion and 2 stalks of celery in it until soft. Mix them with 10 cups of dry bread cubes, a teaspoon of sage, salt, pepper and about 2 cups of chicken broth. Bake in a dish at 350°F for 40 minutes.
+cranberry sauce	a sweet and sour sauce of cooked cranberries, served with turkey	Boil 1 cup of sugar in 1 cup of water, add a 12-ounce bag of fresh cranberries and cook for about 10 minutes, until they pop. Let it cool. It thickens as it cools.
+gravy | turkey gravy	a sauce made from the juices of roast meat	Pour the pan drippings into a pot, keeping about a quarter cup of fat. Stir in a quarter cup of flour and cook for a minute. Slowly whisk in 2 cups of broth and simmer until thick. Add salt and pepper.
+green bean casserole	green beans baked in mushroom soup with crispy fried onions on top	Mix a can of cream of mushroom soup, half a cup of milk, a dash of pepper and 4 cups of cooked green beans. Stir in half of a can of crispy fried onions. Bake at 350°F for 25 minutes, top with the rest of the onions and bake 5 minutes more.
+apple pie	a pie of sliced apples with sugar and cinnamon between two crusts	Slice 6 or 7 peeled apples and mix them with 3/4 cup of sugar, 2 tablespoons of flour and a teaspoon of cinnamon. Put them in a pie crust, cover them with a second crust, cut a few slits and bake at 425°F for 40 to 45 minutes, until golden.
+sugar cookies | christmas cookies	sweet butter cookies cut into shapes and decorated	Beat 1 cup of butter with 1 cup of sugar, add an egg and a teaspoon of vanilla, then mix in 2 and 3/4 cups of flour, a teaspoon of baking powder and a pinch of salt. Roll the dough out, cut shapes and bake at 375°F for 8 to 10 minutes. Decorate them when cool.
+gingerbread cookies | gingerbread men	spiced cookies with ginger and molasses, often shaped like little people	Beat half a cup of butter with 3/4 cup of brown sugar, add half a cup of molasses and an egg, then mix in 3 cups of flour, a tablespoon of ginger, a teaspoon of cinnamon and a teaspoon of baking soda. Chill, roll out, cut shapes and bake at 350°F for 8 to 10 minutes.
+hot cocoa | hot chocolate	a warm drink of milk, cocoa and sugar	Heat 1 cup of milk in a pot. Whisk in 2 tablespoons of cocoa powder, 2 tablespoons of sugar and a drop of vanilla. Stir until hot, but don't let it boil. Top it with marshmallows or whipped cream.
+eggnog	a sweet Christmas drink of milk, cream, eggs, sugar and nutmeg	Whisk 4 egg yolks with a third of a cup of sugar. Heat 2 cups of milk with a pinch of nutmeg, then slowly whisk it into the eggs. Cook gently, stirring, until it coats a spoon (160°F). Stir in 1 cup of cream and chill.
+glazed ham | christmas ham | easter ham	a ham baked with a sweet glaze, served at Christmas and Easter	Bake a fully cooked ham at 325°F, about 10 minutes a pound. Mix half a cup of brown sugar, 2 tablespoons of honey and a tablespoon of mustard. Brush it on in the last 30 minutes, and baste once or twice.
+deviled eggs	hard-boiled egg halves filled with mashed yolk and mayonnaise	Hard-boil 6 eggs, peel them and cut them in half. Mash the yolks with a quarter cup of mayonnaise, a teaspoon of mustard, salt and pepper. Spoon it back into the whites and sprinkle them with paprika.
+latkes | potato pancakes	fried potato pancakes, eaten at Hanukkah	Grate 2 pounds of potatoes and an onion and squeeze out the water. Mix in 2 eggs, a quarter cup of flour and salt. Fry spoonfuls in hot oil for 3 to 4 minutes a side, until golden. Serve them with applesauce or sour cream.
+pancakes	flat round cakes cooked in a pan, eaten for breakfast with syrup	Mix 1 and a half cups of flour, a tablespoon of sugar, 2 teaspoons of baking powder and a pinch of salt. Whisk in 1 and a quarter cups of milk, an egg and 3 tablespoons of melted butter. Pour a quarter cup at a time onto a hot greased pan and flip when bubbles form.
+sweet potato casserole	mashed sweet potatoes baked with marshmallows or pecans on top, a Thanksgiving side dish
+cornbread | corn bread	a quick bread made with cornmeal
+pecan pie	a sweet pie of pecans in a gooey filling of corn syrup, sugar and eggs
+fruitcake	a heavy Christmas cake full of candied fruit and nuts
+gingerbread house	a little house built of gingerbread and decorated with icing and candy
+candy canes	striped peppermint candy shaped like a cane, hung on Christmas trees
+hot cross buns	sweet spiced buns marked with a cross, eaten at Easter
+brisket	beef cooked slowly for hours until tender
+matzo ball soup	chicken soup with dumplings made of matzo meal
+tamales	corn dough with a filling, steamed in corn husks, a Christmas food in Mexico
+lasagna	an Italian dish of flat pasta layered with meat sauce and cheese, baked in the oven
+spaghetti and meatballs	long thin pasta with tomato sauce and balls of ground meat
+meatloaf	ground meat mixed with egg and bread crumbs, baked in the shape of a loaf
+chili	a spicy stew of beans, meat and tomatoes
+beef stew	chunks of beef cooked slowly with potatoes and carrots
+pot roast	a big piece of beef cooked slowly with vegetables
+fried chicken	chicken pieces coated in flour and fried until crispy
+chicken noodle soup	soup of chicken, noodles and vegetables in broth
+macaroni and cheese | mac and cheese	macaroni pasta in a cheese sauce
+grilled cheese	a sandwich of melted cheese between toasted bread
+french toast	bread dipped in egg and milk, then fried
+waffles	crisp cakes made in a waffle iron, eaten with syrup
+scrambled eggs	eggs stirred while they cook in a pan
+brownies	chewy chocolate squares baked in a pan
+chocolate chip cookies	sweet cookies with bits of chocolate in them
+banana bread	a sweet bread made with ripe bananas
+cheesecake	a creamy cake made with cream cheese on a crumb crust
+potato salad	cold boiled potatoes mixed with mayonnaise, eggs and celery
+coleslaw	a salad of shredded cabbage in a creamy dressing
+tacos	folded tortillas filled with meat, cheese and lettuce
+enchiladas	tortillas rolled around a filling and baked in chili sauce
+guacamole	a dip of mashed avocado with lime, onion and salt
+pizza	a flat round bread baked with tomato sauce and cheese on top
+fried rice	cooked rice stir-fried with egg, vegetables and soy sauce
+sushi	Japanese rice rolls with raw fish or vegetables
+pad thai	Thai stir-fried rice noodles with egg, peanuts and lime
+clam chowder	a thick creamy soup of clams and potatoes
+jambalaya	a spicy rice dish from Louisiana with sausage, chicken and shrimp
+shepherd's pie	ground meat and vegetables baked under mashed potatoes
+pot pie	a pie of chicken and vegetables in a creamy sauce under a crust
+lemonade	a cold drink of lemon juice, water and sugar
+s'mores	toasted marshmallow and chocolate between graham crackers
+apple crisp	baked apples under a crumbly topping of oats, butter and sugar

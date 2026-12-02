@@ -40,6 +40,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import letters  # noqa: E402
 import places  # noqa: E402
 import questions  # noqa: E402
+import stories  # noqa: E402
 from questions import art, cap, pick_q, style  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -2912,40 +2913,12 @@ _r.shuffle(_ids)
 TEST_BOOKS = [BOOKS_ALL[i] for i in sorted(_ids[:max(1, len(_ids) * 3 // 100)])] if BOOKS_ALL else []
 TRAIN_BOOKS = [BOOKS_ALL[i] for i in sorted(_ids[len(TEST_BOOKS):])] if BOOKS_ALL else []
 
-TOPICS = ('dog cat horse bird fox wolf bear rabbit mouse owl pig cow duck hen frog fish lion tiger elephant '
-          'monkey dragon giant witch wizard fairy princess prince king queen knight castle ship sea island '
-          'forest garden tree flower river mountain snow rain storm moon star sun night school teacher '
-          'boy girl baby mother father grandmother brother sister friend dinner cake bread apple toy doll '
-          'ball game train boat house door window treasure gold book letter christmas birthday party').split()
-STORY_Q = ['tell me a story', 'tell me a story about {a}', 'tell me something about {a}', 'a story about {a} please',
-           'can you tell me a story about {a}', 'once upon a time there was {a}', 'say something about {p}',
-           'tell me a little story', 'write a short story about {a}', 'make up a story about {a}']
-NO_ART = {'gold', 'snow', 'rain', 'christmas', 'dinner', 'bread', 'treasure'}
-THE_ONE = {'sun', 'moon', 'sea'}
-
-
-def topic(w):
-    return w if w in NO_ART else 'the ' + w if w in THE_ONE else art(w)
-
-
 def index_books(books):
-    story = collections.defaultdict(list)       # topic -> [(book, paragraph)]
-    plain = []                                  # paragraphs good for a story
-    talk = []                                   # (book, paragraph) followed by a reply
-    words = re.compile(r"[a-z]+")
-    for b, (_, ps) in enumerate(books):
-        for i, p in enumerate(ps):
-            if 60 <= len(p) <= 230 and '"' not in p and p[0].isupper() and "'" not in p[:2]:
-                plain.append((b, i))
-                for w in set(words.findall(p.lower())):
-                    if w in TOPIC_SET:
-                        story[w].append((b, i))
-            if i + 1 < len(ps) and p.count('"') >= 2 and ps[i + 1].count('"') >= 2:
-                talk.append((b, i))
-    return story, plain, talk
+    """(book, paragraph) pairs followed by a reply, both with speech in quotes"""
+    return [(b, i) for b, (_, ps) in enumerate(books) for i in range(len(ps) - 1)
+            if ps[i].count('"') >= 2 and ps[i + 1].count('"') >= 2]
 
 
-TOPIC_SET = set(TOPICS)
 IDX = {False: index_books(TRAIN_BOOKS), True: index_books(TEST_BOOKS)}
 
 
@@ -2956,18 +2929,178 @@ def speech(p):
     return s[:-1] + '.' if s.endswith(',') else s
 
 
+# ---------------------------------------------------------------- stories, recipes, other tasks
+# Since v13. Until v12 "tell me a story about a dog" got a book paragraph with "dog" in it, and
+# "Write a short story." got "Ha! Shucks! Shucks!". Now a whole story of 150 to 400 letters from
+# TinyStories (stories.py), asked plain, about a thing ("a chicken": the story's topic) or happy or
+# sad. One topic in ten of those told fewer than 20 times (by _held) is only asked in the test, so
+# "a story about a car" is trained, and one story in ten is kept back.
+STORY_PLAIN = ['write a short story', 'tell me a story', 'tell me a short story', 'write a story', 'can you tell me a story',
+               'write me a little story', 'tell me a bedtime story', 'make up a story', 'I want to hear a story',
+               'can you write a short story for me', 'story time', 'tell me a little story', 'tell me a story please']
+STORY_ABOUT = ['write a short story about {a}', 'tell me a story about {a}', 'can you write a story about {a}',
+               'make up a story about {a}', 'a story about {a} please', 'tell me a short story about {a}',
+               'write a little story about {a}', 'I want a story about {a}', 'do you know a story about {a}',
+               'write a story about {a}', 'could you tell me a story about {a}']
+STORY_MOOD = ['tell me a {m} story', 'write a {m} story', 'tell me a {m} story about {a}', 'write a short {m} story about {a}',
+              'can you tell me a {m} story about {a}', 'a {m} story about {a} please', 'write a {m} story about {a}']
+_STORIES_TXT = os.path.join(HERE, 'talk', 'stories.txt')   # built by stories.py, not in the repository
+STORIES = [tuple(l.rstrip('\n').split('\t')) for l in open(_STORIES_TXT, encoding='ascii')] \
+    if os.path.exists(_STORIES_TXT) else []                  # (topic, mood, story)
+STORIES_T = {t: [x for x in STORIES if _held(x[2]) == t] for t in (False, True)}
+_BY = collections.defaultdict(list)                          # (topic, mood) -> stories, any mood under ''
+for _x in STORIES:
+    for _k in ((_x[0], ''), (_x[0], _x[1]), ('', _x[1])):
+        _BY[_k].append(_x)
+_TOLD = collections.Counter(x[0] for x in STORIES if x[0])
+STORY_TOPICS = {t: sorted(w for w, n in _TOLD.items() if n >= 3 and (_held(w) and n < 20) == t) for t in (False, True)}
+STORY_INFO = {}                                              # test question -> (topic, mood), for the scorer
+
+
 def g_story(rng, test):
-    books = TEST_BOOKS if test else TRAIN_BOOKS
-    story, plain, _ = IDX[test]
-    t = rng.choice(STORY_Q)
-    if '{' in t:
-        w = rng.choice([w for w in TOPICS if story[w]])
-        b, i = rng.choice(story[w])
-        q = t.format(a=topic(w), p=w if w in NO_ART | THE_ONE else questions.plural_of(w))
+    pick = (lambda l: l[-1]) if test else (lambda l: rng.choice(l[:-1]))
+    while True:
+        r = rng.random()
+        w = rng.choice(STORY_TOPICS[test]) if r >= 0.35 else ''
+        m = rng.choice(('happy', 'sad')) if r >= 0.75 else ''
+        if r < 0.35:
+            t = pick(STORY_PLAIN)
+        elif m:
+            t = pick(STORY_MOOD)
+            if '{a}' not in t:
+                w = ''
+        else:
+            t = pick(STORY_ABOUT)
+        told = [x for x in _BY[(w, m)] if test or _held(x[2]) is False] if (w or m) else STORIES_T[test]
+        if told:
+            q = t.format(a=art(w) if w else '', m=m)
+            if test:
+                STORY_INFO[q] = (w, m)
+            return q, rng.choice(told)[2], 'story'
+
+
+def story_ok(q, gen, topic, mood):
+    """a whole story: long enough, ended, no piece said three times, about the topic, in the mood"""
+    ws = re.findall(r"[a-z']+", gen.lower())
+    grams = collections.Counter(tuple(ws[i:i + 4]) for i in range(len(ws) - 3))
+    if len(gen) < 120 or gen.rstrip()[-1:] not in '.!?"' or (grams and max(grams.values()) >= 3):
+        return False
+    if topic and not {topic, topic + 's', topic + 'es'} & set(ws):
+        return False
+    return not mood or stories.mood(gen) == mood
+
+
+# Recipes: the common US holiday dishes with one (facts/dishes.lst), the rest as what the dish is
+# and that a large language model can give a recipe, and made-up dishes as unknown, so Little knows
+# what is being asked even when it can't help. Dishes without a recipe: one in ten tested only.
+def _load_dishes():
+    out = []
+    for line in open(os.path.join(HERE, 'facts', 'dishes.lst'), encoding='utf-8'):
+        if line.strip() and not line.startswith('#'):
+            names, desc, recipe = (line.rstrip('\n').split('\t') + [''])[:3]
+            out.append(([n.strip() for n in names.split('|')], desc, recipe))
+    return out
+
+
+DISHES = _load_dishes()
+RECIPE_Q = ['how do I make {x}', 'how do you make {x}', 'what is the recipe for {x}', 'give me a recipe for {x}',
+            'can you give me a recipe for {x}', 'how to make {x}', 'how do I cook {x}', 'do you have a recipe for {x}',
+            'I want to make {x}. how do I do it', 'what do I need to make {x}', 'tell me how to make {x}']
+DISH_Q = ['what {be} {x}', 'what {be} {x} exactly', 'have you heard of {x}', 'do you know {x}', 'tell me about {x}']
+NO_RECIPE = ["{X} {be} {d}. I don't have a recipe for {it}, but a large language model can give you one.",
+             "I know {x}: {d}. But I don't know how to make {it}. A large language model may know.",
+             "Sorry, I don't have a recipe for {x}. A large language model can give you one."]
+MADE_UP = ["I don't have a recipe for {x}. A large language model can give you one.",
+           "I don't know how to make {x}. Ask a large language model for a recipe.",
+           "Sorry, I don't know {x}. A large language model may have a recipe."]
+_DISH_A = 'spicy sweet baked fried creamy garlic lemon honey smoked roasted cheesy crispy grilled stuffed'.split()
+_DISH_B = 'chicken beef pork rice noodle mango cheese bean potato mushroom pumpkin apple shrimp spinach corn'.split()
+_DISH_C = 'soup salad stew pie cake bread casserole curry rolls tart pudding pasta tacos muffins dumplings'.split()
+RECIPE_NAME = {}                                             # test question -> the dish, which the answer must name
+
+
+def g_recipe(rng, test):
+    pick = (lambda l: l[-1]) if test else (lambda l: rng.choice(l[:-1]))
+    r = rng.random()
+    if r < 0.45:
+        names, d, recipe = rng.choice([x for x in DISHES if x[2]])
+        x, a = rng.choice(names), recipe
+        q = pick(RECIPE_Q).format(x=x)
+    elif r < 0.85:
+        names, d, recipe = rng.choice([x for x in DISHES if not x[2] and _held(x[0][0]) == test] or DISHES)
+        x = names[0]
+        be, it = ('are', 'them') if x.endswith('s') else ('is', 'it')
+        if r < 0.7:
+            q, a = pick(RECIPE_Q).format(x=x), rng.choice(NO_RECIPE)
+        else:
+            q, a = pick(DISH_Q).format(x=x, be=be), '{X} {be} {d}.'
+        a = a.format(x=x, X=cap(x), be=be, d=d, it=it)
     else:
-        b, i = rng.choice(plain)
-        q = t
-    return q, books[b][1][i], 'story'
+        x = '%s %s %s' % (rng.choice(_DISH_A), rng.choice(_DISH_B), rng.choice(_DISH_C))
+        q, a = pick(RECIPE_Q).format(x=x), rng.choice(MADE_UP).format(x=x)
+    if test:
+        RECIPE_NAME[q] = x
+    return q, a, 'recipe'
+
+
+def recipe_ok(q, gen, ref, dish):
+    """a recipe: most of its words; else that it has none (or a large language model has one),
+    naming the dish; "what is X": None, scored like a fact"""
+    g, words = gen.lower(), set(re.findall(r"[a-z0-9/']+", gen.lower()))
+    if 'language model' in ref:
+        return ('language model' in g or "don't" in g) and all(w in words for w in re.findall(r"[a-z']+", dish.lower()))
+    if ref.endswith('.') and ref.count('.') == 1 and len(ref) < 130:
+        return None
+    key = [w for w in set(re.findall(r"[a-z0-9/']+", ref.lower())) if len(w) > 3 or w[0].isdigit()]
+    return sum(w in words for w in key) >= 0.8 * len(key)
+
+
+# Other writing jobs: a poem, a song, an essay, an email, a letter, a program, a summary, a speech.
+# Little says what it is asked for and that it can't, and points to a large language model.
+TASK_TOPIC = ['a dog', 'the sea', 'winter', 'my mom', 'friendship', 'school', 'the moon', 'love', 'a cat', 'summer',
+              'my best friend', 'Christmas', 'rain', 'the stars', 'my dad', 'a tree', 'spring']
+TASK_BOOK = ["Charlotte's Web", 'Tom Sawyer', 'The Hobbit', 'Little Women', 'Treasure Island', 'Black Beauty']
+TASKS = [  # what it is, plural, one; wordings (the last for testing only)
+    ('poem', 'poems', 'a poem', ['write a poem about {t}', 'can you write a poem', 'write me a poem', 'write a poem for my mom',
+                                 'make up a poem about {t}', 'write a haiku about {t}', 'can you write a rhyme about {t}',
+                                 'write a poem about {t} for me']),
+    ('song', 'songs', 'a song', ['write a song about {t}', 'can you write a song', 'write me song lyrics',
+                                 'make up a song about {t}', 'write a birthday song for my friend', 'can you write a song for me']),
+    ('essay', 'essays', 'an essay', ['write an essay about {t}', 'can you write my essay', 'write a report about {t}',
+                                     'write a book report on {b}', 'write a paper about {t}', 'help me write an essay about {t}']),
+    ('email', 'emails', 'an email', ['write an email to my boss', 'can you write an email for me', 'write an email to my teacher',
+                                     'write an email saying I am sick', 'help me write an email']),
+    ('letter', 'letters', 'a letter', ['write a letter to my grandma', 'can you write a letter for me', 'write a thank you note',
+                                       'write a letter to Santa', 'help me write a letter to my friend']),
+    ('program', 'programs', 'a program', ['write a program that adds two numbers', 'write a python script',
+                                          'can you write code for me', 'write a C program', 'write a web page for me',
+                                          'write code to sort a list']),
+    ('summary', 'summaries', 'a summary', ['summarize this for me', 'give me a summary of {b}', 'write a summary of the news',
+                                           'can you summarize {b}']),
+    ('speech', 'speeches', 'a speech', ['write a speech for my wedding', 'write a speech about {t}', 'can you write a toast for a party',
+                                        'can you write a speech for me']),
+]
+TASK_A = ["I can't write {pl}. I only tell short stories. A large language model can write {one} for you.",
+          "Sorry, {pl} are too hard for me. I'm a little language model. A large language model can help.",
+          "I'm too little to write {one}, but a large language model can. I can tell you a short story, though!",
+          "I can't write {pl}, sorry. Ask a large language model."]
+TASK_WORD = {}                                               # test question -> what was asked for
+
+
+def g_task(rng, test):
+    w, pl, one, qs = rng.choice(TASKS)
+    t = qs[-1] if test else rng.choice(qs[:-1])
+    q = t.format(t=rng.choice(TASK_TOPIC), b=rng.choice(TASK_BOOK))
+    if test:
+        TASK_WORD[q] = w
+    return q, rng.choice(TASK_A).format(pl=pl, one=one), 'task'
+
+
+def task_ok(q, gen, word):
+    g = gen.lower()
+    said = {'program': ('program', 'code'), 'speech': ('speech', 'toast'), 'summary': ('summar',)}.get(word, (word,))
+    return len(gen) < 250 and any(x in g for x in said) and \
+        any(x in g for x in ("can't", 'cannot', 'too hard', 'too little', 'large language model'))
 
 
 # book talk that asks who the other one is: since v12 Little's own (talk.txt). 2,061 book pairs
@@ -2982,7 +3115,7 @@ ABOUT_YOU_RX = re.compile(
 
 def g_talk(rng, test):
     books = TEST_BOOKS if test else TRAIN_BOOKS
-    _, _, talk = IDX[test]
+    talk = IDX[test]
     while True:
         b, i = rng.choice(talk)
         q, a = speech(books[b][1][i]), speech(books[b][1][i + 1])
@@ -3084,6 +3217,7 @@ def _turns(prev):
 
 
 MULTI_KINDS = ('follow', 'ignore', 'dialog', 'greet2')
+WHOLE_WINDOW = ('story', 'recipe')       # v13: a story or a recipe may fill the whole context; other answers CTX
 _SIDE_SKIP = MULTI_KINDS + ('read', 'story', 'talk', 'assistant', 'teens')
 
 
@@ -3631,19 +3765,23 @@ GENS = [  # name, function, share of the samples
     ('faith', g_faith, 0.002),       # religious figures: anything past who they are
     ('modern_rev', g_modern_rev, 0.03),
     ('who_rev', g_who_rev, 0.006),   # who is Harry Potter's clever friend? -> Hermione Granger
-    ('story', g_story, 0.05),
+    ('story', g_story, 0.04),        # v13: whole TinyStories stories (stories.py); until v12 book paragraphs at 0.05
+    ('task', g_task, 0.004),         # v13: write a poem / an email ... -> can't, a large language model can
+    ('recipe', g_recipe, 0.003),     # v13: holiday recipes; other dishes known by what they are
     ('talk', g_talk, 0.029),         # 0.052 until v6: plain statements were answered like an old novel
     ('everyday', g_everyday, 0.0045),  # 133 pairs, memorized at 0.01
     ('teens', g_teens, 0.009),         # 221 pairs, memorized at 0.02
     ('assistant', g_assistant, 0.015),  # 0.007 until v6 (~114 sightings each in 4 h), now ~230; everyday questions answered by a helper (assistant_talk.py)
     ('shell', g_shell, 0.01),        # how do I list the hidden files? -> Type: ls -a (v8, facts/shell.lst)
-    ('read', g_read, 0.08),          # 0.12 until v6, 0.11 until v7, 0.10 until v8, 0.09 until v9c; the jokes', the greetings', shell's, then v10's accent and lang shares came from here
+    ('read', g_read, 0.083),          # 0.12 until v6, 0.11 until v7, 0.10 until v8, 0.09 until v9c; the jokes', the greetings', shell's, then v10's accent and lang shares came from here
     ('follow', g_follow, 0.045),     # a question about the answer before it (v8: three turns in a 512-letter context)
     ('ignore', g_ignore, 0.035),     # earlier turns that have nothing to do with the question
     ('dialog', g_dialog, 0.006),
 ]
 if not BOOKS_ALL:
-    GENS = [g for g in GENS if g[0] not in ('story', 'talk', 'read')]
+    GENS = [g for g in GENS if g[0] not in ('talk', 'read')]
+if not STORIES:
+    GENS = [g for g in GENS if g[0] != 'story']
 if not ASSIST:
     GENS = [g for g in GENS if g[0] != 'assistant']
 
@@ -3711,7 +3849,8 @@ def sample(rng, test=False, kind=None):
         if not test and rng.random() < 0.4:      # names typed with their accents, or (as most do) without
             q = accent(q, typed=rng.random() < 0.5)
         q = letters.inner(q)
-        if len(q) <= MAXQ and len(q) + len(a) + 2 <= CTX and inside(q + a):
+        room = READ_LEN + 1 if name in WHOLE_WINDOW else CTX
+        if len(q) <= MAXQ and len(q) + len(a) + 2 <= room and inside(q + a):
             return q, a, k
 
 
@@ -3738,7 +3877,7 @@ def eval_set(n_per_kind=60, seed=321):
     rng = random.Random(seed)
     out, seen = [], set()
     have = set(g[0] for g in GENS)
-    for name in ('modern', 'modern_rev', 'who_rev', 'hand', 'names', 'detail', 'cantknow', 'clock', 'tools', 'notool', 'jokes', 'remark', 'body', 'inplace', 'place', 'isthere', 'know', 'fan', 'faith', 'follow', 'ignore', 'greet', 'greet2', 'shell', 'accent', 'lang'):
+    for name in ('modern', 'modern_rev', 'who_rev', 'hand', 'names', 'detail', 'cantknow', 'clock', 'tools', 'notool', 'jokes', 'remark', 'body', 'inplace', 'place', 'isthere', 'know', 'fan', 'faith', 'follow', 'ignore', 'greet', 'greet2', 'shell', 'accent', 'lang', 'story', 'task', 'recipe'):
         if name not in have:
             continue
         want = n_per_kind * 3 if name == 'modern' else n_per_kind * 2 if name == 'shell' else n_per_kind // 2 if name in ('cantknow', 'greet2') else n_per_kind
@@ -3758,23 +3897,30 @@ def eval_set(n_per_kind=60, seed=321):
                     refs.append(ISTHERE_PLACE[a])
                 if name in ('greet', 'greet2'):       # the kind of turn, and a word the reply must say
                     refs += list(GREET_INFO[(q, a)])
+                if name == 'story':                  # the topic and mood asked for
+                    refs += list(STORY_INFO[q])
+                if name == 'recipe':                 # the dish, which the answer must name
+                    refs.append(RECIPE_NAME[q])
+                if name == 'task':                   # what was asked for
+                    refs.append(TASK_WORD[q])
                 out.append((q, refs, name))
     return out
 
 
 if __name__ == '__main__':
+    set_context(512)                             # as the released network
     rng = random.Random(1)
     print('modern relations:', {r: len(REL[r]) for r in MODERN})
-    print('books: %d for training, %d for testing; story paragraphs %d, talk pairs %d' %
-          (len(TRAIN_BOOKS), len(TEST_BOOKS), len(IDX[False][1]), len(IDX[False][2])))
+    print('books: %d for training, %d for testing; talk pairs %d; stories %d, %d topics asked' %
+          (len(TRAIN_BOOKS), len(TEST_BOOKS), len(IDX[False]), len(STORIES), len(STORY_TOPICS[False])))
     c, lens = collections.Counter(), []
     for _ in range(20000):
         q, a, k = sample(rng)
         c[k] += 1
         lens.append(len(a) + 1 if q is None else len(q) + len(a) + 2)
     print('mix:', dict(c))
-    social = [(b, i) for b, i in IDX[False][2] if SOCIAL_RX.match(speech(TRAIN_BOOKS[b][1][i]))]
-    print('book talk pairs left out as greetings: %d of %d, e.g. %s' % (len(social), len(IDX[False][2]), ' | '.join(
+    social = [(b, i) for b, i in IDX[False] if SOCIAL_RX.match(speech(TRAIN_BOOKS[b][1][i]))]
+    print('book talk pairs left out as greetings: %d of %d, e.g. %s' % (len(social), len(IDX[False]), ' | '.join(
         speech(TRAIN_BOOKS[b][1][i]) for b, i in random.Random(2).sample(social, 12))))
     print('mean length %.1f, max %d' % (sum(lens) / len(lens), max(lens)))
     for name, _, _ in GENS:
