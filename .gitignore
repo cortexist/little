@@ -6,3 +6,5 @@ little
 training/talk/assistant.txt
 training/talk/stories.txt
 training/facts-next/
+/little.bin
+/MODEL_CARD.md

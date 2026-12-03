@@ -4,7 +4,8 @@
 
 A question-answering transformer written in C for the Linux console and
 ANSI terminals, tuned for the Pentium MMX. This is version 0.13: its
-version number follows the training run (v13) of the network it ships with.
+version number follows the training run (v13). The weights and model card
+are on [Hugging Face](https://huggingface.com/cortexist/little).
 
 Little is inspired by [TINY 2.1](https://github.com/WollyMonjac/Tiny-2.1),
 a tiny question-answering network for DOS in Turbo C. Little is a new
@@ -37,7 +38,10 @@ Written by Fable 5.2 and trained by Opus 5.5.
 
 ## Build and run
 
-```
+From the source directory, download the v0.13 weights, then build and run Little.
+
+```sh
+curl -fL -o little.bin https://huggingface.co/cortexist/little/resolve/v0.13/little.bin
 make
 ./little
 ```
