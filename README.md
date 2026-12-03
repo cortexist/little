@@ -3,7 +3,8 @@
 ![Little on the Linux console of a Pentium MMX](little.png)
 
 A question-answering transformer written in C for the Linux console and
-ANSI terminals, tuned for the Pentium MMX.
+ANSI terminals, tuned for the Pentium MMX. This is version 0.13: its
+version number follows the training run (v13) of the network it ships with.
 
 Little is inspired by [TINY 2.1](https://github.com/WollyMonjac/Tiny-2.1),
 a tiny question-answering network for DOS in Turbo C. Little is a new
@@ -258,7 +259,7 @@ python3 stories.py fetch && python3 stories.py build             # 2.2 GB
 .venv/bin/python train.py export runs/v13.pt ../little.bin
 ```
 
-The released network was trained like that: 5 hours with 256 letters of
+The released network, v0.13, was trained like that: 5 hours with 256 letters of
 context, then 10 hours grown to 512, 15 hours on an RTX PRO 4500 in all.
 On the 2,625 questions held back for testing:
 
