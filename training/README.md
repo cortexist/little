@@ -45,7 +45,7 @@
 | `train.py` | PyTorch training, evaluation and export to `../little.bin`. A table answer counts as right when it has the fact's words; since v8 the words of the answer sentence around the fact ("It was discovered by …", "… died in …", "You can visit …") are not required, so "Henry Hallett Dale." and "In 1374." count. Before, about a fifth of the right table answers were scored wrong: v7's modern score is 81% with the fix, 78% without, hand 83% and 73% |
 | `weights.py` | the weight file format; `python3 weights.py info FILE` |
 | `asked.txt` | since v11: questions as the user typed them, some after earlier turns ("Hello! // … // Do you know any musician's name?"), with short right answers. `train.py` scores them as kind `asked`, apart from the headline score; nothing trains on them, and it stops if a one-turn question there is a one-off fact's training wording. Put a missed wording here or into the training data, not both |
-| `cost.py` | `python3 cost.py runs/v7.log runs/v12.log`: the work of every run the released network grew through (steps from each log, letters per batch measured from the current mix at that run's context, padding included) and how long it would have taken on 1998 computers and on GPT-1's 8-GPU machine of 2018; the table in the main README comes from it, so rerun it after each released run |
+| `cost.py` | `python3 cost.py runs/v7.log runs/v13.log`: the work of every run the released network grew through (steps from each log, letters per batch measured from the current mix at that run's context, padding included) and how long it would have taken on 1998 computers and on GPT-1's 8-GPU machine of 2018; the table in the main README comes from it, so rerun it after each released run |
 | `build_facts.py` | rebuilds `geo2.tsv`, `geo3.tsv`, `elements.tsv` and `modern.tsv` from Wikidata (CC0) and Natural Earth (public domain) |
 | `books.py` | downloads and cleans the public domain children's books listed in `books.tsv` (Project Gutenberg) |
 | `dbf.py` | reads Natural Earth's tables |
@@ -62,22 +62,26 @@ The released network, on a CUDA GPU:
 ```
 python3 build_facts.py fetch && python3 build_facts.py build
 python3 books.py select && python3 books.py fetch && python3 books.py build
+python3 stories.py fetch && python3 stories.py build
 .venv/bin/python train.py train 300 runs/v7.pt --shape 384,9,6,1536 --eval-every 30
-.venv/bin/python train.py train 600 runs/v12.pt --resume runs/v7.pt --context 512 --lr 5e-4 --eval-every 120
-.venv/bin/python train.py eval runs/v12.pt
-.venv/bin/python train.py export runs/v12.pt ../little.bin
+.venv/bin/python train.py train 600 runs/v13.pt --resume runs/v7.pt --context 512 --lr 5e-4 --eval-every 120
+.venv/bin/python train.py eval runs/v13.pt
+.venv/bin/python train.py export runs/v13.pt ../little.bin
 ```
 
-v7 was trained from scratch for 5 hours with 256 letters of context; v12
+v7 was trained from scratch for 5 hours with 256 letters of context; v13
 grew it to 512 letters and 148 letters of the alphabet and trained 10
-hours more on the current data (647,838 steps of 256 examples in all).
-Score on the held-back questions: 72.8% (v11, the same recipe on the data
-before the fixes of 2026-11-30, scores 73.0% on these questions);
-`asked.txt` 15 of 18 (v11 13); BLiMP 60.8% (v11 62.5%, v10 61.0%);
-children's books it never saw: 1.44 bits per letter. v12 answers "Who are
-you?" as Little, where v11 answered from the books, and copies a store name
-it was not taught; it lost ground on tools it lacks ("Can you send a text
-message?" gets "I have no camera", 43%, v11 60%). Runs resumed
+hours more on the current data (574,671 steps of 256 examples in all; the
+stories make v13's steps longer, 326,683 against v12's 399,850). Score on
+the held-back questions: 74.0%, or 73.0% without the story, recipe and
+writing-job questions that v13 adds (v12 72.4% on those); stories 61%,
+recipes 98%, writing jobs 93% (v12: 16 of 60, 3 of 60, 2 of 45);
+`asked.txt` 15 of 18 (v12 15); BLiMP 63.3% (v12 60.8%, v11 62.5%, v10
+61.0%); children's books it never saw: 1.45 bits per letter. The stories
+hold their grammar better than their plot ("Tell me a happy story about a
+car." can end sad). Tools it lacks keep losing ground to the other "I
+can't" answers ("Can you send a text message?" → "I can't send a text. I
+only read text."): 26% (v12 43%, v11 60%). Runs resumed
 again and again with a fresh learning rate (v8 to v8d, 3 hours more in
 all) lost a little each time (72.1%, 71.7%, 71.3%, 70.6%), so a change of
 data gets one run from v7.

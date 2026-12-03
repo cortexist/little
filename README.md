@@ -26,8 +26,9 @@ started from TINY's.
   with rounded boxes where the terminal supports it, and down to 16
   colours and ASCII
 - Trained on about 3,700 hand-written facts, 15,000 facts from Wikidata,
-  1,300 public domain children's books and everyday talk, so it can also
-  greet you, tell a short story or chat like a character in a book. It
+  1,300 public domain children's books, 8,500 very short stories and
+  everyday talk, so it can also greet you, tell a short story, give a few
+  holiday recipes or chat like a character in a book. It
   knows the everyday Linux commands of its time and says what to type; it
   runs nothing. It still makes things up confidently.
 
@@ -253,49 +254,52 @@ python3 build_facts.py fetch && python3 build_facts.py build  # facts/*.tsv from
 python3 books.py select && python3 books.py fetch && python3 books.py build
 python3 stories.py fetch && python3 stories.py build             # 2.2 GB
 .venv/bin/python train.py train 300 runs/v7.pt --shape 384,9,6,1536 --eval-every 30
-.venv/bin/python train.py train 600 runs/v12.pt --resume runs/v7.pt --context 512 --lr 5e-4 --eval-every 120
-.venv/bin/python train.py export runs/v12.pt ../little.bin
+.venv/bin/python train.py train 600 runs/v13.pt --resume runs/v7.pt --context 512 --lr 5e-4 --eval-every 120
+.venv/bin/python train.py export runs/v13.pt ../little.bin
 ```
 
 The released network was trained like that: 5 hours with 256 letters of
 context, then 10 hours grown to 512, 15 hours on an RTX PRO 4500 in all.
-On the 2,460 questions held back for testing:
+On the 2,625 questions held back for testing:
 
 | Questions held back for testing   | Right |
 |-----------------------------------|-------|
-| everything below together         | 72.8% |
-| modern facts, new phrasings        | 94%   |
-| "what did X write / invent"        | 58%   |
+| everything below together         | 74.0% |
+| modern facts, new phrasings        | 93%   |
+| "what did X write / invent"        | 55%   |
 | tables (capitals, animals, words)  | 85%   |
 | numbers, letters, "I don't know"   | 71 to 100% |
-| one-off hand-written facts         | 52%   |
-| date and time, its tools           | 100%  |
-| greetings                          | 70 to 93% |
-| Linux commands                     | 53%   |
-| accented names, typed either way   | 56%   |
-| other languages ("I only speak English") | 68% |
+| one-off hand-written facts         | 49%   |
+| date and time, its tools           | 93 to 100% |
+| greetings                          | 70 to 86% |
+| Linux commands                     | 62%   |
+| accented names, typed either way   | 61%   |
+| other languages ("I only speak English") | 83% |
+| a short story, about what was asked | 61%   |
+| holiday recipes, other dishes      | 98%   |
+| a poem, an email: "I can't"        | 93%   |
 
 Apart from those, 18 questions as people typed them, some after other
 turns (`training/asked.txt`): 15 right.
 
-It reads children's books it never saw at 1.44 bits per letter. It still
+It reads children's books it never saw at 1.45 bits per letter. It still
 mixes up names it half knows and knows nothing after its data.
 
 ### What the training would have taken in 1998
 
 Little runs on a 1998 PC, but it could not have been trained on one. Its
-two runs did 1.8×10¹⁸ operations (17.5 billion letters, counting the
-padding in each batch), so the GPU sustained about 33 TFLOPS, about a
-sixth of its tensor peak. The same work on the computers of 1998, and on
+two runs did 1.6×10¹⁸ operations (15.8 billion letters, counting the
+padding in each batch), so the GPU sustained about 30 TFLOPS, about a
+seventh of its tensor peak. The same work on the computers of 1998, and on
 GPT-1's:
 
 | Machine | Speed (peak) | At peak | Realistic |
 |---|---|---|---|
-| Pentium MMX 233 (x87), the PC Little runs on | 0.23 GFLOPS | ~241 years | ~479 years |
-| Pentium II 450 (x87, no SSE yet) | 0.45 GFLOPS | ~125 years | ~249 years |
-| DEC Alpha 21264, 600 MHz | 1.20 GFLOPS | ~47 years | ~93 years |
-| ASCI Red, fastest supercomputer of 1998 | 1.83 TFLOPS | ~11 days | ~15 days |
-| GPT-1's machine, 2018: 8 GPUs of 12 TFLOPS | 96 TFLOPS | ~5 hours | ~16 hours |
+| Pentium MMX 233 (x87), the PC Little runs on | 0.23 GFLOPS | ~217 years | ~432 years |
+| Pentium II 450 (x87, no SSE yet) | 0.45 GFLOPS | ~112 years | ~225 years |
+| DEC Alpha 21264, 600 MHz | 1.20 GFLOPS | ~42 years | ~84 years |
+| ASCI Red, fastest supercomputer of 1998 | 1.83 TFLOPS | ~10 days | ~14 days |
+| GPT-1's machine, 2018: 8 GPUs of 12 TFLOPS | 96 TFLOPS | ~5 hours | ~14 hours |
 
 The realistic column assumes half the peak for the desktop CPUs, about what
 tuned matrix code reached on them, and the LINPACK rate (1.34 TFLOPS) for
@@ -310,11 +314,11 @@ petaflop/s-days. The post calls the GPUs "P600"; 12 TFLOPS (32-bit) fits a
 Quadro P6000. It does not say the machine was the DGX-1 (8 Tesla P100s, 170
 TFLOPS at 16 bits, no tensor cores) that NVIDIA handed to OpenAI in 2016.
 The realistic column uses OpenAI's own 33%. GPT-1's training was about
-47 times Little's. One RTX PRO 4500 (about 200 TFLOPS dense at 16 bits)
+52 times Little's. One RTX PRO 4500 (about 200 TFLOPS dense at 16 bits)
 would do it in about two weeks at OpenAI's 33%, or in about a month at
 the rate Little's small model kept it busy.
 
-The figures come from `training/cost.py runs/v7.log runs/v12.log`. How the amount of training text compares with the size of
+The figures come from `training/cost.py runs/v7.log runs/v13.log`. How the amount of training text compares with the size of
 the network, and with well-known language models, is in
 [DATA_SCALE.md](DATA_SCALE.md).
 
